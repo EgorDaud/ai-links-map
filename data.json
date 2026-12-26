@@ -6,9 +6,23 @@
   "types": {
    "supplier": "поставляет",
    "investor": "вложилась",
+   "credit": "кредит и финансирование",
    "partner": "партнёры",
    "competitor": "конкуренты"
   },
+  "full": [
+   "NVDA",
+   "AMZN",
+   "AMD|AVGO",
+   "AMD|TSM",
+   "MU|TSM",
+   "ASML|TSM",
+   "ASML|MU",
+   "CEG|MSFT",
+   "OPENAI|SPCX",
+   "AAPL|OPENAI",
+   "SPCX|TSLA"
+  ],
   "rows": [
    [
     "chips",
@@ -75,12 +89,17 @@
     "Anthropic разрабатывает модели Claude и продаёт доступ к ним: оплата за использование дала 79% выручки за девять месяцев 2026 года, подписки 21%.",
     "Выручка за девять месяцев до 30.09.2026 составила USD 33,2 млрд против USD 2,5 млрд годом ранее, операционный убыток — USD 1,3 млрд.",
     "Модели обучаются и работают на четырёх семействах чипов: AWS Trainium, Google TPU, NVIDIA и AMD.",
+    "Крупные обязательства есть и перед молодыми облаками: до USD 44,6 млрд перед Nscale и около USD 41,3 млрд перед Lambda. Соглашение с Lambda примерно на USD 34,9 млрд может расторгнуть любая сторона (на дату проспекта), а Nscale, по сообщению прессы, в декабре приостановила стройку из-за финансирования.",
     "Среди рисков компания называет зависимость от немногих облаков и поставщиков: Amazon, Google, Microsoft и Broadcom."
    ],
    "sources": [
     {
      "title": "Anthropic, проспект 424B4 от 18.11.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "title": "Bisnow о стройке Nscale, 22.12.2026 (вторичный источник)",
+     "url": "https://www.bisnow.com/news/national/data-center-development/nscale-s-troubled-data-center-for-anthropic-suffers-structural-collapse"
     }
    ]
   },
@@ -127,6 +146,7 @@
    "ai_note": "Сегмент ИИ дал больше половины выручки последнего квартала, остальное — спутниковая связь и запуски",
    "summary": [
     "SpaceX завершила покупку xAI 02.02.2026; модели Grok, соцсеть X и дата-центры COLOSSUS входят в сегмент ИИ.",
+    "14.08.2026 SpaceX завершила покупку Anysphere, разработчика редактора кода Cursor, за свои акции при оценке капитала USD 60 млрд; Cursor входит в сегмент ИИ.",
     "Выручка квартала до 30.09.2026 — USD 14,6 млрд (+161% за год), из них сегмент ИИ — USD 7,6 млрд.",
     "Операционная прибыль сегмента ИИ за тот же квартал — USD 431 млн.",
     "Один клиент сегмента ИИ дал 34,5% всей выручки квартала; компания его не называет."
@@ -156,6 +176,7 @@
     "Meta зарабатывает на рекламе в своих приложениях: USD 63,1 млрд из USD 64,6 млрд выручки квартала до 30.09.2026; выручка выросла на 26%.",
     "Прогноз капзатрат на 2026 год сужен до USD 135–145 млрд с USD 130–145 млрд, считая платежи по финансовой аренде.",
     "Договорные обязательства без права отмены на 30.09.2026 — USD 454,5 млрд, в основном аренда облачных мощностей, серверы, сети и энергия.",
+    "Meta держит миноритарную долю в Scale AI, компании по разметке данных для ИИ: USD 13,80 млрд на балансе на 31.12.2025.",
     "Среди рисков компания называет такой: её вложения в ИИ могут не дать результата в обозримом будущем или вообще."
    ],
    "sources": [
@@ -396,6 +417,8 @@
     "Выручка за этот год составила USD 215,9 млрд; сегмент Compute & Networking дал около 90%, сегмент Graphics (USD 22,5 млрд) около 10%.",
     "Операционная прибыль за тот же год равна USD 130,4 млрд. Свободный денежный поток (операционный поток минус капзатраты и платежи по ним) составил около USD 96,6 млрд.",
     "В квартале до 25.10.2026 выручка выросла до USD 115,8 млрд, на 103% за год. Компания объясняет рост дата-центров началом поставок платформы Rubin, отдельных процессоров Vera и ростом продаж Blackwell Ultra.",
+    "В сентябре 2026 года NVIDIA договорилась купить платформу открытых моделей Hugging Face примерно за USD 11,9 млрд деньгами; сделка не закрыта. По сообщению прессы, 21.12.2026 Еврокомиссия взяла её на проверку.",
+    "NVIDIA обязалась покупать мощности у молодых облаков, которые строятся на её чипах: USD 32 млрд на 25.10.2026, при условии что те получат финансирование и введут мощности.",
     "Среди рисков компания называет нехватку у клиентов и партнёров земли, электроэнергии, зданий и капитала для строительства дата-центров."
    ],
    "sources": [
@@ -410,6 +433,10 @@
     {
      "title": "NVIDIA 10-Q за квартал до 25.10.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+    },
+    {
+     "title": "StockAnalysis о решении Еврокомиссии, 21.12.2026 (вторичный источник)",
+     "url": "https://stockanalysis.com/news/eu-to-review-nvidia-hugging-face-deal/"
     }
    ]
   },
@@ -427,6 +454,7 @@
     "AMD продаёт процессоры, графические ускорители и программируемые чипы; выручка квартала до 26.09.2026 — USD 13,4 млрд, операционная прибыль USD 2,8 млрд.",
     "Сегмент дата-центров за тот же квартал вырос на 97% до рекордных USD 8,5 млрд.",
     "OpenAI и Meta держат варранты в сумме до 320 млн акций AMD; компания называет размывание среди факторов риска.",
+    "В ноябре 2026 года AMD закрыла покупку разработчика чипов Taalas (около USD 2,9 млрд, из них до USD 1,4 млрд — условные выплаты) и лаборатории моделей World Labs (около USD 8,2 млрд акциями).",
     "Среди рисков компания называет зависимость от небольшого числа клиентов, которые дают существенную часть бизнеса."
    ],
    "sources": [
@@ -437,6 +465,14 @@
     {
      "title": "AMD 10-Q за квартал до 26.09.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+    },
+    {
+     "title": "AMD, релиз о закрытии сделки с World Labs, 16.11.2026",
+     "url": "https://newsroom.amd.com/news/amd-completes-acquisition-world-labs/"
+    },
+    {
+     "title": "AMD, релиз о закрытии сделки с Taalas, 17.11.2026",
+     "url": "https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation/"
     }
    ]
   },
@@ -526,7 +562,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm"
     },
     {
-     "title": "Autodesk 10-Q за квартал до 31.10.2026",
+     "title": "Autodesk, 10-Q за квартал до 31.10.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm"
     }
    ]
@@ -598,7 +634,7 @@
    "summary": [
     "Продажи квартала до 27.09.2026 — EUR 11,7 млрд, чистая прибыль — EUR 5,0 млрд.",
     "На весь 2026 год компания ожидает продажи EUR 44–45 млрд.",
-    "Рост заявок клиентов компания объясняет прежде всего их ожиданиями по вложениям в ИИ.",
+    "Клиенты повышают прогнозы спроса на оборудование, и компания объясняет это прежде всего их взглядом на вложения в ИИ.",
     "Крупнейший клиент дал 23,9% продаж 2025 года, два крупнейших — 38,0%; потерю ключевого клиента компания называет риском."
    ],
    "sources": [
@@ -621,11 +657,11 @@
    "zone": "supply",
    "core": false,
    "ai_strength": "прямая",
-   "ai_note": "Серверные процессоры растут на спросе дата-центров, но большая часть выручки пока от ПК",
+   "ai_note": "Выручка дата-центрового направления в III квартале выросла на 78%, до USD 7,3 млрд, но клиентское (ПК и физический ИИ) пока крупнее — USD 8,1 млрд",
    "summary": [
     "Intel проектирует и производит процессоры и другие полупроводники.",
     "Выручка III квартала 2026 года — USD 16,5 млрд против USD 13,7 млрд годом ранее.",
-    "NVIDIA в декабре 2025 купила акции Intel на USD 5 млрд.",
+    "NVIDIA в декабре 2025 купила акции Intel на USD 5 млрд; на 30.09.2026 её пакет был на четверть меньше купленного.",
     "Среди рисков — зависимость от немногих клиентов: три крупнейших дали 43% выручки 2025 года."
    ],
    "sources": [
@@ -636,6 +672,10 @@
     {
      "title": "Intel, 10-Q за III кв. 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+    },
+    {
+     "title": "NVIDIA 13F-HR от 16.11.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000084/information_table.xml"
     }
    ]
   },
@@ -650,10 +690,10 @@
    "ai_strength": "прямая",
    "ai_note": "Выручка от всех чипов, включая смартфоны; доля дата-центров растёт",
    "summary": [
-    "Разрабатывает и лицензирует процессорную архитектуру, с марта 2026 года продаёт собственный процессор Arm AGI CPU.",
+    "Разрабатывает и лицензирует процессорную архитектуру; в марте 2026 года представила собственный процессор Arm AGI CPU, первые коммерческие поставки ожидаются в январе–марте 2027 года.",
     "Выручка за июль–сентябрь 2026 года — USD 1,443 млрд (+27%).",
     "Процессоры Amazon, Google, Microsoft и NVIDIA построены на её архитектуре; контроль у SoftBank.",
-    "Среди рисков — вся выручка из Китая идёт через связанную сторону Arm China."
+    "Среди рисков — почти вся выручка из Китая идёт через связанную сторону Arm China."
    ],
    "sources": [
     {
@@ -899,7 +939,7 @@
    "zone": "net",
    "core": false,
    "ai_strength": "прямая",
-   "ai_note": "Крупные облака и покупатели ИИ-сетей дают около половины выручки, но долю именно ИИ отчёт не выделяет",
+   "ai_note": "Крупные облака и покупатели ИИ-сетей дают около половины выручки; долю ИИ отчётность не выделяет, но на звонке 05.05.2026 руководство назвало цель USD 3,5 млрд выручки от ИИ-сетей за 2026 год",
    "summary": [
     "Выручка квартала до 30.09.2026 — USD 3,66 млрд, на 58,5% больше, чем годом ранее.",
     "Облака и крупнейшие покупатели ИИ дали 48% выручки 2025 года.",
@@ -917,6 +957,10 @@
     {
      "title": "Arista 10-Q за квартал до 30.09.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000254/anet-20260930.htm"
+    },
+    {
+     "title": "Расшифровка звонка Arista, Motley Fool, 05.05.2026 (вторичный источник)",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/05/05/arista-anet-q1-2026-earnings-transcript/"
     }
    ]
   },
@@ -971,6 +1015,10 @@
     {
      "title": "Релиз Foxconn за III кв. 2026 (перепечатка) (вторичный источник)",
      "url": "https://iconnect007.com/article/152374/foxconn-announces-q3-2026-financial-results/152371/ein"
+    },
+    {
+     "title": "Focus Taiwan, 12.11.2026 (вторичный источник)",
+     "url": "https://focustaiwan.tw/business/202611120018"
     }
    ]
   },
@@ -1421,7 +1469,7 @@
      "url": "https://adsknews.autodesk.com/en/news/autodesk-navpack-nvidia/"
     },
     {
-     "title": "Autodesk, релиз о NavPack и NVIDIA на GTC Berlin, 21.10.2026",
+     "title": "Блог NVIDIA о партнёрах на GTC Berlin, 21.10.2026",
      "url": "https://blogs.nvidia.com/blog/europe-industrial-leaders-engineering-manufacturing/"
     }
    ]
@@ -2400,7 +2448,7 @@
    "type": "supplier",
    "directed": true,
    "label": "Oracle поставляет OpenAI",
-   "statement": "Oracle строит для OpenAI мощности Stargate: 4,5 ГВт по соглашению от июля 2025 года, OpenAI оценивает партнёрство более чем в USD 300 млрд за пять лет. По сообщению прессы, в марте 2026 года стороны отказались от расширения площадки в Абилине на 600 МВт",
+   "statement": "Oracle строит для OpenAI мощности Stargate: 4,5 ГВт по соглашению от июля 2025 года, OpenAI оценивает партнёрство более чем в USD 300 млрд за пять лет. По сообщению прессы, в марте 2026 года стороны отказались от расширения площадки в Абилине на 600 МВт. Первую площадку, в Абилине, Oracle к декабрю 2026 года сдала полностью: 832 МВт вычислительной нагрузки",
    "sources": [
     {
      "title": "OpenAI о соглашении с Oracle, 22.07.2025",
@@ -3325,7 +3373,7 @@
    "id": "X131",
    "from": "BX",
    "to": "CRWV",
-   "type": "investor",
+   "type": "credit",
    "directed": true,
    "label": "Blackstone возглавила кредит CoreWeave",
    "statement": "17.05.2024 CoreWeave подписала соглашение о долговом финансировании на USD 7,5 млрд, которое возглавили фонды Blackstone; остаток по этой линии на 30.09.2026 — USD 2,8 млрд, доля Blackstone не раскрыта",
@@ -3747,7 +3795,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "Cisco — участник-основатель Project Glasswing (07.04.2026); 10.11.2026 объявила о добавлении Claude Mythos в AI Defense, сначала для отдельных корпоративных клиентов",
+   "statement": "Cisco — участник запуска Project Glasswing (07.04.2026); 10.11.2026 объявила, что добавляет Claude Mythos в AI Defense, функция скоро станет доступна отдельным корпоративным клиентам",
    "sources": [
     {
      "title": "Cisco о Claude Mythos в AI Defense, 10.11.2026",
@@ -3796,11 +3844,15 @@
    "type": "competitor",
    "directed": false,
    "label": "конкуренты",
-   "statement": "SpaceX в проспекте (июнь 2026) пишет, что продажа избыточных мощностей может сделать её конкурентом ИИ-облаков, в частности CoreWeave",
+   "statement": "SpaceX в проспекте (июнь 2026) пишет, что продажа избыточных мощностей может сделать её конкурентом ИИ-облаков, в частности CoreWeave; в III квартале 2026 года она подписала новые договоры об облачных услугах с клиентами",
    "sources": [
     {
      "title": "SpaceX, проспект 424B4 от 12.06.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+    },
+    {
+     "title": "SpaceX, релиз за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
     }
    ]
   },
@@ -3871,11 +3923,15 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "25.07.2026 Samsung и Broadcom подписали меморандум о поставках памяти (включая HBM), контрактном производстве по нормам 2 нм и тоньше и упаковке; стороны оценивают сотрудничество более чем в USD 200 млрд до 2030 года, это не твёрдый заказ",
+   "statement": "25.07.2026 Samsung сообщила о меморандуме с Broadcom: поставки памяти (включая HBM), контрактное производство по нормам 2 нм и тоньше и упаковка; стороны оценивают сотрудничество более чем в USD 200 млрд до 2030 года, это меморандум, а не твёрдый заказ",
    "sources": [
     {
      "title": "Samsung, релиз о расширении сотрудничества с Broadcom, 25.07.2026",
      "url": "https://news.samsung.com/global/samsung-electronics-and-broadcom-expand-strategic-collaboration-across-memory-and-foundry-technologies"
+    },
+    {
+     "title": "Reuters на Euronext: Samsung Elec wins $200 billion Broadcom AI chip partnership, 25.07.2026 (вторичный источник)",
+     "url": "https://live.euronext.com/el/node/12900917"
     }
    ]
   },
@@ -3886,11 +3942,23 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "09.06.2026 Broadcom с Apollo и кредитно-страховым подразделением Blackstone объявили платформу AI XPV для финансирования вычислительных мощностей на чипах Broadcom; первый транш USD 35 млрд ведёт Apollo совместно с Blackstone",
+   "statement": "09.06.2026 Broadcom с Apollo и кредитным подразделением Blackstone объявили платформу AI XPV; первый транш USD 35 млрд ведёт Apollo совместно с Blackstone. 26.10.2026 объявлено ещё финансирование на USD 63 млрд под оборудование Broadcom для Anthropic: Blackstone даёт обязательную часть долга второй очереди",
    "sources": [
     {
      "title": "Apollo, совместный релиз Broadcom, Apollo и Blackstone, 09.06.2026",
      "url": "https://ir.apollo.com/_assets/_9b1a5e9de3d2422cd9fbe0cac956bd87/apollo/news/2026-06-09_Broadcom_Apollo_and_Blackstone_Establish_Landmark__630.pdf"
+    },
+    {
+     "title": "Broadcom, заголовок релиза о финансировании USD 63 млрд",
+     "url": "https://www.broadcom.com/company/news/financial-releases/64786"
+    },
+    {
+     "title": "Khaleej Times (Reuters), 27.10.2026 (вторичный источник)",
+     "url": "https://www.khaleejtimes.com/business/wall-street-banks-blackstone-line-up-63-billion-to-finance-broadcom-ai-chips-for-anthropic"
+    },
+    {
+     "title": "Broadcom, 10-K за 2026 фингод",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
     }
    ]
   },
@@ -3946,7 +4014,7 @@
    "type": "investor",
    "directed": true,
    "label": "NVIDIA вложилась в Intel",
-   "statement": "26.12.2025 закрыта сделка: NVIDIA купила 215 млн акций Intel на USD 5 млрд. В её отчёте о позициях на 30.09.2026 — 161,1 млн акций; причина разницы не выяснена",
+   "statement": "26.12.2025 закрыта сделка: NVIDIA купила 215 млн акций Intel на USD 5 млрд. По отчётам о позициях, на 30.06.2026 у неё было 214,8 млн акций, на 30.09.2026 — 161,1 млн: в III квартале пакет сокращён на четверть, условия не раскрыты",
    "sources": [
     {
      "title": "Intel, 10-Q за III кв. 2026",
@@ -3955,6 +4023,10 @@
     {
      "title": "NVIDIA 13F-HR от 16.11.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000084/information_table.xml"
+    },
+    {
+     "title": "NVIDIA 13F-HR на 30.06.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000065/information_table.xml"
     }
    ]
   },
@@ -3965,7 +4037,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "18.09.2025 NVIDIA и Intel объявили о совместной разработке нескольких поколений продуктов для дата-центров и ПК: Intel проектирует и выпускает заказные x86-процессоры с NVLink для NVIDIA",
+   "statement": "18.09.2025 NVIDIA и Intel объявили о совместной разработке нескольких поколений продуктов для дата-центров и ПК: Intel будет делать для NVIDIA заказные x86-процессоры с NVLink и чипы для ПК с графикой NVIDIA RTX",
    "sources": [
     {
      "title": "NVIDIA, релиз 18.09.2025",
@@ -4085,7 +4157,7 @@
    "type": "investor",
    "directed": true,
    "label": "NVIDIA вложилась в Corning",
-   "statement": "06.05.2026 в связи с долгосрочным партнёрством Corning выпустила и продала NVIDIA обычный и предоплаченный варранты на свои акции",
+   "statement": "06.05.2026 в связи с долгосрочным партнёрством NVIDIA заплатила Corning USD 500 млн за варранты: на 3 млн акций (предоплаченный) и ещё до 15 млн по USD 180. Это права на акции, а не уже купленный пакет",
    "sources": [
     {
      "title": "Corning, 8-K 06.05.2026",
@@ -4179,11 +4251,15 @@
    "type": "supplier",
    "directed": true,
    "label": "Nebius поставляет Microsoft",
-   "statement": "По соглашению от сентября 2025 года Nebius предоставляет Microsoft выделенные мощности GPU в дата-центре в Вайнленде (Нью-Джерси) на пять лет",
+   "statement": "По соглашению от сентября 2025 года Nebius предоставляет Microsoft выделенные мощности GPU в Вайнленде (Нью-Джерси) на пять лет, до примерно USD 17,4 млрд по 2031 год; на 12.11.2026 Nebius ждала поставить более половины мощности к концу 2026 года, остаток перенесён на II квартал 2027 года",
    "sources": [
     {
      "title": "Nebius, 20-F за 2025 год",
      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    },
+    {
+     "title": "Nebius, письмо акционерам за III квартал 2026 (6-K, Ex. 99.2)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     }
    ]
   },
@@ -4251,7 +4327,7 @@
    "type": "investor",
    "directed": true,
    "label": "NVIDIA вложилась в SB Energy (SoftBank)",
-   "statement": "NVIDIA внесла USD 1,5 млрд авансом за акции SB Energy, дочерней компании SoftBank, которая строит мощности для OpenAI в Огайо",
+   "statement": "NVIDIA внесла USD 1,5 млрд авансом за акции SB Energy, дочерней компании SoftBank, и выдала гарантии до USD 105 млрд по площадке в Огайо, которую SB Energy строит и сдаёт OpenAI на 20 лет",
    "sources": [
     {
      "title": "SoftBank Group, финансовый отчёт за полугодие до 30.09.2026",
@@ -4260,6 +4336,10 @@
     {
      "title": "NVIDIA, релиз о площадке PORTS-Pike и SB Energy, 17.08.2026",
      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Guarantees-SB-Energys-PORTS-Pike-Technology-Campus-in-Ohio-to-Exclusively-Host-NVIDIA-AI-Compute/default.aspx"
+    },
+    {
+     "title": "NVIDIA, 10-Q за III квартал 2027 ф. г.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
     }
    ]
   },
@@ -4270,11 +4350,15 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "Dell и SpaceXAI готовят корпоративную платформу с моделями Grok для установки у клиента",
+   "statement": "18.05.2026 Dell и SpaceXAI объявили о сотрудничестве: модели Grok для установки на площадке клиента через Dell AI Factory with NVIDIA; суммы не названы",
    "sources": [
     {
      "title": "Блог Dell о партнёрах по ИИ, май 2026",
      "url": "https://www.dell.com/en-us/blog/choice-without-compromise-inside-dells-expanding-ai-ecosystem/"
+    },
+    {
+     "title": "Dell, блог о Grok на площадке клиента, 18.05.2026",
+     "url": "https://www.dell.com/en-us/blog/dell-technologies-and-spacexai-collaborate-to-bring-grok-on-premises-to-enterprise-environments/"
     }
    ]
   },
@@ -4323,7 +4407,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "ASML и TSMC вместе переводят отрасль на фотошаблоны большего размера для литографии High NA EUV",
+   "statement": "08.09.2026 ASML и TSMC объявили о совместной отраслевой инициативе по фотошаблонам большего размера для High NA EUV: пилотная линия к 2031 году, готовность оборудования к серийному выпуску — к 2033 году",
    "sources": [
     {
      "title": "Релиз ASML и TSMC от 08.09.2026",
@@ -4391,12 +4475,12 @@
    "statement": "Dell собирает стойки на платформах NVIDIA GB300 и Vera Rubin",
    "sources": [
     {
-     "title": "Блог Dell о поставке Vera Rubin, копия на Public (вторичный источник)",
-     "url": "https://pubt.io/view/97BAD8528CF0FC5FD85D83B57EAD8E3431028A2F"
-    },
-    {
      "title": "Блог Dell о первой поставке GB300 NVL72",
      "url": "https://www.dell.com/en-us/blog/dell-delivers-market-s-first-nvidia-gb300-nvl72-to-coreweave/"
+    },
+    {
+     "title": "Dell, блог о первой поставке Vera Rubin CoreWeave, 01.06.2026",
+     "url": "https://www.dell.com/en-us/blog/dell-first-to-ship-systems-built-on-nvidia-vera-rubin-platform-to-coreweave"
     }
    ]
   },
@@ -4407,15 +4491,15 @@
    "type": "supplier",
    "directed": true,
    "label": "Dell поставляет CoreWeave",
-   "statement": "Dell первой поставила CoreWeave стойки GB200, GB300 и Vera Rubin",
+   "statement": "По блогу Dell от 01.06.2026, она первой поставила CoreWeave стойки GB200, GB300 и Vera Rubin",
    "sources": [
-    {
-     "title": "Блог Dell о поставке Vera Rubin, копия на Public (вторичный источник)",
-     "url": "https://pubt.io/view/97BAD8528CF0FC5FD85D83B57EAD8E3431028A2F"
-    },
     {
      "title": "Блог Dell о первой поставке GB300 NVL72",
      "url": "https://www.dell.com/en-us/blog/dell-delivers-market-s-first-nvidia-gb300-nvl72-to-coreweave/"
+    },
+    {
+     "title": "Dell, блог о первой поставке Vera Rubin CoreWeave, 01.06.2026",
+     "url": "https://www.dell.com/en-us/blog/dell-first-to-ship-systems-built-on-nvidia-vera-rubin-platform-to-coreweave"
     }
    ]
   },
@@ -4426,7 +4510,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "OpenAI и Dell вместе готовят запуск Codex в собственных дата-центрах компаний",
+   "statement": "OpenAI и Dell объявили 18.05.2026, что вместе помогают компаниям применять Codex в гибридных и локальных средах, с подключением к Dell AI Data Platform",
    "sources": [
     {
      "title": "OpenAI о партнёрстве с Dell, 18.05.2026",
@@ -4456,11 +4540,11 @@
    "type": "supplier",
    "directed": true,
    "label": "Dell поставляет Samsung",
-   "statement": "Dell называет Samsung среди компаний, выбравших её инфраструктуру для ИИ",
+   "statement": "18.05.2026 Dell сообщила, что вместе с Samsung Electronics строит инфраструктуру для ИИ-производства чипов: решения Dell развёрнуты в разработке чипов и на производстве",
    "sources": [
     {
-     "title": "Блог Dell Technologies World 2026",
-     "url": "https://www.dell.com/en-us/blog/dell-technologies-world-2026-enterprise-ai-announcements-this-week/"
+     "title": "Dell, пресс-кит Dell Technologies World 2026",
+     "url": "https://www.dell.com/en-us/lp/dt/dtw-2026-press-kit"
     }
    ]
   },
@@ -4501,7 +4585,7 @@
    "type": "supplier",
    "directed": true,
    "label": "Arista поставляет Microsoft",
-   "statement": "Microsoft дала Arista 20% выручки 2024 года; на звонке 05.05.2026 Arista сказала, что Microsoft остаётся клиентом с долей не менее 10%",
+   "statement": "Microsoft дала Arista 20% выручки 2024 года; за 2025 год 10-K называет доли 16% и 26% без имён, по совпадению с прежними годами доля Microsoft — 26% (наш вывод); на звонке 05.05.2026 Arista назвала Microsoft клиентом с долей не менее 10%",
    "sources": [
     {
      "title": "Arista, 10-Q за квартал до 30.09.2025",
@@ -4510,6 +4594,10 @@
     {
      "title": "Расшифровка звонка Arista, Motley Fool, 05.05.2026 (вторичный источник)",
      "url": "https://www.fool.com/earnings/call-transcripts/2026/05/05/arista-anet-q1-2026-earnings-transcript/"
+    },
+    {
+     "title": "Arista, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
     }
    ]
   },
@@ -4520,7 +4608,7 @@
    "type": "supplier",
    "directed": true,
    "label": "Arista поставляет Meta",
-   "statement": "Meta дала Arista 15% выручки 2024 года; на звонке 05.05.2026 Arista сказала, что Meta остаётся клиентом с долей не менее 10%",
+   "statement": "Meta дала Arista 15% выручки 2024 года; за 2025 год 10-K называет доли 16% и 26% без имён, по совпадению с прежними годами доля Meta — 16% (наш вывод); на звонке 05.05.2026 Arista назвала Meta клиентом с долей не менее 10%",
    "sources": [
     {
      "title": "Arista, 10-Q за квартал до 30.09.2025",
@@ -4529,6 +4617,10 @@
     {
      "title": "Расшифровка звонка Arista, Motley Fool, 05.05.2026 (вторичный источник)",
      "url": "https://www.fool.com/earnings/call-transcripts/2026/05/05/arista-anet-q1-2026-earnings-transcript/"
+    },
+    {
+     "title": "Arista, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
     }
    ]
   },
@@ -4705,11 +4797,15 @@
    "type": "investor",
    "directed": true,
    "label": "SoftBank вложилась в Intel",
-   "statement": "SoftBank Group купила 87 млн акций Intel по USD 23 (USD 2,0 млрд); соглашение 18.08.2025, сделка закрыта 26.09.2025",
+   "statement": "SoftBank Group купила 87 млн акций Intel по USD 23 (USD 2,0 млрд), сделка закрыта 26.09.2025; в августе 2026 года привлекла USD 7,35 млрд по форвардным контрактам под обеспечение всех этих акций",
    "sources": [
     {
      "title": "Intel, 10-Q за III квартал 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+    },
+    {
+     "title": "SoftBank Group, отчёт за полугодие до 30.09.2026",
+     "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
     }
    ]
   },
@@ -4810,11 +4906,15 @@
    "type": "competitor",
    "directed": false,
    "label": "конкуренты",
-   "statement": "SpaceX в проспекте от 12.06.2026 пишет, что продажа свободных вычислительных мощностей может сделать её конкурентом Nebius и CoreWeave; речь о возможном, а не о нынешнем соперничестве",
+   "statement": "SpaceX в проспекте от 12.06.2026 пишет, что продажа свободных вычислительных мощностей может сделать её конкурентом Nebius и CoreWeave; саму продажу мощностей клиентам она начала во II квартале 2026 года",
    "sources": [
     {
      "title": "SpaceX, проспект 424B4",
      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+    },
+    {
+     "title": "SpaceX, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
     }
    ]
   },
@@ -4980,7 +5080,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "Corning в 10-K пишет о совместной разработке стекла для iPhone 15; в августе 2025 года Apple объявила о новой линии стекла для смартфонов на заводе Corning в Кентукки",
+   "statement": "Corning и Apple вместе разрабатывали стекло для iPhone (10-K Corning). В 2025 году Apple обязалась вложить USD 2,5 млрд в расширение завода Corning в Кентукки, который должен стать единственным производителем покровного стекла iPhone и Apple Watch",
    "sources": [
     {
      "title": "Corning, 10-K за 2025 год",
@@ -4989,6 +5089,10 @@
     {
      "title": "DCD о программе Apple, 08.2025 (вторичный источник)",
      "url": "https://www.datacenterdynamics.com/en/news/apple-to-invest-600bn-under-its-american-manufacturing-program-to-support-us-production-and-secure-domestic-chip-supply-chain/"
+    },
+    {
+     "title": "Corning, The Progress Report (пересказ AP), 12.09.2025 (вторичный источник)",
+     "url": "https://www.corning.com/worldwide/en/the-progress-report/in-the-news/kentucky-plant-to-become-exclusive-producer-of-cover-glass-for-every-iphone-and-apple-watch"
     }
    ]
   },
@@ -4999,11 +5103,15 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "14.04.2026, вместе с соглашением о покупке Globalstar, Amazon и Apple договорились, что спутниковая сеть Amazon Leo обеспечит функции связи iPhone и Apple Watch. Сделка с Globalstar на 30.06.2026 не закрыта",
+   "statement": "14.04.2026, вместе с соглашением о покупке Globalstar, Amazon и Apple договорились, что сеть Amazon Leo обеспечит спутниковые функции iPhone и Apple Watch. Закрытие сделки с Globalstar ожидается в 2027 году",
    "sources": [
     {
      "title": "Amazon, релиз к 8-K, 14.04.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926042880/tm2611746d1_ex99-1.htm"
+    },
+    {
+     "title": "Amazon, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
     }
    ]
   },
@@ -5013,12 +5121,16 @@
    "to": "AAPL",
    "type": "supplier",
    "directed": true,
-   "label": "NVIDIA поставляет Apple",
-   "statement": "26.08.2026 NVIDIA сообщила, что её GPU с конфиденциальными вычислениями используются для инференса в Private Cloud Compute компании Apple",
+   "label": "GPU NVIDIA для Apple в Google Cloud",
+   "statement": "С 2026 года часть запросов Private Cloud Compute компании Apple обрабатывается на GPU NVIDIA в Google Cloud; о закупке чипов самой Apple не сообщается",
    "sources": [
     {
      "title": "NVIDIA, релиз за II квартал 2027 ф. г.",
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"
+    },
+    {
+     "title": "NVIDIA, блог о Private Cloud Compute",
+     "url": "https://blogs.nvidia.com/blog/nvidia-confidential-computing-apple-private-cloud-compute/"
     }
    ]
   },
@@ -5078,11 +5190,19 @@
    "type": "supplier",
    "directed": true,
    "label": "Foxconn поставляет Apple",
-   "statement": "Foxconn управляет производственным комплексом в Хьюстоне, где для Apple делают серверы",
+   "statement": "По сообщениям прессы, Foxconn — производственный партнёр Apple на площадке в Хьюстоне, где для Apple собирают серверы ИИ; поставки начались в октябре 2025 года",
    "sources": [
     {
-     "title": "Greater Houston Partnership о проекте Apple (вторичный источник)",
-     "url": "https://houston.org/news/apples-major-investment-cements-houston-leading-us-manufacturing-and-tech-hub"
+     "title": "ENR о заводе серверов Apple в Хьюстоне (вторичный источник)",
+     "url": "https://enr.com/articles/60343-apple-plans-houston-plant-to-produce-ai-servers"
+    },
+    {
+     "title": "9to5Mac, 24.02.2026 (вторичный источник)",
+     "url": "https://9to5mac.com/2026/02/24/apple-shares-more-details-photos-and-video-of-us-mac-mini-plant/"
+    },
+    {
+     "title": "CNBC, 23.10.2025 (вторичный источник)",
+     "url": "https://www.cnbc.com/2025/10/23/apple-american-made-ai-servers-texas.html"
     }
    ]
   },
@@ -5160,8 +5280,8 @@
    "to": "TSLA",
    "type": "supplier",
    "directed": true,
-   "label": "Samsung поставляет Tesla",
-   "statement": "Tesla в 10-K за 2025 год сообщает о сотрудничестве с Samsung по выпуску в США передовых чипов для ИИ; объём и сроки в этой строке не названы. О договоре на выпуск ИИ-чипов от июля 2025 года она пишет отдельно и второй стороны не называет",
+   "label": "план: Samsung выпускает чипы для Tesla",
+   "statement": "Tesla сообщает о сотрудничестве с Samsung по выпуску передовых чипов для ИИ в США; выпуск по договору на ИИ-чипы от июля 2025 года (вторая сторона в этой строке не названа) ожидается с 2027 года или позже",
    "sources": [
     {
      "title": "Tesla, 10-K за 2025 год",
@@ -5194,12 +5314,20 @@
    "to": "TSLA",
    "type": "supplier",
    "directed": true,
-   "label": "план: NVIDIA поставляет чипы Tesla",
-   "statement": "По сообщению прессы, 18.03.2026 Илон Маск написал, что Tesla и SpaceX AI продолжат крупные заказы чипов NVIDIA; объём не назван",
+   "label": "NVIDIA поставляет чипы Tesla",
+   "statement": "В конце 2024 года Tesla запустила кластер Cortex примерно из 50 тыс. GPU NVIDIA H100; по сообщению прессы, 18.03.2026 Маск написал, что Tesla и SpaceX AI продолжат крупные заказы",
    "sources": [
     {
      "title": "Automotive World, 03.2026 (вторичный источник)",
      "url": "https://www.automotiveworld.com/news/tesla-to-maintain-nvidia-orders-despite-in-house-chip-push/"
+    },
+    {
+     "title": "Tesla, письмо за IV квартал 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"
+    },
+    {
+     "title": "NVIDIA, 10-K (H100 — изделие NVIDIA)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
     }
    ]
   },
@@ -5244,7 +5372,7 @@
    "type": "partner",
    "directed": false,
    "label": "партнёры",
-   "statement": "24.03.2026 объявлено партнёрство: Meta — ведущий заказчик и соразработчик процессора Arm AGI CPU для дата-центров",
+   "statement": "24.03.2026 объявлено партнёрство: Meta — ведущий партнёр и соразработчик процессора Arm AGI CPU для дата-центров",
    "sources": [
     {
      "title": "Meta, 24.03.2026",
@@ -5452,6 +5580,36 @@
     {
      "title": "Broadcom, 10-K за год до 01.11.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z194",
+   "from": "NVDA",
+   "to": "SBG",
+   "type": "credit",
+   "directed": true,
+   "label": "NVIDIA даёт гарантии по стройке SB Energy (SoftBank)",
+   "statement": "В квартале до 25.10.2026 NVIDIA дала гарантии не более чем на USD 105 млрд по аренде площадки SB Energy в Огайо, которую займёт структура OpenAI (4,25 ГВт). Каждая вступает в силу с началом аренды; платить NVIDIA придётся, если арендатор не исполнит обязательства",
+   "sources": [
+    {
+     "title": "NVIDIA 10-Q за квартал до 25.10.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z195",
+   "from": "GOOGL",
+   "to": "ANT",
+   "type": "credit",
+   "directed": true,
+   "label": "Google даёт гарантии по аренде Anthropic",
+   "statement": "По соглашениям от 04.11.2026 Google ручается за часть обязательств Anthropic по аренде дата-центров TeraWulf в Кентукки (около 401 МВт); поручительство вступает в силу с началом аренды последнего зала по каждому договору",
+   "sources": [
+    {
+     "title": "TeraWulf 10-Q за квартал до 30.09.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm"
     }
    ]
   }

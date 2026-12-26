@@ -11,7 +11,7 @@
   --page:#f4f6f8; --surface:#ffffff; --sunken:#eef1f5; --zone:#f7f9fb; --line:#dde3ea; --line-2:#c3ccd7;
   --ink:#17202b; --ink-2:#4c5a6b; --ink-3:#5f6c7c;
   --accent:#1e40af; --accent-soft:#e6ecfa; --on-accent:#ffffff;
-  --supplier:#c56c06; --competitor:#9e0148; --partner:#009090; --investor:#5e45cd; --neutral:#7d8998;
+  --supplier:#c56c06; --competitor:#9e0148; --partner:#009090; --investor:#5e45cd; --credit:#3783f0; --acquisition:#706500; --neutral:#7d8998;
   --rank1:#1e3f9e; --rank1-ink:#ffffff; --rank2:#3f66bd; --rank2-ink:#ffffff; --rank3:#7090d6; --rank3-ink:#0b1833;
   --shadow:0 6px 20px rgba(23,32,43,.16);
 }
@@ -21,7 +21,7 @@
     --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
     --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
     --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
-    --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --neutral:#75818f;
+    --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
     --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
     --shadow:0 8px 24px rgba(0,0,0,.55);
   }
@@ -32,7 +32,7 @@
   --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
   --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
   --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
-  --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --neutral:#75818f;
+  --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
   --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
   --shadow:0 8px 24px rgba(0,0,0,.55);
 }
@@ -110,6 +110,7 @@ main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-templa
 .bar .state{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
 .state .btn{padding:4px 8px} .tog::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid var(--ink-3);border-radius:3px}
 .tog[aria-pressed="true"]{border-color:var(--accent)} .tog[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+#off-row{flex:1 0 100%;order:9} #off-row .btn svg{color:var(--ink-2)} #hide-company{margin-top:10px}
 #reset.idle{visibility:hidden} #hint{display:none}
 #mark-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 24px);background:var(--ink);color:var(--surface);border-radius:6px;padding:7px 12px;font-size:13px;pointer-events:none}
 #mark-hint:empty{display:none}
@@ -139,7 +140,7 @@ main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-templa
 .zone text{fill:var(--ink);font-size:12.5px;font-weight:650}
 .zt text{paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round} .zt{pointer-events:none}
 .zone text.sub{fill:var(--ink-2);font-weight:400;font-size:12px}
-.t-supplier{--c:var(--supplier)} .t-competitor{--c:var(--competitor)} .t-partner{--c:var(--partner)} .t-investor{--c:var(--investor)} .t-common_driver,.t-other{--c:var(--neutral)}
+.t-supplier{--c:var(--supplier)} .t-competitor{--c:var(--competitor)} .t-partner{--c:var(--partner)} .t-investor{--c:var(--investor)} .t-credit{--c:var(--credit)} .t-acquisition{--c:var(--acquisition)} .t-common_driver,.t-other{--c:var(--neutral)}
 .edge{transition:opacity .16s}
 .edge .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round}
 .edge.judgement .ln{stroke-width:1.5;stroke-dasharray:5 5}
@@ -150,12 +151,12 @@ main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-templa
 .fr .edge.judgement .hd{fill:var(--surface);stroke:var(--c)} .tl{fill:var(--ink);font-size:13px;font-weight:600} .tl.s{fill:var(--ink-2);font-size:12px;font-weight:400}
 /* тонкие линии: одна на пару компаний */
 .th .ln{fill:none;stroke:var(--c);stroke-width:1.1;stroke-opacity:.42;stroke-linecap:round} .th.mix{--c:var(--neutral)} .th.judgement .ln{stroke-dasharray:2 5}
-.th .hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer;pointer-events:stroke} .th.on .ln{stroke-width:2.2;stroke-opacity:1} .stubs .th:not(.on) .ln{stroke-dasharray:var(--d);stroke-opacity:.8;stroke-width:1.3;stroke-linecap:butt} .focus .th:not(.on){opacity:.12}
+.th .hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer;pointer-events:stroke} .th.on .ln{stroke-width:2.2;stroke-opacity:1} .th.whole:not(.on) .ln{stroke-width:1.5;stroke-opacity:.72} .stubs .th:not(.on):not(.whole) .ln{stroke-dasharray:var(--d);stroke-opacity:.8;stroke-width:1.3;stroke-linecap:butt} .focus .th:not(.on){opacity:.12}
 .edge .hd{fill:var(--c);stroke:var(--surface);stroke-width:1}
 .edge .hit{fill:none;stroke:transparent;stroke-width:13;cursor:pointer;pointer-events:stroke}
 .edge:hover .ln,.edge.on .ln{stroke-width:3;opacity:1}
 .edge.judgement:hover .ln,.edge.judgement.on .ln{stroke-width:2.2}
-.gl{transition:opacity .16s;pointer-events:none}
+.gl,.tg{transition:opacity .16s;pointer-events:none}
 .ic .bg{fill:var(--c);stroke:var(--surface);stroke-width:1.5}
 .ic .sy{fill:none;stroke:var(--surface);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic .sy.f{fill:var(--surface);stroke:none}
@@ -173,7 +174,7 @@ main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-templa
 .r1{--f:var(--rank1);--fi:var(--rank1-ink)} .r2{--f:var(--rank2);--fi:var(--rank2-ink)} .r3{--f:var(--rank3);--fi:var(--rank3-ink)}
 .node .body{fill:var(--f)} .node .tk{fill:var(--fi)} .node .bars rect{fill:var(--fi)}
 .node.ext{--f:var(--surface);--fi:var(--ink)} .node.ext .body,.hex{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.8}
-.focus .edge:not(.on),.focus .gl:not(.on){opacity:.1}
+.focus .edge:not(.on),.focus .gl:not(.on),.focus .tg:not(.on){opacity:.1}
 .focus .node:not(.on){opacity:.28}
 .node.off{opacity:.18!important}
 .bars rect{fill:var(--ink)} .bars rect.z{opacity:.4}
@@ -349,6 +350,7 @@ code{font:12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
     <div class="group fold" id="f-type" role="group" aria-label="Тип связи"></div>
     <button class="btn chip" id="ext-toggle" type="button" hidden></button>
     <button class="btn idle" id="reset" type="button">Сбросить</button>
+    <div class="group" id="off-row" role="group" aria-labelledby="off-cap" hidden></div>
   </div>
   <main>
     <section class="card" id="stage" aria-label="Карта связей" tabindex="-1">
@@ -410,11 +412,13 @@ const coreZ=M.rows[0], rcls=n=>isExt(n)?'ext':'r'+(coreZ.indexOf(n.zone)+1);
 const types=Object.keys(M.types);
 E.forEach(e=>{if(!types.includes(e.type))types.push(e.type);});
 const typeName=t=>M.types[t]||t;
-const KNOWN=['supplier','investor','competitor','partner'];
+const KNOWN=['supplier','investor','credit','acquisition','competitor','partner'];
 const tcls=t=>'t-'+(KNOWN.includes(t)?t:'other');
 const pairKey=e=>[e.from,e.to].sort().join('|');
 const allPairs=new Map();E.forEach(e=>plus(allPairs,pairKey(e),e));
 const tight=e=>!eExt(e)&&allPairs.get(pairKey(e)).length>1; // тесная пара центра: две связи и больше
+// Пары, чьи линии видны целиком, хотя они и не жирные: список FULL в build.py — компания (все её связи) или одна пара
+const whole=key=>M.full.some(x=>x===key||key.split('|').includes(x)),wholeText=()=>{const c=M.full.filter(x=>byId.has(x)),n=c.filter(x=>!S.off.has(x)).map(short),rest=c.length<M.full.length;return[n.length?'связи '+n.join(' и '):'',rest?'отдельные пары':''].filter(Boolean).join(', ');};
 const pairSort=(a,b)=>(a.basis!=='document')-(b.basis!=='document')||types.indexOf(a.type)-types.indexOf(b.type);
 const other=(e,id)=>e.from===id?e.to:e.from;
 const short=id=>byId.get(id).short;
@@ -429,12 +433,13 @@ const edgeTitle=e=>e.directed?cap(e.label):cap(e.label)+': '+short(e.from)+' и 
 
 /* ---------- состояние ---------- */
 const VIEWS=['net','matrix','table'];
-const fresh=()=>({view:'net',layout:'zones',types:new Set(types),ext:extN.length>0,fold:true,thin:'stub',cols:'own',sel:null,at:null,q:''});
+const fresh=()=>({view:'net',layout:'zones',types:new Set(types),ext:extN.length>0,fold:true,thin:'stub',cols:'own',off:new Set(),sel:null,at:null,q:''});
 const S={...fresh(),hover:null,sort:['from',1]};
 const liveN=()=>S.ext?N:own, liveE=()=>S.ext?E:ownE, liveOrd=()=>S.ext?ordered:ordered.filter(n=>!isExt(n));
+const offN=n=>S.off.has(n.id),live=x=>selIds(x).every(id=>!S.off.has(id)&&(S.ext||!isExt(byId.get(id)))); // компании, скрытые по одной; место на карте за ними остаётся
 const inc=id=>liveE().filter(e=>e.from===id||e.to===id);
 const neigh=(id,list)=>new Set((list||inc(id)).map(e=>other(e,id)));
-const vis=e=>(S.ext||!eExt(e))&&S.types.has(e.type);
+const gone=e=>S.off.has(e.from)||S.off.has(e.to),vis=e=>(S.ext||!eExt(e))&&S.types.has(e.type)&&!gone(e);
 // Тесные пары центра — обычные линии со знаками, остальные пары — тонкие, одна на пару.
 // Связи компаний вокруг центра между собой видны при наведении, на экране выбранной компании и в матрице
 const LIMIT=40;
@@ -463,6 +468,7 @@ function writeHash(){
   if(S.view!==d.view)p.push('v='+S.view);
   const t=off(S.types,types);
   if(t.length)p.push('hide='+t.join(','));
+  if(S.off.size)p.push('off='+[...S.off].map(encodeURIComponent).join(','));
   if(S.ext!==d.ext)p.push('ext=0');if(!S.fold)p.push('full=1');if(S.thin==='full')p.push('thin=full');if(S.cols!=='own')p.push('cols=all');if(S.sel&&S.sel.k==='edge'&&S.at)p.push('at='+encodeURIComponent(S.at.id.replace('|','~')));
   if(S.sel)p.push(S.sel.k+'='+encodeURIComponent(S.sel.id.replace('|','~')));
   if(S.q)p.push('q='+encodeURIComponent(S.q));
@@ -478,11 +484,13 @@ function readHash(){
   const n=fresh();
   if(VIEWS.includes(g.v))n.view=g.v;
   (g.hide||'').split(',').forEach(t=>n.types.delete(t));
+  (g.off||'').split(',').forEach(id=>{if(byId.has(id))n.off.add(id);});
   if(g.ext==='0')n.ext=false;if(g.full==='1')n.fold=false;if(g.cols==='all'&&extN.length)n.cols='all';if(g.thin==='full')n.thin='full';if(g.q)n.q=g.q;
   if(g.node&&byId.has(g.node))n.sel={k:'node',id:g.node};
   else if(g.edge&&edgeById.has(g.edge))n.sel={k:'edge',id:g.edge};
   else if(g.pair){const a=g.pair.split('~').sort();if(a.length===2&&a[0]!==a[1]&&a.every(x=>byId.has(x)))n.sel={k:'pair',id:a.join('|')};}
   if(n.sel)n.at=n.sel.k!=='edge'?n.sel:!g.at&&!eExt(edgeById.get(n.sel.id))?null:byId.has(g.at)&&selIds(n.sel).includes(g.at)?{k:'node',id:g.at}:{k:'pair',id:pairKey(edgeById.get(n.sel.id))};
+  [n.sel,n.at].forEach(x=>{if(x)selIds(x).forEach(id=>n.off.delete(id));}); // адрес и скрывает компанию, и открывает её: открытая видна
   Object.assign(S,n);if(S.sel&&!S.ext&&selIds(S.sel).some(id=>isExt(byId.get(id))))S.sel=S.at=null;
   return true;
 }
@@ -499,7 +507,7 @@ const barsSvg=i=>s('svg',{class:'bars',width:strengths.length*5,height:4+strengt
 const hexD=(x,y,c)=>`M${-x},0L${-x+c},${-y}H${x-c}L${x},0L${x-c},${y}H${-x+c}Z`;
 const hexSvg=()=>s('svg',{class:'hx',width:18,height:12,viewBox:'-9 -6 18 12','aria-hidden':'true'},s('path',{class:'hex',d:hexD(8,4.8,3.6)}));
 const SY={supplier:['M-4,0H3M.2,-3.2L3.6,0L.2,3.2',0],competitor:['M-2.8,-2.8L2.8,2.8M2.8,-2.8L-2.8,2.8',0],
-  partner:['M-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0',0],investor:['M0,-4.4L4.4,0L0,4.4L-4.4,0Z',1]};
+  partner:['M-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0',0],investor:['M0,-4.4L4.4,0L0,4.4L-4.4,0Z',1],credit:['M-3.4,-1.8H3.4M-3.4,1.8H3.4',0],acquisition:['M-4.2,-2.8L-1.2,0L-4.2,2.8M4.2,-2.8L1.2,0L4.2,2.8',0]};
 function icon(e,x,y,rot){
   const sy=SY[e.type]||['M-3,0H3',0];
   return s('g',{class:'ic '+tcls(e.type)+' '+e.basis,transform:`translate(${x},${y})`},s('circle',{class:'bg',r:7.6}),
@@ -774,7 +782,26 @@ function drawEdges(){
     if(o.g)b.push(s('g',{class:'gl','data-g':e.id},icon(e,f1(o.g.x),f1(o.g.y),e.type==='supplier'?f1(o.g.rot):0)));
   });
   eg.replaceChildren(...a);gg.replaceChildren(...b);
+  gg.append(...marks());
   hg.replaceChildren(...NET.tr.map(o=>{const d=pathD(o),q=stub(o);return s('g',{class:'th','data-p':o.e.id,style:`--d:${q.d}`},s('path',{class:'ln',d}),s('path',{class:'hit','data-full':d,'data-stub':q.hit,d:q.hit}));}));
+}
+// Знаки на тонкой линии, видимой целиком: по одному на связь, в ряд, там, где меньше мешают подписям и другим знакам
+const MARK=.74;
+function marks(){
+  if(NET.compact)return[]; // на телефоне для них нет места: вид связи виден по цвету линии
+  const {P,zones,routes,tr}=NET,placed=routes.map(o=>o.g).filter(Boolean).map(g=>({x:g.x,y:g.y,r:8}));
+  return tr.filter(o=>whole(o.e.id)).map(o=>{
+    const es=[...allPairs.get(o.e.id)].sort(pairSort),at=t=>qp(o.p0,o.pc,o.p1,t),A=at(0),B=at(1),step=13/(hyp(B.x-A.x,B.y-A.y)||1);let best=null;
+    for(const t of[.5,.44,.56,.38,.62,.32,.68,.26,.74,.2,.8]){
+      const pts=es.map((_,i)=>at(clamp(t+(i-(es.length-1)/2)*step,.04,.96)));let k=Math.abs(t-.5)*4;
+      for(const q of pts){for(const m of placed){const d=hyp(m.x-q.x,m.y-q.y);if(d<m.r+8)k+=(m.r+8-d)*.6;}
+        for(const p of P){if(inside(p,q,9))k+=9;else if(inLab(p,q,7))k+=6;}
+        for(const z of zones)if(q.y>z.y-6&&q.y<z.y+z.head+4&&q.x>z.x&&q.x<z.x+z.tw+6)k+=14;}
+      if(!best||k<best.k)best={k,t,pts};}
+    placed.push(...best.pts.map(q=>({x:q.x,y:q.y,r:6})));
+    const u=at(best.t-.01),v=at(best.t+.01),rot=Math.atan2(v.y-u.y,v.x-u.x)*180/Math.PI;
+    return s('g',{class:'tg','data-t':o.e.id},es.map((e,i)=>s('g',{class:'mk','data-m':e.id,transform:`translate(${f1(best.pts[i].x)},${f1(best.pts[i].y)}) scale(${MARK})`},icon(e,0,0,e.type==='supplier'?f1(rot+(e.from===o.e.from?0:180)):0))));
+  });
 }
 // Тонкая линия в покое — два штриха у своих знаков: видно, что связь есть и куда она идёт, а поле не превращается в клубок
 function stub(o){
@@ -810,7 +837,7 @@ function drawNet(){
     zg.append(s('g',{class:'zone'+(z.core?' core':'')},s('rect',{x:f1(z.x),y:f1(z.y),width:f1(z.w),height:f1(z.h),rx:6})));
     tg.append(zoneIcon(z.key,{x:f1(z.x+10),y:f1(z.y+7.5)}));
     z.title.forEach((t,k)=>tg.append(s('text',{x:f1(z.x+(k?10:32)),y:f1(z.y+20+k*16),text:t})));
-    z.sub.forEach((x,k)=>tg.append(s('text',{class:'sub',x:f1(z.x+10),y:f1(z.y+21+(z.title.length+k)*16),text:x})));
+    z.sub.forEach((x,k)=>tg.append(s('text',{class:'sub','data-z':z.key,x:f1(z.x+10),y:f1(z.y+21+(z.title.length+k)*16),text:x})));
   });
   [...L.P].sort((a,b)=>ordered.indexOf(a.n)-ordered.indexOf(b.n)).forEach(p=>{
     const n=p.n,c=L.compact;
@@ -829,12 +856,15 @@ function drawNet(){
 }
 function sizeNet(nd){ // высота карты растёт вместе с содержимым: страница прокручивается, а знаки не налезают друг на друга
   const st=document.documentElement.style,net=$('net');st.setProperty('--net-h',Math.max(420,nd)+'px');st.setProperty('--main-h',nd+$('stage').offsetHeight-net.clientHeight+'px');
+  // Строка «Скрыто» не отнимает высоту у карты: иначе раскладка пересчиталась бы и все компании сдвинулись. Страница становится длиннее на эту строку
+  const r=$('off-row');if(!r.hidden){r.style.position='absolute';const m=document.querySelector('main').getBoundingClientRect().height;r.style.position='';st.setProperty('--main-h',m+'px');}
 }
 
 /* ---------- экран выбранной компании или пары ---------- */
 // Одна линия на пару; соседи стоят столбцами, поэтому линии не пересекаются. Знаки на линии — отдельные связи
+const VERB={credit:'финансирует',acquisition:'покупает'}; // в подписи «кто что делает» нужен глагол
 function relText(es){let who='';const out=[];types.forEach(t=>{const l=es.filter(e=>e.type===t);if(!l.length)return;if(!l[0].directed){who='';out.push(...new Set(l.map(e=>e.label||typeName(t))));return;}
-    const from=[...new Set(l.map(e=>e.from))];if(from.length>1){who='';out.push(typeName(t)+' ⇄');}else{out.push((from[0]===who?'':from[0]+' ')+typeName(t));who=from[0];}});return out;}
+    const from=[...new Set(l.map(e=>e.from))];if(from.length>1){who='';out.push(typeName(t)+' ⇄');}else{out.push((from[0]===who?'':from[0]+' ')+(VERB[t]||typeName(t)));who=from[0];}});return out;}
 function strip(es,near,x,y,d){ // знаки связей в ряд от узла near; d — направление ряда
   let q=x;const els=es.map(e=>{const cx=q;q+=d*19;const sx=S.sel&&S.sel.k==='edge'&&S.sel.id===e.id,to=(e.from===near?1:-1)*d>0?0:180;let hd=null;
     if(e.directed&&e.type!=='supplier'){hd=s('path',{class:'hd',d:'M5,0L-4,-5L-4,5Z',transform:`translate(${f1(cx+d*14.5)},${y}) rotate(${to})`});q+=d*11;}
@@ -860,7 +890,8 @@ function drawFocus(){
     if(!two){const all=L.concat(R),k=Math.ceil(all.length/2);L=all.slice(0,k);R=all.slice(k);}
     const {H,rh}=start(Math.max(L.length,R.length,3)),cy=top+(H-top-24)/2,half=W/2,iw=l=>Math.max(0,...l.map(x=>stripW(x[1]))),nh=l=>l.some(x=>isExt(byId.get(x[0])))?HX:21;
     const side=(l,d)=>{const w=nh(l),tw=c?0:clamp(half-2*w-iw(l)-140,80,270),xn=d>0?10+tw+w:W-10-tw-w,xi=xn+d*(w+15);return{l,d,tw,xn,xi,xe:xi+d*iw(l),w};},A=side(L,1),B=side(R,-1);
-    const cx=c?clamp((A.xe+B.xe)/2,A.xe+36,W-60):half;
+    // На телефоне круг компании отодвигается от знаков тех строк, что стоят рядом с ним по высоте
+    const by=l=>iw(l.filter((_,i)=>Math.abs((i+.5-l.length/2)*rh)<44)),cx=c?Math.max(A.xi+by(L)+36,Math.min(clamp((A.xe+B.xe)/2,A.xe+36,W-60),B.xi-by(R)-36)):half;
     [A,B].forEach(({l,d,tw,xn,xi,xe,w})=>{const y0=cy-l.length*rh/2;l.forEach(([o,es],i)=>{const y=Math.round(y0+(i+.5)*rh),q=byId.get(o),x0=xn+d*(isExt(q)?HX:21),t=xn-d*(w+8),an=d>0?'end':'start';
       const g=s('g',{class:'fr'},phone()?s('g',{class:'trunk','data-p':[id,o].sort().join('|')},s('rect',{x:f1(Math.min(xi-d*10,xe)),y:y-22,width:f1(Math.abs(xe-xi)+10),height:44,fill:'transparent',style:'cursor:pointer'})):'',trunk([id,o].sort().join('|'),`M${f1(x0)},${y}H${f1(xe)}C${f1(xe+(cx-xe)*.6)},${y} ${f1(cx-(cx-xe)*.45)},${f1(cy+(y-cy)*.12)} ${f1(cx)},${f1(cy)}`,es),strip(es,o,xi,y,d),nodeAt(o,xn,y));
       if(tw){const rel=relText(es),slim=tw<150,part='';let line=slim?part:rel.join(', '),k=rel.length;while(!slim&&textW(line,F_SUB)>tw&&k>1)line=rel.slice(0,--k).join(', ')+` и ещё ${rel.length-k}`;
@@ -901,12 +932,14 @@ function paintNet(){
   const f=S.hover||S.sel,{onN,onE}=focusSets(f);
   svg.classList.toggle('focus',!!f);svg.classList.toggle('stubs',S.thin!=='full');svg.classList.toggle('dense',ownE.filter(e=>drawn(e,NONE)).length>LIMIT);
   svg.querySelectorAll('.edge,.gl').forEach(g=>{const id=g.dataset.e||g.dataset.g;g.style.display=drawn(edgeById.get(id),onE)?'':'none';g.classList.toggle('on',onE.has(id));});
-  svg.querySelectorAll('.node').forEach(g=>{const id=g.dataset.n,sel=S.mark===id;
+  svg.querySelectorAll('.node').forEach(g=>{const id=g.dataset.n,sel=S.mark===id;g.style.display=S.off.has(id)?'none':'';
     g.classList.toggle('on',onN.has(id));g.classList.toggle('sel',sel);g.classList.toggle('was',S.was===id&&!f);g.setAttribute('aria-pressed',sel);});
   svg.querySelectorAll('.th').forEach(g=>{const key=g.dataset.p,all=direct(key),on=all.some(e=>onE.has(e.id)),es=on?(eExt(all[0])?all:[]):thinE(key);g.style.display=es.length?'':'none';g.classList.toggle('on',on);if(!es.length)return;
-    const q=g.querySelector('.hit');q.setAttribute('d',S.thin==='full'?q.dataset.full:q.dataset.stub);
-    const one=new Set(es.map(e=>e.type)).size===1;g.setAttribute('class','th '+(one?tcls(es[0].type):'mix')+' document'+(on?' on':''));});
-  const mk=[...S.types].sort().join()+S.ext;if(NET.mk!==mk){NET.mk=mk;svg.querySelectorAll('.node').forEach(g=>{const n=byId.get(g.dataset.n),p=NET.at.get(n.id),r=g.querySelector('.rg');if(r&&p)r.replaceWith(ring(n,p,mixOf(n.id)));});}
+    const q=g.querySelector('.hit');q.setAttribute('d',S.thin==='full'||whole(key)?q.dataset.full:q.dataset.stub);
+    const one=new Set(es.map(e=>e.type)).size===1;g.setAttribute('class','th '+(one?tcls(es[0].type):'mix')+' document'+(whole(key)?' whole':'')+(on?' on':''));});
+  svg.querySelectorAll('.tg').forEach(g=>{const es=new Set(thinE(g.dataset.t).map(e=>e.id)),on=direct(g.dataset.t).some(e=>onE.has(e.id));g.classList.toggle('on',on);g.querySelectorAll('.mk').forEach(m=>{m.style.display=es.has(m.dataset.m)?'':'none';});});
+  svg.querySelectorAll('.sub[data-z]').forEach(t=>{const z=NET.zones.find(z=>z.key===t.dataset.z);t.textContent=comp(z.nodes.filter(n=>!offN(n)).length)+(z.core?' в центре':'');});
+  const mk=[...S.types].sort().join()+S.ext+[...S.off].sort();if(NET.mk!==mk){NET.mk=mk;svg.querySelectorAll('.node').forEach(g=>{const n=byId.get(g.dataset.n),p=NET.at.get(n.id),r=g.querySelector('.rg');if(r&&p)r.replaceWith(ring(n,p,mixOf(n.id)));});}
   const seen=liveE().filter(vis);svg.querySelectorAll('.node .xc').forEach(t=>{const id=t.parentNode.dataset.n;t.textContent='связь с '+(isExt(byId.get(id))?degOwn(id,seen):neigh(id,seen.filter(e=>e.from===id||e.to===id)).size);});
 }
 
@@ -957,7 +990,7 @@ function tip(key,make,x,y,box){
     t.style.left=best.L+'px';t.style.top=best.T+'px';};
   if(wait)tipT=setTimeout(show,wait);else show();
 }
-const NOUN={supplier:'Поставка',investor:'Вложение',partner:'Партнёрство',competitor:'Конкуренция'},noun=t=>NOUN[t]||cap(typeName(t));
+const NOUN={supplier:'Поставка',investor:'Вложение',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'},noun=t=>NOUN[t]||cap(typeName(t));
 const AMOUNT=/((?:(?:не менее|не более|более|около|примерно|почти|до|ещё) )*(?:(?:USD|EUR|KRW)\s\d[\d\s,.]*(?:\s?(?:млн|млрд|трлн))?|\d[\d\s,.]*\s?(?:ГВт|МВт)|\d[\d,.]*%))/;
 const rich=t=>t.split(AMOUNT).map((x,i)=>{if(!(i%2))return x;const v=x.trimEnd();return[h('b',{text:v}),x.slice(v.length)];}); // суммы и мощности — жирным вместе с оговорками «до», «около»
 const PRESS=/\s*\(вторичный источник\)/,isPress=e=>e.sources.every(x=>/вторичн/.test(x.title));
@@ -969,7 +1002,7 @@ function badge(n,r=27){const x=isExt(n),p=x?{hx:HX+6,hy:19,fs:13,ring:true}:{r,r
 const who=(n,title)=>h('div',{class:'who'},badge(n),h('div',{},title||h('b',{text:n.short}),h('span',{class:'grp'},zoneIcon(n.zone),n.ai_channel),h('span',{class:'grp',text:cap(n.listing)})));
 // Связи компании по видам: знак и цвет те же, что на карте и в кольце
 function ledger(n,go){ // go — в панели: название вида ведёт к его группе ниже
-  const l=inc(n.id).filter(vis),rows=[['supplier','Поставляет',e=>e.from===n.id,0],['supplier','Закупает у',e=>e.to===n.id,180],['investor','Вложилась в',e=>e.from===n.id,0],['investor','Инвесторы',e=>e.to===n.id,0],['partner','Партнёры',()=>true,0],['competitor','Конкуренты',()=>true,0]]
+  const l=inc(n.id).filter(vis),rows=[['supplier','Поставляет',e=>e.from===n.id,0],['supplier','Закупает у',e=>e.to===n.id,180],['investor','Вложилась в',e=>e.from===n.id,0],['investor','Инвесторы',e=>e.to===n.id,0],['credit','Финансирует',e=>e.from===n.id,0],['credit','Её финансируют',e=>e.to===n.id,0],['acquisition','Покупает',e=>e.from===n.id,0],['acquisition','Её покупает',e=>e.to===n.id,0],['partner','Партнёры',()=>true,0],['competitor','Конкуренты',()=>true,0]]
     .map(([t,k,f,rot])=>[t,k,l.filter(e=>e.type===t&&f(e)),rot]).filter(r=>r[2].length);
   return rows.length?h('div',{class:'ledger'},rows.map(([t,k,es,rot])=>{const ids=[...new Set(es.map(e=>other(e,n.id)))].sort((a,b)=>degAll.get(b)-degAll.get(a));
     const lg='lg-'+t+(es[0].directed&&es[0].to===n.id?1:0);return[iconSvg({type:t,basis:'document'},rot),go?h('button',{class:'lk',type:'button',text:k,on:{click:()=>jump($(lg))}}):h('span',{text:k}),h('span',{class:'tks',text:ids.slice(0,3).join(', ')+(ids.length>3?` +${ids.length-3}`:'')}),h('b',{text:ids.length})];})):h('div',{class:'role',text:'При этих фильтрах связей нет'});
@@ -998,6 +1031,7 @@ const bodyBox=el=>{const r=(el.querySelector('.rg')||el.querySelector('.body')||
 function select(sel){
   const from=S.at&&S.view==='net'?selIds(S.at)[0]:null;
   if(sel&&!S.ext&&selIds(sel).some(id=>isExt(byId.get(id))))S.ext=true;
+  if(sel)selIds(sel).forEach(id=>S.off.delete(id)); // скрытую компанию нашли поиском — она возвращается
   const was=JSON.stringify(S.at);S.mark=null;
   if(!sel)S.at=null;else if(sel.k!=='edge')S.at={k:sel.k,id:sel.id};
   else{const e=edgeById.get(sel.id),stay=S.at&&(S.at.k==='node'?[e.from,e.to].includes(S.at.id):[e.from,e.to].some(x=>S.at.id.split('|').includes(x)));if(!stay)S.at=eExt(e)||S.at?{k:'pair',id:pairKey(e)}:null;}
@@ -1026,7 +1060,7 @@ const edgeBtn=(e,id)=>h('button',{class:'hd',type:'button',on:{click:()=>select(
 const edgeItem=(e,id)=>{const o=id&&other(e,id),extra=e.label&&!e.label.includes(typeName(e.type))?e.label:'';
   return h('li',{},id?h('button',{class:'hd',type:'button','aria-label':edgeTitle(e),on:{click:()=>select({k:'edge',id:e.id})}},iconSvg(e,rotFor(e,id)),h('span',{},short(o),extra?h('small',{text:' · '+extra}):null),isExt(byId.get(o))?hexSvg():null):edgeBtn(e),edgeBody(e));};
 // Связи компании по направлению и типу: кому поставляет, от кого получает, вложения, остальное
-const GN={supplier:['Поставляет','Закупает у'],investor:['Вложилась в','Инвесторы']};
+const GN={supplier:['Поставляет','Закупает у'],investor:['Вложилась в','Инвесторы'],credit:['Кредитует, даёт гарантии','Кредиты и гарантии от'],acquisition:['Покупает','Её покупает']};
 function linkGroups(n,list){
   const m=new Map();types.forEach(t=>[0,1].forEach(k=>{const l=list.filter(e=>e.type===t&&(e.directed&&e.to===n.id?1:0)===k);if(l.length)m.set(t+k,{l,t,k});}));
   return[...m].map(([key,{l,t,k}])=>({key,l:l.sort((a,b)=>isExt(byId.get(other(a,n.id)))-isExt(byId.get(other(b,n.id)))||pairSort(a,b)),name:l[0].directed?(GN[t]||[cap(typeName(t))+' →',cap(typeName(t))+' ←'])[k]:cap(typeName(t))}));
@@ -1045,7 +1079,7 @@ function jump(el){ // к группе связей: прокручивается
 }
 function pathPicker(n){
   const near=new Set(neigh(n.id,inc(n.id).filter(vis))),one=[],none=[],dir=[];
-  liveOrd().filter(x=>x!==n).forEach(x=>{const d=near.has(x.id),v=d?0:via(n.id,x.id).length;(d?dir:v?one:none).push(h('option',{value:x.id,text:`${x.id} — ${x.short}${d?'':v?`, общих: ${v}`:''}`}));});
+  liveOrd().filter(x=>x!==n&&!offN(x)).forEach(x=>{const d=near.has(x.id),v=d?0:via(n.id,x.id).length;(d?dir:v?one:none).push(h('option',{value:x.id,text:`${x.id} — ${x.short}${d?'':v?`, общих: ${v}`:''}`}));});
   const og=(t,l)=>l.length?h('optgroup',{label:t},l):null;
   return h('div',{class:'path'},h('label',{for:'path-select',text:'Как связана с другой компанией'}),
     h('div',{class:'go'},h('select',{id:'path-select',on:{ // стрелки только перебирают список; экран меняют Enter, кнопка или выбор мышью
@@ -1060,13 +1094,14 @@ function panel(){
   if(!sel){
     out.push(head('Обзор'),h('p',{class:'muted',text:'Выберите компанию: карта покажет только её связи, а здесь появятся формулировки и документы.'}),
       S.view==='net'?h('p',{class:'muted mouse-only',text:'Shift + щелчок по двум компаниям покажет, как они связаны. Узел можно перетащить; Ctrl + колесо меняет масштаб.'}):null,S.view==='net'?h('p',{class:'muted touch-only',text:'Двумя пальцами карту можно увеличить и сдвинуть.'}):null);
-    if(S.view==='net'){const thin=foldOn||S.ext&&extN.length;out.push(h('p',{class:'muted',id:'fold-note',text:`Жирные линии — ${foldOn?'пары центра с двумя и более связями':'все связи центра'}. `+(thin?`${S.thin==='full'?'Тонкие линии':'Короткие штрихи у знаков'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`:'')+(S.ext&&extN.length?' Связи компаний вокруг центра между собой видны при наведении.':'')}));}
-    out.push(h('h3',{text:'Со сколькими компаниями центра есть связь'}),h('p',{class:'muted',text:'С учётом фильтров.'+(S.ext?' После «+» — компании вокруг центра.':'')}),rankRows(own,'own'));
-    if(S.ext&&extN.length)out.push(h('h3',{class:'ty'},hexSvg(),'Вокруг центра'),h('p',{class:'muted',text:M.selection}),rankRows(extN,'ext'));
+    if(S.view==='net'){const thin=foldOn||S.ext&&extN.length;out.push(h('p',{class:'muted',id:'fold-note',text:`Жирные линии — ${foldOn?'пары центра с двумя и более связями':'все связи центра'}. `+(thin?`Тонкие со знаками — ${wholeText()}; серая линия значит, что между компаниями несколько видов связей. `+`${S.thin==='full'?'Тонкие без знаков':'Короткие штрихи'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`:'')+(S.ext&&extN.length?' Связи компаний вокруг центра между собой видны при наведении.':'')}));}
+    out.push(h('h3',{text:'Со сколькими компаниями центра есть связь'}),h('p',{class:'muted',text:'С учётом фильтров.'+(S.ext?' После «+» — компании вокруг центра.':'')}),rankRows(own.filter(n=>!offN(n)),'own'));
+    if(S.ext&&extN.length)out.push(h('h3',{class:'ty'},hexSvg(),'Вокруг центра'),h('p',{class:'muted',text:M.selection}),rankRows(extN.filter(n=>!offN(n)),'ext'));
   }else if(sel.k==='node'){
     const n=byId.get(sel.id),x=isExt(n),all=inc(n.id),v=all.filter(vis).sort(pairSort),nb=[...neigh(n.id)],no=nb.filter(id=>!isExt(byId.get(id))).length,nx=nb.length-no;
     out.push(head(`${n.short} (${n.id})`,close));
     out.push(who(n,h('div',{text:n.name})));
+    out.push(h('button',{class:'btn',type:'button',id:'hide-company',title:'Убрать компанию и её связи с карты. Вернуть можно в строке «Скрыто» над картой',on:{click:()=>hide(n.id)}},s('svg',{class:'zi',width:16,height:16,viewBox:'0 0 16 16','aria-hidden':'true'},s('path',{d:'M6.2,3.7A7,7 0 0,1 8,3.5C11.5,3.5 13.8,6.2 14.5,8a8.6,8.6 0 0,1 -1.7,2.5M10.3,12A6.6,6.6 0 0,1 8,12.5C4.5,12.5 2.2,9.8 1.5,8A8.4,8.4 0 0,1 4,4.8M6.6,6.6a2,2 0 0,0 2.8,2.8M2.5,2.5l11,11'})),'Скрыть с карты'));
     if(x)out.push(h('p',{class:'outside'},hexSvg(),h('span',{},h('b',{text:cap(extLabel)}),' — связь с '+withComp(degOwn(n.id))+' центра')));
     // сверху — то, что нужно для чтения связей; остальное о компании раскрывается
     out.push(h('dl',{class:'kv'},kv('Роль',cap(n.role)),kv('Связь с ИИ',barsSvg(rank(n)),' ',h('b',{text:cap(n.ai_strength)}))));
@@ -1077,7 +1112,7 @@ function panel(){
     const wh=[no?`с ${withComp(no)} центра`:'',nx?`${no?nx:'с '+withComp(nx)} вокруг`:''];
     out.push(h('h3',{text:`Связи: ${all.length}${all.length?' — '+wh.filter(Boolean).join(' и '):''}`}));
     if(!all.length)out.push(h('p',{class:'muted',text:'В данных нет связей этой компании с другими компаниями карты.'}));
-    if(v.length<all.length)out.push(h('p',{class:'muted'},`Фильтром скрыто: ${all.length-v.length}. `,h('button',{class:'lk',type:'button',id:'show-hidden',text:'Показать все',on:{click:()=>{S.types=new Set(types);S.ext=S.ext||extN.length>0;filtered();}}})));
+    if(v.length<all.length)out.push(h('p',{class:'muted'},`Фильтром скрыто: ${all.length-v.length}. `,h('button',{class:'lk',type:'button',id:'show-hidden',text:'Показать все',on:{click:()=>{S.types=new Set(types);S.off.clear();S.ext=S.ext||extN.length>0;filtered();}}})));
     const gs=linkGroups(n,v);
     if(gs.length)out.push(ledger(n,true));
     gs.forEach(g=>out.push(h('h3',{class:'gt',id:'lg-'+g.key,tabindex:-1},iconSvg(g.l[0],rotFor(g.l[0],n.id)),g.name,h('span',{class:'n',text:g.l.length})),h('ul',{class:'links'},g.l.map(e=>edgeItem(e,n.id)))));
@@ -1094,7 +1129,7 @@ function panel(){
       const hid=(allPairs.get(key)||[]).length-rest.length,v=via(...ids);
       if(!rest.length)out.push(h('h3',{text:'Напрямую'}),h('p',{class:'muted',text:hid?`Прямые связи есть, но скрыты фильтром: ${hid}.`:'Прямой связи в данных нет.'}));
       out.push(h('h3',{text:`Через одну общую компанию: ${v.length}`}));
-      out.push(h('p',{class:'muted',text:v.length?'Общая компания — это две отдельные записи, а не доказательство влияния одной стороны на другую.':'Общей компании нет'+(S.ext&&S.types.size===types.length?'.':' при текущих фильтрах.')}));
+      out.push(h('p',{class:'muted',text:v.length?'Общая компания — это две отдельные записи, а не доказательство влияния одной стороны на другую.':'Общей компании нет'+(S.ext&&!S.off.size&&S.types.size===types.length?'.':' при текущих фильтрах.')}));
       if(v.length)out.push(h('ul',{class:'links'},v.map(x=>h('li',{},btnNode(x.c),x.ea.concat(x.eb).map(y=>h('div',{class:'step'},edgeBtn(y)))))));
     }
   }
@@ -1104,7 +1139,7 @@ function panel(){
 /* ---------- матрица ---------- */
 let mxCell='';
 function matrix(){
-  const v=new Map(),mine=ordered.filter(n=>!isExt(n)),xs=S.ext?XG.flatMap(g=>g.nodes):[],many=S.cols==='all'&&xs.length>0,cols=mine.concat(many?xs:[]);E.filter(vis).sort(pairSort).forEach(e=>plus(v,pairKey(e),e));
+  const v=new Map(),mine=own.filter(n=>!offN(n)),groups=S.ext?XG.map(g=>({key:g.key,nodes:g.nodes.filter(n=>!offN(n))})).filter(g=>g.nodes.length):[],xs=groups.flatMap(g=>g.nodes),many=S.cols==='all'&&xs.length>0,cols=mine.concat(many?xs:[]);E.filter(vis).sort(pairSort).forEach(e=>plus(v,pairKey(e),e));
   const has=(a,b)=>a!==b&&v.has([a.id,b.id].sort().join('|')),edge=n=>{const p=cols[cols.indexOf(n)-1];return !p?'':isExt(n)!==isExt(p)?'xc ':(isExt(n)?xg(p)!==xg(n):p.zone!==n.zone)?'gc ':'';};
   const selKey=S.sel&&S.sel.k!=='node'?(S.sel.k==='edge'?pairKey(edgeById.get(S.sel.id)):S.sel.id):null,selN=S.sel&&S.sel.k==='node'?S.sel.id:null;
   const head=h('tr',{},h('th',{scope:'col',text:'Строка → столбец'}),h('th',{scope:'col',class:'ct',text:'в центре'}),cols.map(n=>h('th',{scope:'col',class:edge(n)+(selN===n.id?'hl':'')},h('button',{type:'button',tabindex:-1,'aria-label':n.short+(isExt(n)?', '+extLabel:''),on:{click:()=>pick('node',n.id)}},isExt(n)&&!many?hexSvg():null,n.id))));
@@ -1121,7 +1156,7 @@ function matrix(){
       return td;}));
   const gh=(...t)=>h('tr',{},h('th',{class:'gh',colspan:cols.length+2,scope:'colgroup'},h('span',{},...t))),body=[];
   if(xs.length)body.push(gh('Центр'));mine.forEach((n,i)=>body.push(row(n,i&&mine[i-1].zone!==n.zone?'gs':'')));
-  if(xs.length)XG.forEach(g=>{body.push(gh(cap(g.key),h('small',{text:' · вокруг'})),...g.nodes.map(n=>row(n,'')));});
+  groups.forEach(g=>{body.push(gh(cap(g.key),h('small',{text:' · вокруг'})),...g.nodes.map(n=>row(n,'')));});
   const foot=xs.length?h('tr',{},h('th',{scope:'row',text:'Связано вокруг'}),h('td',{class:'ct'}),cols.map(b=>h('td',{class:edge(b),text:xs.filter(a=>has(a,b)).length}))):null;
   $('matrix').replaceChildren(h('table',{class:'mx'+(many?' many':'')},h('caption',{class:'sr',text:'Матрица связей: стрелка вправо — от компании в строке к компании в столбце, влево — наоборот'}),h('thead',{},head),h('tbody',{},body),foot?h('tfoot',{},foot):null));
   if(!tab){const b=$('matrix').querySelector('td button');if(b)b.tabIndex=0;}
@@ -1165,7 +1200,7 @@ function cbShow(q){
 function cbDraw(){
   const inp=$('company-search'),l=$('company-list');l.hidden=!CB.open;inp.setAttribute('aria-expanded',CB.open);
   if(!CB.open){inp.removeAttribute('aria-activedescendant');l.replaceChildren();return;}
-  l.replaceChildren(...(CB.list.length?CB.list.map((n,i)=>h('li',{role:'option',id:'opt-'+n.id,'aria-selected':i===CB.i?'true':'false',on:{click:()=>cbPick(n)}},isExt(n)?hexSvg():barsSvg(rank(n)),h('b',{text:n.id}),h('span',{text:n.short}),h('small',{text:isExt(n)?extLabel+(S.ext?'':', скрыта'):''}))):[h('li',{class:'none',role:'presentation',text:'Такой компании на карте нет'})]));
+  l.replaceChildren(...(CB.list.length?CB.list.map((n,i)=>h('li',{role:'option',id:'opt-'+n.id,'aria-selected':i===CB.i?'true':'false',on:{click:()=>cbPick(n)}},isExt(n)?hexSvg():barsSvg(rank(n)),h('b',{text:n.id}),h('span',{text:n.short}),h('small',{text:[isExt(n)?extLabel:'',offN(n)||isExt(n)&&!S.ext?'скрыта':''].filter(Boolean).join(', ')}))):[h('li',{class:'none',role:'presentation',text:'Такой компании на карте нет'})]));
   if(CB.i>=0){inp.setAttribute('aria-activedescendant','opt-'+CB.list[CB.i].id);l.children[CB.i].scrollIntoView({block:'nearest'});}else inp.removeAttribute('aria-activedescendant');
 }
 function cbClose(){CB.open=false;cbDraw();}
@@ -1206,8 +1241,8 @@ function statics(){
     ...types.map(t=>h('span',{class:'tkey'},typeIcon(t),typeName(t))),
     h('span',{class:'o'},s('svg',{width:14,height:14,'aria-hidden':'true'},s('circle',{class:'lg',cx:7,cy:7,r:6})),'центр'),
     extN.length?h('span',{id:'legend-ext'},hexSvg(),'вокруг центра'):null,
-    h('span',{class:'o'},s('svg',{width:16,height:16,viewBox:'-8 -8 16 16','aria-hidden':'true'},types.map((t,i)=>s('circle',{class:tcls(t),r:6,fill:'none',stroke:'var(--c)','stroke-width':3,pathLength:100,'stroke-dasharray':'21 100','stroke-dashoffset':-25*i-2}))),'кольцо — доли видов связей'),
-    h('span',{class:'o'},lineSvg(2.4),h('span',{id:'legend-main'})),h('span',{class:'o',id:'legend-thin'},s('svg',{width:26,height:8,'aria-hidden':'true'},s('path',{stroke:'currentColor','stroke-width':1.3,fill:'none'})),h('span',{})),
+    h('span',{class:'o'},s('svg',{width:16,height:16,viewBox:'-8 -8 16 16','aria-hidden':'true'},types.map((t,i)=>s('circle',{class:tcls(t),r:6,fill:'none',stroke:'var(--c)','stroke-width':3,pathLength:100,'stroke-dasharray':`${f1(100/types.length-4)} 100`,'stroke-dashoffset':f1(-100/types.length*i-2)}))),'кольцо — доли видов связей'),
+    h('span',{class:'o'},lineSvg(2.4),h('span',{id:'legend-main'})),h('span',{class:'o',id:'legend-whole'},lineSvg(1.5),h('span',{})),h('span',{class:'o',id:'legend-thin'},s('svg',{width:26,height:8,'aria-hidden':'true'},s('path',{stroke:'currentColor','stroke-width':1.3,fill:'none'})),h('span',{})),
     h('span',{},barsSvg(0),'прямая связь с ИИ'),h('span',{},barsSvg(1),'косвенная')]);
   const zb=(id,t,label,fn)=>h('button',{class:'btn',type:'button',id,'aria-label':label,title:label,text:t,on:{click:fn}});
   put($('float'),{},[h('button',{class:'btn',type:'button',id:'unmove',hidden:true,text:'Вернуть узлы',title:'Вернуть перемещённые узлы на место',on:{click:unmove}}),
@@ -1220,10 +1255,22 @@ function reset(){
   const view=S.view,layout=S.layout;Object.assign(S,fresh(),{view});$('table-search').value='';
   if(MOVED[layout].size)unmove();if(NET)zoomTo(1);select(null);
 }
-function filtered(){
+function filtered(was){ // was — компания, которую только что вернули: к ней уходит фокус
   const x=S.sel;
-  if(x&&(!S.ext&&selIds(x).some(id=>isExt(byId.get(id)))||x.k==='edge'&&!vis(edgeById.get(x.id))))S.sel=S.at&&(S.ext||!selIds(S.at).some(id=>isExt(byId.get(id))))?S.at:null;if(!S.sel)S.at=null;
-  S.hover=null;S.was=null;tip(null);render();
+  if(x&&(!live(x)||x.k==='edge'&&!vis(edgeById.get(x.id))))S.sel=S.at&&live(S.at)?S.at:null;if(!S.sel)S.at=null;
+  S.hover=null;S.was=was||null;tip(null);render();
+}
+// Скрыть одну компанию и вернуть её (или всех сразу). Компанию вокруг центра нельзя вернуть, пока скрыты все компании вокруг
+function hide(id){
+  S.off.add(id);S.mark=null;filtered();$('panel').scrollTop=0;
+  const b=$('off-row').getBoundingClientRect();if(b.top<0)window.scrollBy({top:b.top-6}); // с панели на телефоне — к карте: видно, что изменилось и где вернуть
+}
+function show(ids){ids.forEach(id=>{S.off.delete(id);if(isExt(byId.get(id)))S.ext=true;});filtered(ids.length===1?ids[0]:null);}
+function offRow(){
+  const r=$('off-row'),x=()=>s('svg',{width:10,height:10,viewBox:'0 0 10 10','aria-hidden':'true'},s('path',{d:'M1.5,1.5L8.5,8.5M8.5,1.5L1.5,8.5',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round'}));
+  r.hidden=!S.off.size;r.replaceChildren(...(S.off.size?[h('span',{class:'cap',id:'off-cap',text:'Скрыто:'}),
+    ...[...S.off].map(id=>h('button',{class:'btn',type:'button',id:'off-'+id,'data-off':id,title:'Вернуть на карту','aria-label':`${short(id)}: вернуть на карту`,on:{click:()=>show([id])}},short(id),x())),
+    h('button',{class:'btn',type:'button',id:'off-all',text:'Показать всех',on:{click:()=>show([...S.off])}})]:[]));
 }
 function paintStage(){ // перерисовка (в том числе при смене размера) не должна терять фокус клавиатуры
   const act=document.activeElement,id=$('net').contains(act)?act.id:null;
@@ -1234,19 +1281,19 @@ let still=false;const refocus=el=>{still=true;el.focus({preventScroll:true});sti
 // Сеть — одна остановка Tab: внутри стрелки ведут к ближайшему узлу по направлению
 let rove=null;
 function tabStop(id){
-  if(!NET||!NET.at)return;if(id)rove=id;const a=[...NET.at.values()],first=S.at&&NET.focus?selIds(S.at)[0]:rove&&NET.at.has(rove)?rove:(a.sort((p,q)=>p.x+p.y-q.x-q.y)[0]||{n:{}}).n.id;
+  if(!NET||!NET.at)return;if(id)rove=id;const a=[...NET.at.values()].filter(p=>!offN(p.n)),first=S.at&&NET.focus?selIds(S.at)[0]:rove&&NET.at.has(rove)&&!S.off.has(rove)?rove:(a.sort((p,q)=>p.x+p.y-q.x-q.y)[0]||{n:{}}).n.id;
   const to=id||first;$('net').querySelectorAll('.node').forEach(g=>g.setAttribute('tabindex',g.dataset.n===to?0:-1));
 }
 function roam(id,d){
-  const p=NET.at.get(id);let best=null;NET.at.forEach((q,k)=>{if(k===id)return;const along=(q.x-p.x)*d[0]+(q.y-p.y)*d[1],side=Math.abs((q.x-p.x)*d[1]-(q.y-p.y)*d[0]);if(along<4)return;const c=along+side*2;if(!best||c<best.c)best={c,k};});
+  const p=NET.at.get(id);let best=null;NET.at.forEach((q,k)=>{if(k===id||S.off.has(k))return;const along=(q.x-p.x)*d[0]+(q.y-p.y)*d[1],side=Math.abs((q.x-p.x)*d[1]-(q.y-p.y)*d[0]);if(along<4)return;const c=along+side*2;if(!best||c<best.c)best={c,k};});
   if(best){tabStop(best.k);$('node-'+best.k).focus({preventScroll:true});$('node-'+best.k).scrollIntoView({block:'nearest'});}
 }
-function resetState(){const d=fresh();$('reset').classList.toggle('idle',!(S.types.size<types.length||S.ext!==d.ext||S.fold!==d.fold||S.thin!==d.thin||S.cols!==d.cols||S.q||MOVED[S.layout].size));} // кнопка видна, когда есть что сбрасывать
+function resetState(){const d=fresh();$('reset').classList.toggle('idle',!(S.types.size<types.length||S.ext!==d.ext||S.fold!==d.fold||S.thin!==d.thin||S.cols!==d.cols||S.off.size||S.q||MOVED[S.layout].size));} // кнопка видна, когда есть что сбрасывать
 function render(){
   const act=document.activeElement,inP=$('panel').contains(act);leftTop=$('panel').scrollTop;
   foldState();
   const le=liveE(),set=(id,v)=>{$(id).textContent=v;},press=(id,v)=>$(id).setAttribute('aria-pressed',v);
-  types.forEach(t=>{press('type-'+t,S.types.has(t));$('type-'+t).querySelector('.n').textContent=le.filter(e=>e.type===t).length;});
+  types.forEach(t=>{press('type-'+t,S.types.has(t));$('type-'+t).querySelector('.n').textContent=le.filter(e=>e.type===t&&!gone(e)).length;});offRow();
   const changed=types.length-S.types.size;resetState();
   $('filters-toggle').textContent='Фильтры'+(changed?` · ${changed}`:'');
   if(extN.length){press('ext-toggle',S.ext);$('fact-ext').hidden=!S.ext;}
@@ -1261,12 +1308,12 @@ function render(){
   {const rest=S.ext&&extN.length>0;$('fold').hidden=!over||!foldable;$('fold').textContent='Все линии центра';$('fold').title='Показать жирными линиями все пары центра, а не только пары с двумя и более связями';press('fold',!foldOn);
     $('all').hidden=!rest||S.view==='table'||S.view==='matrix'&&V1.length===shown;$('all').textContent=S.view==='matrix'?`Ещё ${V1.length-shown}: вокруг, между собой`:'Все в матрице';}
   const thin=over&&(foldOn||S.ext&&extN.length>0),full=S.thin==='full';$('thin').hidden=!thin;$('thin').textContent='Тонкие линии';press('thin',full);$('hint').hidden=!over;
-  $('legend-main').textContent=foldOn?'две связи и больше':'связи центра';if(!thin)$('legend-thin').hidden=true;$('legend-thin').querySelector('path').setAttribute('d',full?'M1,4H25':'M1,4H8M18,4H25');$('legend-thin').lastChild.textContent=(full?'тонкие — ':'штрихи — ')+(foldOn?'остальные пары':'связи с компаниями вокруг');
+  $('legend-whole').lastChild.textContent=wholeText();$('legend-main').textContent=foldOn?'две связи и больше':'связи центра';if(!thin)$('legend-thin').hidden=$('legend-whole').hidden=true;$('legend-thin').querySelector('path').setAttribute('d',full?'M1,4H25':'M1,4H8M18,4H25');$('legend-thin').lastChild.textContent=(full?'тонкие — ':'штрихи — ')+(foldOn?'остальные пары':'связи с компаниями вокруг');
   $('empty').hidden=le.some(vis);
   if(net){paintStage();$('unmove').hidden=!over||!MOVED[S.layout].size;}else if(S.view==='matrix')matrix();else table();
   panel();writeHash();
   if(act&&act!==document.body&&(!document.contains(act)||!act.getClientRects().length||getComputedStyle(act).visibility==='hidden')){ // нажатая кнопка исчезла: фокус — на осмысленное место, а не в начало страницы
-    const vis1=id=>{const el=id&&$(id);return el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'?el:null;},to=vis1(act.id)||(S.was?vis1('node-'+S.was):null)||{reset:phone()?$('tab-'+S.view):$('company-search'),all:$('tab-'+S.view)}[act.id]||(inP?$('panel'):$('tab-'+S.view));refocus(to);}
+    const vis1=id=>{const el=id&&$(id);return el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'?el:null;},to=vis1(act.id)||(S.was?vis1('node-'+S.was):null)||{reset:phone()?$('tab-'+S.view):$('company-search'),all:$('tab-'+S.view),'hide-company':$('off-row').querySelector('[data-off]:nth-last-child(2)')}[act.id]||(inP?$('panel'):$('tab-'+S.view));refocus(to);}
 }
 
 /* ---------- события ---------- */

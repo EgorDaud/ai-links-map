@@ -173,10 +173,6 @@
    "'. Details are in the panel.'"
   ],
   [
-   "{supplier:'Поставка',investor:'Вложение',partner:'Партнёрство',competitor:'Конкуренция'}",
-   "{supplier:'Supply',investor:'Investment',partner:'Partnership',competitor:'Competition'}"
-  ],
-  [
    "/((?:(?:не менее|не более|более|около|примерно|почти|до|ещё) )*(?:(?:USD|EUR|KRW)\\s\\d[\\d\\s,.]*(?:\\s?(?:млн|млрд|трлн))?|\\d[\\d\\s,.]*\\s?(?:ГВт|МВт)|\\d[\\d,.]*%))/",
    "/((?:(?:at least|no more than|more than|about|nearly|up to) )*(?:(?:USD|EUR|KRW)\\s\\d(?:[\\d,.]*\\d)?(?:\\s(?:million|billion|trillion))?|\\d(?:[\\d,.]*\\d)?\\s(?:GW|MW)|\\d(?:[\\d,.]*\\d)?%))/"
   ],
@@ -311,10 +307,6 @@
   [
    "`Жирные линии — ${foldOn?'пары центра с двумя и более связями':'все связи центра'}. `",
    "`Bold lines: ${foldOn?'core pairs with two or more links':'all core links'}. `"
-  ],
-  [
-   "`${S.thin==='full'?'Тонкие линии':'Короткие штрихи у знаков'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`",
-   "`${S.thin==='full'?'Thin lines':'Short dashes at the symbols'}: ${foldOn?'all other pairs':'links to outer companies'}, one line per pair${S.thin==='full'?'':'; hover or select to see the full line'}.`"
   ],
   [
    "' Связи компаний вокруг центра между собой видны при наведении.'",
@@ -495,10 +487,6 @@
   [
    "'Под фильтр не попала ни одна связь.'",
    "'No links match the filter.'"
-  ],
-  [
-   "', скрыта'",
-   "', hidden'"
   ],
   [
    "'Такой компании на карте нет'",
@@ -695,6 +683,74 @@
   [
    "'связи с компаниями вокруг'",
    "'links to outer companies'"
+  ],
+  [
+   "{credit:'финансирует',acquisition:'покупает'}",
+   "{credit:'finances',acquisition:'acquires'}"
+  ],
+  [
+   "{supplier:'Поставка',investor:'Вложение',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'}",
+   "{supplier:'Supply',investor:'Investment',credit:'Credit or guarantee',acquisition:'Acquisition',partner:'Partnership',competitor:'Competition'}"
+  ],
+  [
+   "['credit','Финансирует',",
+   "['credit','Finances',"
+  ],
+  [
+   "['credit','Её финансируют',",
+   "['credit','Financed by',"
+  ],
+  [
+   "['acquisition','Покупает',",
+   "['acquisition','Acquires',"
+  ],
+  [
+   "['acquisition','Её покупает',",
+   "['acquisition','Acquired by',"
+  ],
+  [
+   "credit:['Кредитует, даёт гарантии','Кредиты и гарантии от'],acquisition:['Покупает','Её покупает']",
+   "credit:['Lends to, guarantees','Loans and guarantees from'],acquisition:['Acquires','Acquired by']"
+  ],
+  [
+   "[n.length?'связи '+n.join(' и '):'',rest?'отдельные пары':'']",
+   "[n.length?'links of '+n.join(' and '):'',rest?'selected pairs':'']"
+  ],
+  [
+   "`Тонкие со знаками — ${wholeText()}; серая линия значит, что между компаниями несколько видов связей. `",
+   "`Thin lines with symbols: ${wholeText()}; a gray line means the two companies have several types of links. `"
+  ],
+  [
+   "`${S.thin==='full'?'Тонкие без знаков':'Короткие штрихи'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`",
+   "`${S.thin==='full'?'Thin lines without symbols':'Short dashes'}: ${foldOn?'all other pairs':'links to outer companies'}, one line per pair${S.thin==='full'?'':'; hover or select to see the full line'}.`"
+  ],
+  [
+   "'Убрать компанию и её связи с карты. Вернуть можно в строке «Скрыто» над картой'",
+   "'Remove the company and its links from the map. Restore it in the “Hidden” row above the map'"
+  ],
+  [
+   "'Скрыть с карты'",
+   "'Hide from map'"
+  ],
+  [
+   "?'скрыта':''",
+   "?'hidden':''"
+  ],
+  [
+   "text:'Скрыто:'",
+   "text:'Hidden:'"
+  ],
+  [
+   "title:'Вернуть на карту'",
+   "title:'Restore to the map'"
+  ],
+  [
+   "`${short(id)}: вернуть на карту`",
+   "`${short(id)}: restore to the map`"
+  ],
+  [
+   "'Показать всех'",
+   "'Show all companies'"
   ]
  ],
  "text": {
@@ -855,7 +911,6 @@
   "Среди рисков компания называет то, что технологии ИИ могут непредсказуемо изменить рынок её продуктов и снизить спрос.": "Among its risks, the company says AI technologies may change the market for its products unpredictably and reduce demand.",
   "Autodesk 10-K за финансовый год до 31.01.2026": "Autodesk 10-K for the fiscal year to 31 January 2026",
   "Autodesk, релиз о результатах за III квартал 2027 финансового года (8-K, Ex. 99.1)": "Autodesk, results release for Q3 of fiscal year 2027 (8-K, Ex. 99.1)",
-  "Autodesk 10-Q за квартал до 31.10.2026": "Autodesk 10-Q for the quarter to 31 October 2026",
   "устройства и сервисы": "devices and services",
   "Модели берёт у Google (Gemini); выручка идёт от устройств и сервисов, а не от продажи ИИ": "Takes its models from Google (Gemini); revenue comes from devices and services, not from selling AI",
   "Разрабатывает и продаёт смартфоны, компьютеры, планшеты, носимые устройства и сервисы.": "Develops and sells smartphones, computers, tablets, wearables and services.",
@@ -874,24 +929,19 @@
   "ASML продаёт не чипы, а станки для фабрик, поэтому спрос на ИИ доходит до неё через расходы изготовителей чипов": "ASML sells machines for chip plants rather than chips, so AI demand reaches it through chipmakers' spending",
   "Продажи квартала до 27.09.2026 — EUR 11,7 млрд, чистая прибыль — EUR 5,0 млрд.": "Sales for the quarter to 27 September 2026 were EUR 11.7 billion, and net income was EUR 5.0 billion.",
   "На весь 2026 год компания ожидает продажи EUR 44–45 млрд.": "For the whole of 2026 the company expects sales of EUR 44–45 billion.",
-  "Рост заявок клиентов компания объясняет прежде всего их ожиданиями по вложениям в ИИ.": "The company attributes the growth in customer orders mainly to their expectations for AI investment.",
   "Крупнейший клиент дал 23,9% продаж 2025 года, два крупнейших — 38,0%; потерю ключевого клиента компания называет риском.": "The largest customer accounted for 23.9% of 2025 sales and the two largest for 38.0%; the company names the loss of a key customer as a risk.",
   "ASML 6-K, релиз от 14.10.2026": "ASML 6-K, release of 14 October 2026",
   "ASML 20-F за 2025 год": "ASML 20-F for 2025",
   "процессоры и контрактное производство чипов": "processors and contract chip manufacturing",
-  "Серверные процессоры растут на спросе дата-центров, но большая часть выручки пока от ПК": "Server processors are growing on data center demand, but most revenue still comes from PCs",
   "Intel проектирует и производит процессоры и другие полупроводники.": "Intel designs and makes processors and other semiconductors.",
   "Выручка III квартала 2026 года — USD 16,5 млрд против USD 13,7 млрд годом ранее.": "Q3 2026 revenue was USD 16.5 billion versus USD 13.7 billion a year earlier.",
-  "NVIDIA в декабре 2025 купила акции Intel на USD 5 млрд.": "In December 2025 NVIDIA bought USD 5 billion of Intel shares.",
   "Среди рисков — зависимость от немногих клиентов: три крупнейших дали 43% выручки 2025 года.": "Risks include dependence on a few customers: the three largest gave 43% of 2025 revenue.",
   "Intel, 10-K за 2025 год": "Intel, 10-K for 2025",
   "Intel, 10-Q за III кв. 2026": "Intel, 10-Q for Q3 2026",
   "архитектура процессоров": "processor architecture",
   "Выручка от всех чипов, включая смартфоны; доля дата-центров растёт": "Revenue comes from all chips, including smartphones; the data center share is growing",
-  "Разрабатывает и лицензирует процессорную архитектуру, с марта 2026 года продаёт собственный процессор Arm AGI CPU.": "Develops and licenses processor architecture, and since March 2026 has sold its own processor, the Arm AGI CPU.",
   "Выручка за июль–сентябрь 2026 года — USD 1,443 млрд (+27%).": "Revenue for July–September 2026 was USD 1.443 billion (+27%).",
   "Процессоры Amazon, Google, Microsoft и NVIDIA построены на её архитектуре; контроль у SoftBank.": "Amazon, Google, Microsoft and NVIDIA processors are built on its architecture; SoftBank controls it.",
-  "Среди рисков — вся выручка из Китая идёт через связанную сторону Arm China.": "Risks include all revenue from China coming through a related party, Arm China.",
   "Arm, отчёт на 30.09.2026": "Arm, report as of 30 September 2026",
   "Arm, письмо акционерам": "Arm, shareholder letter",
   "заказные чипы и соединения для дата-центров": "custom chips and connectivity for data centers",
@@ -960,7 +1010,6 @@
   "Cisco 8-K 12.11.2026, релиз (Ex. 99.1)": "Cisco 8-K of 12 November 2026, release (Ex. 99.1)",
   "Cisco 10-K за финансовый год до 25.07.2026": "Cisco 10-K for the fiscal year to 25 July 2026",
   "сетевые коммутаторы для дата-центров": "network switches for data centers",
-  "Крупные облака и покупатели ИИ-сетей дают около половины выручки, но долю именно ИИ отчёт не выделяет": "Large clouds and AI network buyers bring in about half of revenue, but the report does not break out AI's share",
   "Выручка квартала до 30.09.2026 — USD 3,66 млрд, на 58,5% больше, чем годом ранее.": "Revenue for the quarter to 30 September 2026 was USD 3.66 billion, up 58.5% on a year earlier.",
   "Облака и крупнейшие покупатели ИИ дали 48% выручки 2025 года.": "Clouds and the largest AI buyers brought in 48% of 2025 revenue.",
   "Компания предупреждает, что в основном зависит от чипов одного поставщика, Broadcom.": "The company warns that it relies mainly on chips from a single supplier, Broadcom.",
@@ -1055,7 +1104,6 @@
   "Релиз OpenAI и Broadcom о чипе Jalapeño, 24.06.2026": "OpenAI and Broadcom release on the Jalapeño chip, 24 June 2026",
   "21.10.2026 Autodesk объявила о плане подключить свой продукт NavPack к библиотекам NVIDIA PhysicsNeMo и Warp для автомобильного проектирования; суммы не названы": "On 21 October 2026 Autodesk announced a plan to connect its NavPack product to the NVIDIA PhysicsNeMo and Warp libraries for automotive design; no amounts were given",
   "Autodesk, релиз о NavPack и NVIDIA, 21.10.2026": "Autodesk, release on NavPack and NVIDIA, 21 October 2026",
-  "Autodesk, релиз о NavPack и NVIDIA на GTC Berlin, 21.10.2026": "Autodesk, release on NavPack and NVIDIA at GTC Berlin, 21 October 2026",
   "30.09.2026 Micron сообщила, что вместе с NVIDIA делает первую заказную память HBM4E (NVHBM) для будущих GPU и платформ NVLink Fusion; объёмы и сроки поставок не названы": "On 30 September 2026 Micron said it is making the first custom HBM4E memory (NVHBM) with NVIDIA for future GPUs and NVLink Fusion platforms; volumes and delivery dates were not given",
   "Micron, подготовленные замечания за IV квартал FY2026, 30.09.2026": "Micron, prepared remarks for Q4 FY2026, 30 September 2026",
   "AWS и Microsoft Azure сделали частное соединение своих облаков: предварительная версия с 31.08.2026, общая доступность — в ноябре 2026 года": "AWS and Microsoft Azure built a private connection between their clouds: in preview since 31 August 2026, with general availability in November 2026",
@@ -1178,7 +1226,6 @@
   "Релиз Oracle и Google Cloud от 30.07.2026": "Oracle and Google Cloud release of 30 July 2026",
   "Oracle называет Alphabet среди прямых конкурентов": "Oracle names Alphabet among its direct competitors",
   "Oracle поставляет OpenAI": "Oracle supplies OpenAI",
-  "Oracle строит для OpenAI мощности Stargate: 4,5 ГВт по соглашению от июля 2025 года, OpenAI оценивает партнёрство более чем в USD 300 млрд за пять лет. По сообщению прессы, в марте 2026 года стороны отказались от расширения площадки в Абилине на 600 МВт": "Oracle is building Stargate capacity for OpenAI: 4.5 GW under a July 2025 agreement, and OpenAI values the partnership at more than USD 300 billion over five years. According to a press report, in March 2026 the parties dropped a 600 MW expansion of the Abilene site",
   "OpenAI о соглашении с Oracle, 22.07.2025": "OpenAI on its agreement with Oracle, 22 July 2025",
   "OpenAI о доступе через Oracle, обновление 07.08.2026": "OpenAI on access through Oracle, updated 7 August 2026",
   "OpenAI о пяти новых площадках Stargate, 23.09.2025": "OpenAI on five new Stargate sites, 23 September 2025",
@@ -1349,13 +1396,11 @@
   "Blackstone вложилась в Anthropic": "Blackstone invested in Anthropic",
   "Фонды Blackstone участвовали в раундах Anthropic Series G (февраль 2026) и Series H (28.05.2026); суммы не раскрыты": "Blackstone funds took part in Anthropic's Series G (February 2026) and Series H (28 May 2026) rounds; the amounts are not disclosed",
   "Anthropic о раунде Series G": "Anthropic on its Series G round",
-  "Cisco — участник-основатель Project Glasswing (07.04.2026); 10.11.2026 объявила о добавлении Claude Mythos в AI Defense, сначала для отдельных корпоративных клиентов": "Cisco is a founding member of Project Glasswing (7 April 2026); on 10 November 2026 it announced the addition of Claude Mythos to AI Defense, at first for selected enterprise customers",
   "Cisco о Claude Mythos в AI Defense, 10.11.2026": "Cisco on Claude Mythos in AI Defense, 10 November 2026",
   "По сообщению OpenAI от 27.05.2026, Cisco широко развернула Codex в разработке и помогала доводить его до корпоративного уровня": "According to OpenAI on 27 May 2026, Cisco has deployed Codex widely in development and helped bring it up to enterprise level",
   "OpenAI о работе с Cisco, 27.05.2026": "OpenAI on its work with Cisco, 27 May 2026",
   "Alphabet поставляет OpenAI": "Alphabet supplies OpenAI",
   "OpenAI 31.03.2026 назвала Google Cloud среди своих поставщиков облака; сумма и объём не раскрыты": "On 31 March 2026 OpenAI named Google Cloud among its cloud providers; the value and volume are not disclosed",
-  "SpaceX в проспекте (июнь 2026) пишет, что продажа избыточных мощностей может сделать её конкурентом ИИ-облаков, в частности CoreWeave": "In its prospectus (June 2026) SpaceX writes that selling excess capacity may make it a competitor of AI clouds, CoreWeave in particular",
   "29.07.2026 AWS объявила об общей доступности прямого соединения AWS Interconnect с Oracle Cloud Infrastructure (сначала в регионе N. Virginia)": "On 29 July 2026 AWS announced general availability of a direct AWS Interconnect link to Oracle Cloud Infrastructure (first in the N. Virginia region)",
   "AWS, объявление об общей доступности соединения с OCI, 29.07.2026": "AWS, general availability of the link to OCI, 29 July 2026",
   "По блогу Microsoft Azure (обновлён 17.11.2026), соединение Azure Multicloud Interconnect с Google Cloud доступно в предварительной версии": "According to the Microsoft Azure blog (updated 17 November 2026), the Azure Multicloud Interconnect link to Google Cloud is available in preview",
@@ -1365,9 +1410,7 @@
   "Oracle поставляет NVIDIA": "Oracle supplies NVIDIA",
   "10.12.2025 Oracle сообщила, что остаток обязательств клиентов вырос за квартал на USD 68 млрд за счёт новых обязательств Meta, NVIDIA и других; доля NVIDIA не раскрыта": "On 10 December 2025 Oracle reported that its remaining customer commitments grew by USD 68 billion in the quarter on new commitments from Meta, NVIDIA and others; NVIDIA's share is not disclosed",
   "Oracle, релиз за II квартал финансового 2026 года, 10.12.2025": "Oracle, release for Q2 of fiscal 2026, 10 December 2025",
-  "25.07.2026 Samsung и Broadcom подписали меморандум о поставках памяти (включая HBM), контрактном производстве по нормам 2 нм и тоньше и упаковке; стороны оценивают сотрудничество более чем в USD 200 млрд до 2030 года, это не твёрдый заказ": "On 25 July 2026 Samsung and Broadcom signed a memorandum on memory supply (including HBM), contract manufacturing at 2 nm and below, and packaging; the parties value the cooperation at more than USD 200 billion through 2030, and this is not a firm order",
   "Samsung, релиз о расширении сотрудничества с Broadcom, 25.07.2026": "Samsung, release on expanded cooperation with Broadcom, 25 July 2026",
-  "09.06.2026 Broadcom с Apollo и кредитно-страховым подразделением Blackstone объявили платформу AI XPV для финансирования вычислительных мощностей на чипах Broadcom; первый транш USD 35 млрд ведёт Apollo совместно с Blackstone": "On 9 June 2026 Broadcom, Apollo and Blackstone's credit and insurance unit announced the AI XPV platform to finance computing capacity built on Broadcom chips; Apollo leads the first USD 35 billion tranche jointly with Blackstone",
   "Apollo, совместный релиз Broadcom, Apollo и Blackstone, 09.06.2026": "Apollo, joint release by Broadcom, Apollo and Blackstone, 9 June 2026",
   "22.04.2026 Siemens объявила о продолжении работы с TSMC: ИИ-автоматизация проектирования и сертификация своих программ под техпроцессы N3, N2, A16 и A14": "On 22 April 2026 Siemens announced continued work with TSMC: AI automation of design and certification of its software for the N3, N2, A16 and A14 processes",
   "Siemens, релиз о сотрудничестве с TSMC, 22.04.2026": "Siemens, release on its cooperation with TSMC, 22 April 2026",
@@ -1376,9 +1419,7 @@
   "10.08.2026 NVIDIA объявила меморандумы с Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs и KKR о платформах финансирования, цель — привлечь более USD 500 млрд стороннего капитала; окончательных договоров ещё нет": "On 10 August 2026 NVIDIA announced memorandums with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR on financing platforms, with the goal of raising more than USD 500 billion of outside capital; there are no final contracts yet",
   "NVIDIA, релиз о финансовых платформах, 10.08.2026": "NVIDIA, release on financing platforms, 10 August 2026",
   "NVIDIA вложилась в Intel": "NVIDIA invested in Intel",
-  "26.12.2025 закрыта сделка: NVIDIA купила 215 млн акций Intel на USD 5 млрд. В её отчёте о позициях на 30.09.2026 — 161,1 млн акций; причина разницы не выяснена": "The deal closed on 26 December 2025: NVIDIA bought 215 million Intel shares for USD 5 billion. Its holdings report as of 30 September 2026 shows 161.1 million shares; the reason for the difference has not been established",
   "NVIDIA 13F-HR от 16.11.2026": "NVIDIA 13F-HR of 16 November 2026",
-  "18.09.2025 NVIDIA и Intel объявили о совместной разработке нескольких поколений продуктов для дата-центров и ПК: Intel проектирует и выпускает заказные x86-процессоры с NVLink для NVIDIA": "On 18 September 2025 NVIDIA and Intel announced joint development of several generations of data center and PC products: Intel designs and makes custom x86 processors with NVLink for NVIDIA",
   "NVIDIA, релиз 18.09.2025": "NVIDIA, release of 18 September 2025",
   "ASML поставляет Intel": "ASML supplies Intel",
   "Intel называет ASML единственным источником EUV-литографии, нужной для передовых техпроцессов": "Intel names ASML as the only source of the EUV lithography needed for advanced processes",
@@ -1391,7 +1432,6 @@
   "Intel пишет, что прямо конкурирует с Samsung в передовых техпроцессах": "Intel writes that it competes directly with Samsung in advanced processes",
   "Intel называет AMD главным конкурентом в клиентских процессорах": "Intel names AMD as its main competitor in client processors",
   "NVIDIA вложилась в Corning": "NVIDIA invested in Corning",
-  "06.05.2026 в связи с долгосрочным партнёрством Corning выпустила и продала NVIDIA обычный и предоплаченный варранты на свои акции": "On 6 May 2026, in connection with a long-term partnership, Corning issued and sold NVIDIA a regular and a pre-funded warrant on its shares",
   "06.05.2026 Corning и NVIDIA объявили о многолетнем партнёрстве: Corning расширяет в США выпуск оптических соединений, строя три завода": "On 6 May 2026 Corning and NVIDIA announced a multi-year partnership: Corning is expanding US production of optical connections by building three plants",
   "Релиз NVIDIA и Corning, 06.05.2026 (Ex. 99.1)": "NVIDIA and Corning release, 6 May 2026 (Ex. 99.1)",
   "Corning поставляет Meta": "Corning supplies Meta",
@@ -1406,7 +1446,6 @@
   "Nebius в 20-F за 2025 год пишет, что полагается на NVIDIA в поставке графических процессоров; партнёрство от 11.03.2026 предусматривает более 5 ГВт систем NVIDIA к концу 2030 года (цель, не твёрдый заказ)": "In its 20-F for 2025 Nebius writes that it relies on NVIDIA for graphics processors; the partnership of 11 March 2026 envisages more than 5 GW of NVIDIA systems by the end of 2030 (a goal, not a firm order)",
   "Nebius и NVIDIA, релиз 11.03.2026 (6-K, Ex. 99.1)": "Nebius and NVIDIA, release of 11 March 2026 (6-K, Ex. 99.1)",
   "Nebius поставляет Microsoft": "Nebius supplies Microsoft",
-  "По соглашению от сентября 2025 года Nebius предоставляет Microsoft выделенные мощности GPU в дата-центре в Вайнленде (Нью-Джерси) на пять лет": "Under a September 2025 agreement Nebius provides Microsoft with dedicated GPU capacity at a data center in Vineland, New Jersey, for five years",
   "Nebius поставляет Meta": "Nebius supplies Meta",
   "Соглашение с Meta от 13.03.2026 с общей стоимостью до примерно USD 27 млрд, заказы на пять лет; поставка части мощностей — с первой половины 2027 года": "An agreement with Meta of 13 March 2026 has a total value of up to about USD 27 billion, with five-year orders; part of the capacity is to be delivered from the first half of 2027",
   "Nebius, релиз о соглашении с Meta, 16.03.2026 (6-K, Ex. 99.1)": "Nebius, release on its agreement with Meta, 16 March 2026 (6-K, Ex. 99.1)",
@@ -1417,9 +1456,7 @@
   "SoftBank Group, релиз о покупке Ampere, 20.03.2025": "SoftBank Group, release on the purchase of Ampere, 20 March 2025",
   "SoftBank Group, релиз о завершении покупки Ampere, 26.11.2025": "SoftBank Group, release on completing the purchase of Ampere, 26 November 2025",
   "NVIDIA вложилась в SB Energy (SoftBank)": "NVIDIA invested in SB Energy (SoftBank)",
-  "NVIDIA внесла USD 1,5 млрд авансом за акции SB Energy, дочерней компании SoftBank, которая строит мощности для OpenAI в Огайо": "NVIDIA paid a USD 1.5 billion advance for shares in SB Energy, a SoftBank subsidiary that is building capacity for OpenAI in Ohio",
   "NVIDIA, релиз о площадке PORTS-Pike и SB Energy, 17.08.2026": "NVIDIA, release on the PORTS-Pike site and SB Energy, 17 August 2026",
-  "Dell и SpaceXAI готовят корпоративную платформу с моделями Grok для установки у клиента": "Dell and SpaceXAI are preparing an enterprise platform with Grok models for on-premises installation",
   "Блог Dell о партнёрах по ИИ, май 2026": "Dell blog on AI partners, May 2026",
   "ASML поставляет Samsung": "ASML supplies Samsung",
   "08.09.2026 Samsung и ASML объявили о расширении партнёрства: Samsung планирует ввести High NA EUV в массовое производство DRAM к 2028 году. По сообщению прессы от 06.04.2026, она заказала около 20 машин EUV более чем на KRW 10 трлн": "On 8 September 2026 Samsung and ASML announced an expanded partnership: Samsung plans to bring High NA EUV into DRAM mass production by 2028. According to a press report of 6 April 2026, it ordered about 20 EUV machines for more than KRW 10 trillion",
@@ -1429,7 +1466,6 @@
   "TSMC — покупатель машин ASML и намерена использовать технологию High NA в серийном производстве с 2030 года": "TSMC buys ASML machines and intends to use High NA technology in volume production from 2030",
   "Релиз ASML и TSMC от 08.09.2026": "ASML and TSMC release of 8 September 2026",
   "Reuters на KSL.com, анализ об ASML и High NA (вторичный источник)": "Reuters on KSL.com, analysis of ASML and High NA (secondary source)",
-  "ASML и TSMC вместе переводят отрасль на фотошаблоны большего размера для литографии High NA EUV": "ASML and TSMC are jointly moving the industry to larger photomasks for High NA EUV lithography",
   "ASML поставляет SK hynix": "ASML supplies SK hynix",
   "SK hynix по проспекту от 10.07.2026 приобретает машины EUV примерно на KRW 11,9 трлн с поставкой до декабря 2027 года, по сообщению прессы — у ASML. На её фабрике M16 уже стоит система ASML High NA EXE:5200B": "According to its prospectus of 10 July 2026, SK hynix is buying EUV machines for about KRW 11.9 trillion with delivery by December 2027, from ASML according to a press report. Its M16 fab already has an ASML High NA EXE:5200B system",
   "SK hynix, проспект 424B4, 10.07.2026": "SK hynix, 424B4 prospectus, 10 July 2026",
@@ -1442,25 +1478,18 @@
   "Micron, подготовленные замечания за III квартал FY2026": "Micron, prepared remarks for Q3 FY2026",
   "NVIDIA поставляет Dell": "NVIDIA supplies Dell",
   "Dell собирает стойки на платформах NVIDIA GB300 и Vera Rubin": "Dell builds racks on the NVIDIA GB300 and Vera Rubin platforms",
-  "Блог Dell о поставке Vera Rubin, копия на Public (вторичный источник)": "Dell blog on the Vera Rubin delivery, copy on Public (secondary source)",
   "Блог Dell о первой поставке GB300 NVL72": "Dell blog on the first GB300 NVL72 delivery",
   "Dell поставляет CoreWeave": "Dell supplies CoreWeave",
-  "Dell первой поставила CoreWeave стойки GB200, GB300 и Vera Rubin": "Dell was the first to deliver GB200, GB300 and Vera Rubin racks to CoreWeave",
-  "OpenAI и Dell вместе готовят запуск Codex в собственных дата-центрах компаний": "OpenAI and Dell are jointly preparing to run Codex in companies' own data centers",
   "OpenAI о партнёрстве с Dell, 18.05.2026": "OpenAI on its partnership with Dell, 18 May 2026",
   "Google и Dell выводят модели Gemini на серверы Dell для работы на площадке клиента": "Google and Dell are bringing Gemini models to Dell servers for on-premises use",
   "Dell поставляет Samsung": "Dell supplies Samsung",
-  "Dell называет Samsung среди компаний, выбравших её инфраструктуру для ИИ": "Dell names Samsung among the companies that chose its AI infrastructure",
-  "Блог Dell Technologies World 2026": "Dell Technologies World 2026 blog",
   "Cisco называет Dell среди конкурентов": "Cisco names Dell among its competitors",
   "Broadcom поставляет Arista": "Broadcom supplies Arista",
   "Broadcom — главный поставщик коммутационных чипов Arista": "Broadcom is Arista's main supplier of switching chips",
   "Arista поставляет Microsoft": "Arista supplies Microsoft",
-  "Microsoft дала Arista 20% выручки 2024 года; на звонке 05.05.2026 Arista сказала, что Microsoft остаётся клиентом с долей не менее 10%": "Microsoft gave 20% of Arista's 2024 revenue; on the 5 May 2026 call Arista said Microsoft remains a customer with a share of at least 10%",
   "Arista, 10-Q за квартал до 30.09.2025": "Arista, 10-Q for the quarter to 30 September 2025",
   "Расшифровка звонка Arista, Motley Fool, 05.05.2026 (вторичный источник)": "Arista earnings call transcript, Motley Fool, 5 May 2026 (secondary source)",
   "Arista поставляет Meta": "Arista supplies Meta",
-  "Meta дала Arista 15% выручки 2024 года; на звонке 05.05.2026 Arista сказала, что Meta остаётся клиентом с долей не менее 10%": "Meta gave 15% of Arista's 2024 revenue; on the 5 May 2026 call Arista said Meta remains a customer with a share of at least 10%",
   "Arista поставляет Oracle": "Arista supplies Oracle",
   "В релизе Arista от 09.06.2026 руководитель Oracle Cloud Infrastructure говорит, что платформы Arista на 1,6 Тбит/с поддерживают ИИ-сети Oracle": "In Arista's release of 9 June 2026 an Oracle Cloud Infrastructure executive says that Arista's 1.6 Tbps platforms support Oracle's AI networks",
   "Arista, релиз о линейке 1,6 Тбит/с, 09.06.2026": "Arista, release on its 1.6 Tbps line, 9 June 2026",
@@ -1486,7 +1515,6 @@
   "22.01.2026 Intel сообщила о сотрудничестве с Cisco: платформа Cisco Unified Edge для распределённых ИИ-нагрузок работает на Xeon 6": "On 22 January 2026 Intel reported cooperation with Cisco: the Cisco Unified Edge platform for distributed AI workloads runs on Xeon 6",
   "Intel, отчёт за IV квартал 2025": "Intel, Q4 2025 report",
   "SoftBank вложилась в Intel": "SoftBank invested in Intel",
-  "SoftBank Group купила 87 млн акций Intel по USD 23 (USD 2,0 млрд); соглашение 18.08.2025, сделка закрыта 26.09.2025": "SoftBank Group bought 87 million Intel shares at USD 23 (USD 2.0 billion); the agreement was made on 18 August 2025 and the deal closed on 26 September 2025",
   "Intel, 10-Q за III квартал 2026": "Intel, 10-Q for Q3 2026",
   "Intel в 10-K за 2025 год называет Broadcom конкурентом на рынке заказных ASIC": "In its 10-K for 2025 Intel names Broadcom as a competitor in the custom ASIC market",
   "Marvell в 10-K за 2026 финансовый год называет Intel среди конкурентов": "In its 10-K for fiscal year 2026 Marvell names Intel among its competitors",
@@ -1494,7 +1522,6 @@
   "Nebius в 20-F за 2025 год называет Google Cloud конкурентом в облачных мощностях для ИИ": "In its 20-F for 2025 Nebius names Google Cloud as a competitor in cloud capacity for AI",
   "Nebius в 20-F за 2025 год называет Oracle конкурентом в облачных мощностях для ИИ": "In its 20-F for 2025 Nebius names Oracle as a competitor in cloud capacity for AI",
   "Nebius в 20-F за 2025 год называет CoreWeave среди ключевых конкурентов": "In its 20-F for 2025 Nebius names CoreWeave among its key competitors",
-  "SpaceX в проспекте от 12.06.2026 пишет, что продажа свободных вычислительных мощностей может сделать её конкурентом Nebius и CoreWeave; речь о возможном, а не о нынешнем соперничестве": "In its prospectus of 12 June 2026 SpaceX writes that selling spare computing capacity may make it a competitor of Nebius and CoreWeave; this is possible rather than current competition",
   "SpaceX, проспект 424B4": "SpaceX, 424B4 prospectus",
   "SK hynix поставляет CoreWeave": "SK hynix supplies CoreWeave",
   "05.08.2026 CoreWeave подписала многолетнее соглашение с Solidigm (дочерняя компания SK hynix) о приоритетном доступе к корпоративным SSD. Объём, срок и сумма не раскрыты": "On 5 August 2026 CoreWeave signed a multi-year agreement with Solidigm (an SK hynix subsidiary) on priority access to enterprise SSDs. Volume, term and amount are not disclosed",
@@ -1524,11 +1551,7 @@
   "DCD о программе Apple, 08.2025 (вторичный источник)": "DCD on Apple's program, August 2025 (secondary source)",
   "план: Samsung выпускает чипы для Apple": "plan: Samsung makes chips for Apple",
   "06.08.2025 Apple сообщила, что вместе с Samsung запустит на заводе в Остине новую технологию производства чипов; объёмы не раскрыты": "On 6 August 2025 Apple said that it will launch a new chip production technology with Samsung at the Austin plant; volumes are not disclosed",
-  "Corning в 10-K пишет о совместной разработке стекла для iPhone 15; в августе 2025 года Apple объявила о новой линии стекла для смартфонов на заводе Corning в Кентукки": "In its 10-K Corning writes about joint development of glass for the iPhone 15; in August 2025 Apple announced a new smartphone glass line at Corning's plant in Kentucky",
-  "14.04.2026, вместе с соглашением о покупке Globalstar, Amazon и Apple договорились, что спутниковая сеть Amazon Leo обеспечит функции связи iPhone и Apple Watch. Сделка с Globalstar на 30.06.2026 не закрыта": "On 14 April 2026, together with an agreement to buy Globalstar, Amazon and Apple agreed that Amazon's Leo satellite network will provide connectivity features for iPhone and Apple Watch. The Globalstar deal had not closed as of 30 June 2026",
   "Amazon, релиз к 8-K, 14.04.2026": "Amazon, release attached to its 8-K, 14 April 2026",
-  "NVIDIA поставляет Apple": "NVIDIA supplies Apple",
-  "26.08.2026 NVIDIA сообщила, что её GPU с конфиденциальными вычислениями используются для инференса в Private Cloud Compute компании Apple": "On 26 August 2026 NVIDIA said that its GPUs with confidential computing are used for inference in Apple's Private Cloud Compute",
   "NVIDIA, релиз за II квартал 2027 ф. г.": "NVIDIA, release for Q2 of fiscal 2027",
   "В июле 2026 года Apple подала к OpenAI иск о краже коммерческой тайны для разработки устройств, в конце ноября OpenAI подала встречный; исход неизвестен. Пресса называет это разрывом прежнего партнёрства": "In July 2026 Apple sued OpenAI for alleged theft of trade secrets for device development, and in late November OpenAI filed a countersuit; the outcome is unknown. Press reports call this a break-up of their earlier partnership",
   "9to5Mac, 27.11.2026 (вторичный источник)": "9to5Mac, 27 November 2026 (secondary source)",
@@ -1537,8 +1560,6 @@
   "Meta, 10-K за 2025 год": "Meta, 10-K for 2025",
   "Intel в 10-K называет Apple с серией M среди конкурентов на архитектуре Arm": "In its 10-K Intel names Apple, with its M series, among competitors using the Arm architecture",
   "Foxconn поставляет Apple": "Foxconn supplies Apple",
-  "Foxconn управляет производственным комплексом в Хьюстоне, где для Apple делают серверы": "Foxconn runs a production complex in Houston where servers are made for Apple",
-  "Greater Houston Partnership о проекте Apple (вторичный источник)": "Greater Houston Partnership on the Apple project (secondary source)",
   "Tesla вложилась в SpaceX · xAI": "Tesla invested in SpaceX · xAI",
   "В марте 2026 года Tesla вложила USD 2 млрд в акции SpaceX (ранее привилегированные акции xAI), доля меньше 1%": "In March 2026 Tesla invested USD 2 billion in SpaceX shares (previously xAI preferred shares), a stake of less than 1%",
   "Tesla, 10-Q за III квартал 2026": "Tesla, 10-Q for Q3 2026",
@@ -1548,21 +1569,16 @@
   "SpaceX и Tesla участвуют в проекте Terafab (к нему присоединилась Intel). 07.12.2026 обе компании прекратили переговоры об объединении: не сошлись в цене и условиях": "SpaceX and Tesla take part in the Terafab project (which Intel has joined). On 7 December 2026 the two companies ended merger talks after failing to agree on price and terms",
   "Intel, релиз за I квартал 2026": "Intel, Q1 2026 release",
   "Intel присоединилась к проекту Terafab как стратегический партнёр вместе со SpaceX, xAI и Tesla (релиз от 23.04.2026); суммы не названы": "Intel joined the Terafab project as a strategic partner alongside SpaceX, xAI and Tesla (release of 23 April 2026); no amounts were given",
-  "Samsung поставляет Tesla": "Samsung supplies Tesla",
-  "Tesla в 10-K за 2025 год сообщает о сотрудничестве с Samsung по выпуску в США передовых чипов для ИИ; объём и сроки в этой строке не названы. О договоре на выпуск ИИ-чипов от июля 2025 года она пишет отдельно и второй стороны не называет": "In its 10-K for 2025 Tesla reports cooperation with Samsung on making advanced AI chips in the US; that line gives no volume or dates. It writes separately about a July 2025 contract to make AI chips and does not name the other party",
   "Tesla, 10-K за 2025 год": "Tesla, 10-K for 2025",
   "план: TSMC выпускает чипы для Tesla": "plan: TSMC makes chips for Tesla",
   "По сообщениям прессы со слов Илона Маска, чипы Tesla AI5 и AI6 будут выпускать TSMC и Samsung; массовый выпуск AI5 ожидается в 2027 году": "According to press reports citing Elon Musk, TSMC and Samsung will make Tesla's AI5 and AI6 chips; mass production of AI5 is expected in 2027",
   "Automotive World, 03.2026 (вторичный источник)": "Automotive World, March 2026 (secondary source)",
   "TechPowerUp, 04.2026 (вторичный источник)": "TechPowerUp, April 2026 (secondary source)",
-  "план: NVIDIA поставляет чипы Tesla": "plan: NVIDIA supplies chips to Tesla",
-  "По сообщению прессы, 18.03.2026 Илон Маск написал, что Tesla и SpaceX AI продолжат крупные заказы чипов NVIDIA; объём не назван": "According to a press report, on 18 March 2026 Elon Musk wrote that Tesla and SpaceX AI will continue large orders of NVIDIA chips; the volume was not given",
   "NVIDIA в 10-K называет Tesla среди компаний, разрабатывающих SoC для своих продуктов, то есть среди конкурентов": "In its 10-K NVIDIA names Tesla among companies that develop SoCs for their own products, that is, among its competitors",
   "SoftBank вложилась в Arm": "SoftBank invested in Arm",
   "На 21.05.2026 SoftBank Group владеет примерно 86,4% акций Arm; кроме того, Arm получает от компаний SoftBank выручку за консультации (USD 208,7 млн за июль–сентябрь 2026)": "As of 21 May 2026 SoftBank Group holds about 86.4% of Arm's shares; Arm also receives consulting revenue from SoftBank companies (USD 208.7 million for July–September 2026)",
   "Arm, 20-F за год до 31.03.2026": "Arm, 20-F for the year to 31 March 2026",
   "Arm, квартальный отчёт на 30.09.2026": "Arm, quarterly report as of 30 September 2026",
-  "24.03.2026 объявлено партнёрство: Meta — ведущий заказчик и соразработчик процессора Arm AGI CPU для дата-центров": "A partnership was announced on 24 March 2026: Meta is the lead customer and co-developer of the Arm AGI CPU data center processor",
   "план: чипы Arm у OpenAI": "plan: Arm chips at OpenAI",
   "24.03.2026 Arm назвала OpenAI среди клиентов, которые развернут Arm AGI CPU; объёмы не раскрыты": "On 24 March 2026 Arm named OpenAI among the customers that will deploy the Arm AGI CPU; volumes are not disclosed",
   "Arm, релиз, 24.03.2026": "Arm, release, 24 March 2026",
@@ -1593,6 +1609,80 @@
   "Arista называет Foxconn Hon Hai одним из основных контрактных производителей своей продукции": "Arista names Foxconn Hon Hai as one of the main contract manufacturers of its products",
   "Arista, 10-K за 2025 год": "Arista, 10-K for 2025",
   "Foxconn поставляет Broadcom": "Foxconn supplies Broadcom",
-  "Broadcom в 10-K называет Foxconn Technology Group среди подрядчиков по сборке и тестированию": "In its 10-K Broadcom names Foxconn Technology Group among its assembly and test contractors"
+  "Broadcom в 10-K называет Foxconn Technology Group среди подрядчиков по сборке и тестированию": "In its 10-K Broadcom names Foxconn Technology Group among its assembly and test contractors",
+  "Oracle строит для OpenAI мощности Stargate: 4,5 ГВт по соглашению от июля 2025 года, OpenAI оценивает партнёрство более чем в USD 300 млрд за пять лет. По сообщению прессы, в марте 2026 года стороны отказались от расширения площадки в Абилине на 600 МВт. Первую площадку, в Абилине, Oracle к декабрю 2026 года сдала полностью: 832 МВт вычислительной нагрузки": "Oracle is building Stargate capacity for OpenAI: 4.5 GW under a July 2025 agreement, and OpenAI values the partnership at more than USD 300 billion over five years. According to a press report, in March 2026 the parties dropped a 600 MW expansion of the Abilene site. Oracle had fully delivered the first site, in Abilene, by December 2026: 832 MW of computing load",
+  "кредит и финансирование": "credit & financing",
+  "Крупные обязательства есть и перед молодыми облаками: до USD 44,6 млрд перед Nscale и около USD 41,3 млрд перед Lambda. Соглашение с Lambda примерно на USD 34,9 млрд может расторгнуть любая сторона (на дату проспекта), а Nscale, по сообщению прессы, в декабре приостановила стройку из-за финансирования.": "It also has large commitments to young cloud companies: up to USD 44.6 billion to Nscale and about USD 41.3 billion to Lambda. Either side can terminate a Lambda agreement worth about USD 34.9 billion (as of the prospectus date), and according to a press report, Nscale paused construction in December over financing.",
+  "Bisnow о стройке Nscale, 22.12.2026 (вторичный источник)": "Bisnow on Nscale construction, 22 December 2026 (secondary source)",
+  "14.08.2026 SpaceX завершила покупку Anysphere, разработчика редактора кода Cursor, за свои акции при оценке капитала USD 60 млрд; Cursor входит в сегмент ИИ.": "On 14 August 2026 SpaceX completed its purchase of Anysphere, developer of the Cursor code editor, paying in its own shares at an equity value of USD 60 billion; Cursor is part of the AI segment.",
+  "Meta держит миноритарную долю в Scale AI, компании по разметке данных для ИИ: USD 13,80 млрд на балансе на 31.12.2025.": "Meta holds a minority stake in Scale AI, a data labeling company for AI, carried at USD 13.80 billion as of 31 December 2025.",
+  "В сентябре 2026 года NVIDIA договорилась купить платформу открытых моделей Hugging Face примерно за USD 11,9 млрд деньгами; сделка не закрыта. По сообщению прессы, 21.12.2026 Еврокомиссия взяла её на проверку.": "In September 2026 NVIDIA agreed to buy the open-model platform Hugging Face for about USD 11.9 billion in cash; the deal has not closed. According to a press report, on 21 December 2026 the European Commission took it up for review.",
+  "NVIDIA обязалась покупать мощности у молодых облаков, которые строятся на её чипах: USD 32 млрд на 25.10.2026, при условии что те получат финансирование и введут мощности.": "NVIDIA has committed to buy capacity from young cloud companies that build on its chips: USD 32 billion as of 25 October 2026, provided they secure financing and bring the capacity online.",
+  "StockAnalysis о решении Еврокомиссии, 21.12.2026 (вторичный источник)": "StockAnalysis on the European Commission decision, 21 December 2026 (secondary source)",
+  "В ноябре 2026 года AMD закрыла покупку разработчика чипов Taalas (около USD 2,9 млрд, из них до USD 1,4 млрд — условные выплаты) и лаборатории моделей World Labs (около USD 8,2 млрд акциями).": "In November 2026 AMD closed its purchases of chip developer Taalas (about USD 2.9 billion, of which up to USD 1.4 billion is contingent) and model lab World Labs (about USD 8.2 billion in shares).",
+  "AMD, релиз о закрытии сделки с World Labs, 16.11.2026": "AMD release on closing the World Labs deal, 16 November 2026",
+  "AMD, релиз о закрытии сделки с Taalas, 17.11.2026": "AMD release on closing the Taalas deal, 17 November 2026",
+  "NVIDIA даёт гарантии по стройке SB Energy (SoftBank)": "NVIDIA provides guarantees for SB Energy construction (SoftBank)",
+  "В квартале до 25.10.2026 NVIDIA дала гарантии не более чем на USD 105 млрд по аренде площадки SB Energy в Огайо, которую займёт структура OpenAI (4,25 ГВт). Каждая вступает в силу с началом аренды; платить NVIDIA придётся, если арендатор не исполнит обязательства": "In the quarter to 25 October 2026 NVIDIA gave guarantees of up to USD 105 billion on leases at an SB Energy site in Ohio to be occupied by an OpenAI entity (4.25 GW). Each takes effect when its lease begins; NVIDIA would have to pay if the tenant defaults",
+  "Google даёт гарантии по аренде Anthropic": "Google provides guarantees for Anthropic leases",
+  "По соглашениям от 04.11.2026 Google ручается за часть обязательств Anthropic по аренде дата-центров TeraWulf в Кентукки (около 401 МВт); поручительство вступает в силу с началом аренды последнего зала по каждому договору": "Under agreements dated 4 November 2026, Google guarantees part of Anthropic's obligations on data center leases with TeraWulf in Kentucky (about 401 MW); each guarantee takes effect when the lease of the last hall under that contract begins",
+  "TeraWulf 10-Q за квартал до 30.09.2026": "TeraWulf 10-Q for the quarter to 30 September 2026",
+  "Autodesk, 10-Q за квартал до 31.10.2026": "Autodesk, 10-Q for the quarter to 31 October 2026",
+  "Клиенты повышают прогнозы спроса на оборудование, и компания объясняет это прежде всего их взглядом на вложения в ИИ.": "Customers are raising their equipment demand forecasts, and the company attributes this mainly to their view of AI investment.",
+  "Выручка дата-центрового направления в III квартале выросла на 78%, до USD 7,3 млрд, но клиентское (ПК и физический ИИ) пока крупнее — USD 8,1 млрд": "Third-quarter data center revenue grew 78% to USD 7.3 billion, but the client business (PCs and physical AI) is still larger at USD 8.1 billion",
+  "NVIDIA в декабре 2025 купила акции Intel на USD 5 млрд; на 30.09.2026 её пакет был на четверть меньше купленного.": "In December 2025 NVIDIA bought USD 5 billion of Intel shares; as of 30 September 2026 its stake was a quarter smaller than what it bought.",
+  "Разрабатывает и лицензирует процессорную архитектуру; в марте 2026 года представила собственный процессор Arm AGI CPU, первые коммерческие поставки ожидаются в январе–марте 2027 года.": "Develops and licenses processor architecture; in March 2026 it introduced its own processor, the Arm AGI CPU, with first commercial shipments expected in January–March 2027.",
+  "Среди рисков — почти вся выручка из Китая идёт через связанную сторону Arm China.": "Risks include nearly all revenue from China coming through a related party, Arm China.",
+  "Крупные облака и покупатели ИИ-сетей дают около половины выручки; долю ИИ отчётность не выделяет, но на звонке 05.05.2026 руководство назвало цель USD 3,5 млрд выручки от ИИ-сетей за 2026 год": "Large clouds and AI network buyers bring in about half of revenue; filings do not break out AI's share, but on the 5 May 2026 call management named a target of USD 3.5 billion in AI networking revenue for 2026",
+  "Focus Taiwan, 12.11.2026 (вторичный источник)": "Focus Taiwan, 12 November 2026 (secondary source)",
+  "Блог NVIDIA о партнёрах на GTC Berlin, 21.10.2026": "NVIDIA blog on partners at GTC Berlin, 21 October 2026",
+  "Cisco — участник запуска Project Glasswing (07.04.2026); 10.11.2026 объявила, что добавляет Claude Mythos в AI Defense, функция скоро станет доступна отдельным корпоративным клиентам": "Cisco is a launch participant in Project Glasswing (7 April 2026); on 10 November 2026 it announced that it is adding Claude Mythos to AI Defense, with the feature soon to be available to selected enterprise customers",
+  "SpaceX в проспекте (июнь 2026) пишет, что продажа избыточных мощностей может сделать её конкурентом ИИ-облаков, в частности CoreWeave; в III квартале 2026 года она подписала новые договоры об облачных услугах с клиентами": "In its prospectus (June 2026) SpaceX writes that selling excess capacity may make it a competitor of AI clouds, CoreWeave in particular; in the third quarter of 2026 it signed new cloud service contracts with customers",
+  "SpaceX, релиз за III квартал 2026": "SpaceX, Q3 2026 release",
+  "25.07.2026 Samsung сообщила о меморандуме с Broadcom: поставки памяти (включая HBM), контрактное производство по нормам 2 нм и тоньше и упаковка; стороны оценивают сотрудничество более чем в USD 200 млрд до 2030 года, это меморандум, а не твёрдый заказ": "On 25 July 2026 Samsung reported a memorandum with Broadcom covering memory supply (including HBM), contract manufacturing at 2 nm and below, and packaging; the parties value the cooperation at more than USD 200 billion through 2030, and this is a memorandum rather than a firm order",
+  "Reuters на Euronext: Samsung Elec wins $200 billion Broadcom AI chip partnership, 25.07.2026 (вторичный источник)": "Reuters on Euronext: Samsung Elec wins $200 billion Broadcom AI chip partnership, 25 July 2026 (secondary source)",
+  "09.06.2026 Broadcom с Apollo и кредитным подразделением Blackstone объявили платформу AI XPV; первый транш USD 35 млрд ведёт Apollo совместно с Blackstone. 26.10.2026 объявлено ещё финансирование на USD 63 млрд под оборудование Broadcom для Anthropic: Blackstone даёт обязательную часть долга второй очереди": "On 9 June 2026 Broadcom, Apollo and Blackstone's credit arm announced the AI XPV platform; Apollo leads the first USD 35 billion tranche jointly with Blackstone. A further USD 63 billion of financing for Broadcom equipment for Anthropic was announced on 26 October 2026: Blackstone provides the committed part of the second-lien debt",
+  "Broadcom, заголовок релиза о финансировании USD 63 млрд": "Broadcom, headline of the release on USD 63 billion in financing",
+  "Khaleej Times (Reuters), 27.10.2026 (вторичный источник)": "Khaleej Times (Reuters), 27 October 2026 (secondary source)",
+  "Broadcom, 10-K за 2026 фингод": "Broadcom, 10-K for fiscal 2026",
+  "26.12.2025 закрыта сделка: NVIDIA купила 215 млн акций Intel на USD 5 млрд. По отчётам о позициях, на 30.06.2026 у неё было 214,8 млн акций, на 30.09.2026 — 161,1 млн: в III квартале пакет сокращён на четверть, условия не раскрыты": "The deal closed on 26 December 2025: NVIDIA bought 215 million Intel shares for USD 5 billion. Its holdings reports show 214.8 million shares as of 30 June 2026 and 161.1 million as of 30 September 2026: the stake was cut by a quarter in the third quarter, on undisclosed terms",
+  "NVIDIA 13F-HR на 30.06.2026": "NVIDIA 13F-HR as of 30 June 2026",
+  "18.09.2025 NVIDIA и Intel объявили о совместной разработке нескольких поколений продуктов для дата-центров и ПК: Intel будет делать для NVIDIA заказные x86-процессоры с NVLink и чипы для ПК с графикой NVIDIA RTX": "On 18 September 2025 NVIDIA and Intel announced joint development of several generations of data center and PC products: Intel will make custom x86 processors with NVLink for NVIDIA, and PC chips with NVIDIA RTX graphics",
+  "06.05.2026 в связи с долгосрочным партнёрством NVIDIA заплатила Corning USD 500 млн за варранты: на 3 млн акций (предоплаченный) и ещё до 15 млн по USD 180. Это права на акции, а не уже купленный пакет": "On 6 May 2026, in connection with a long-term partnership, NVIDIA paid Corning USD 500 million for warrants: one for 3 million shares (pre-funded) and another for up to 15 million at USD 180. These are rights to shares, not a stake already bought",
+  "По соглашению от сентября 2025 года Nebius предоставляет Microsoft выделенные мощности GPU в Вайнленде (Нью-Джерси) на пять лет, до примерно USD 17,4 млрд по 2031 год; на 12.11.2026 Nebius ждала поставить более половины мощности к концу 2026 года, остаток перенесён на II квартал 2027 года": "Under a September 2025 agreement Nebius provides Microsoft with dedicated GPU capacity in Vineland, New Jersey, for five years, worth up to about USD 17.4 billion through 2031; as of 12 November 2026 Nebius expected to deliver more than half of the capacity by the end of 2026, with the rest moved to the second quarter of 2027",
+  "Nebius, письмо акционерам за III квартал 2026 (6-K, Ex. 99.2)": "Nebius, Q3 2026 shareholder letter (6-K, Ex. 99.2)",
+  "NVIDIA внесла USD 1,5 млрд авансом за акции SB Energy, дочерней компании SoftBank, и выдала гарантии до USD 105 млрд по площадке в Огайо, которую SB Energy строит и сдаёт OpenAI на 20 лет": "NVIDIA paid a USD 1.5 billion advance for shares in SB Energy, a SoftBank subsidiary, and issued guarantees of up to USD 105 billion for a site in Ohio that SB Energy is building and leasing to OpenAI for 20 years",
+  "NVIDIA, 10-Q за III квартал 2027 ф. г.": "NVIDIA, 10-Q for Q3 fiscal 2027",
+  "18.05.2026 Dell и SpaceXAI объявили о сотрудничестве: модели Grok для установки на площадке клиента через Dell AI Factory with NVIDIA; суммы не названы": "On 18 May 2026 Dell and SpaceXAI announced a collaboration: Grok models for on-premises installation through the Dell AI Factory with NVIDIA; no amounts were given",
+  "Dell, блог о Grok на площадке клиента, 18.05.2026": "Dell, blog on on-premises Grok, 18 May 2026",
+  "08.09.2026 ASML и TSMC объявили о совместной отраслевой инициативе по фотошаблонам большего размера для High NA EUV: пилотная линия к 2031 году, готовность оборудования к серийному выпуску — к 2033 году": "On 8 September 2026 ASML and TSMC announced a joint industry initiative on larger photomasks for High NA EUV: a pilot line by 2031, with equipment ready for volume production by 2033",
+  "Dell, блог о первой поставке Vera Rubin CoreWeave, 01.06.2026": "Dell, blog on the first Vera Rubin delivery to CoreWeave, 1 June 2026",
+  "По блогу Dell от 01.06.2026, она первой поставила CoreWeave стойки GB200, GB300 и Vera Rubin": "According to a Dell blog of 1 June 2026, it was the first to deliver GB200, GB300 and Vera Rubin racks to CoreWeave",
+  "OpenAI и Dell объявили 18.05.2026, что вместе помогают компаниям применять Codex в гибридных и локальных средах, с подключением к Dell AI Data Platform": "OpenAI and Dell announced on 18 May 2026 that they are together helping companies use Codex in hybrid and on-premises environments, connected to the Dell AI Data Platform",
+  "18.05.2026 Dell сообщила, что вместе с Samsung Electronics строит инфраструктуру для ИИ-производства чипов: решения Dell развёрнуты в разработке чипов и на производстве": "On 18 May 2026 Dell said it is building infrastructure for AI-driven chip manufacturing with Samsung Electronics: Dell solutions are deployed in chip design and in production",
+  "Dell, пресс-кит Dell Technologies World 2026": "Dell, Dell Technologies World 2026 press kit",
+  "Microsoft дала Arista 20% выручки 2024 года; за 2025 год 10-K называет доли 16% и 26% без имён, по совпадению с прежними годами доля Microsoft — 26% (наш вывод); на звонке 05.05.2026 Arista назвала Microsoft клиентом с долей не менее 10%": "Microsoft gave 20% of Arista's 2024 revenue; for 2025 the 10-K gives shares of 16% and 26% without names, and matched against earlier years Microsoft's share is 26% (our inference); on the 5 May 2026 call Arista named Microsoft as a customer with a share of at least 10%",
+  "Meta дала Arista 15% выручки 2024 года; за 2025 год 10-K называет доли 16% и 26% без имён, по совпадению с прежними годами доля Meta — 16% (наш вывод); на звонке 05.05.2026 Arista назвала Meta клиентом с долей не менее 10%": "Meta gave 15% of Arista's 2024 revenue; for 2025 the 10-K gives shares of 16% and 26% without names, and matched against earlier years Meta's share is 16% (our inference); on the 5 May 2026 call Arista named Meta as a customer with a share of at least 10%",
+  "SoftBank Group купила 87 млн акций Intel по USD 23 (USD 2,0 млрд), сделка закрыта 26.09.2025; в августе 2026 года привлекла USD 7,35 млрд по форвардным контрактам под обеспечение всех этих акций": "SoftBank Group bought 87 million Intel shares at USD 23 (USD 2.0 billion), and the deal closed on 26 September 2025; in August 2026 it raised USD 7.35 billion through forward contracts secured by all of these shares",
+  "SoftBank Group, отчёт за полугодие до 30.09.2026": "SoftBank Group, report for the half year to 30 September 2026",
+  "SpaceX в проспекте от 12.06.2026 пишет, что продажа свободных вычислительных мощностей может сделать её конкурентом Nebius и CoreWeave; саму продажу мощностей клиентам она начала во II квартале 2026 года": "In its prospectus of 12 June 2026 SpaceX writes that selling spare computing capacity may make it a competitor of Nebius and CoreWeave; it began selling capacity to customers in the second quarter of 2026",
+  "Corning и Apple вместе разрабатывали стекло для iPhone (10-K Corning). В 2025 году Apple обязалась вложить USD 2,5 млрд в расширение завода Corning в Кентукки, который должен стать единственным производителем покровного стекла iPhone и Apple Watch": "Corning and Apple jointly developed glass for the iPhone (Corning 10-K). In 2025 Apple committed USD 2.5 billion to expanding Corning's plant in Kentucky, which is to become the sole producer of cover glass for iPhone and Apple Watch",
+  "Corning, The Progress Report (пересказ AP), 12.09.2025 (вторичный источник)": "Corning, The Progress Report (AP summary), 12 September 2025 (secondary source)",
+  "14.04.2026, вместе с соглашением о покупке Globalstar, Amazon и Apple договорились, что сеть Amazon Leo обеспечит спутниковые функции iPhone и Apple Watch. Закрытие сделки с Globalstar ожидается в 2027 году": "On 14 April 2026, together with an agreement to buy Globalstar, Amazon and Apple agreed that the Amazon Leo network will provide satellite features for iPhone and Apple Watch. The Globalstar deal is expected to close in 2027",
+  "Amazon, 10-Q за III квартал 2026": "Amazon, 10-Q for Q3 2026",
+  "GPU NVIDIA для Apple в Google Cloud": "NVIDIA GPUs for Apple in Google Cloud",
+  "С 2026 года часть запросов Private Cloud Compute компании Apple обрабатывается на GPU NVIDIA в Google Cloud; о закупке чипов самой Apple не сообщается": "Since 2026 some requests to Apple's Private Cloud Compute have been processed on NVIDIA GPUs in Google Cloud; there is no report of Apple buying the chips itself",
+  "NVIDIA, блог о Private Cloud Compute": "NVIDIA, blog on Private Cloud Compute",
+  "По сообщениям прессы, Foxconn — производственный партнёр Apple на площадке в Хьюстоне, где для Apple собирают серверы ИИ; поставки начались в октябре 2025 года": "According to press reports, Foxconn is Apple's manufacturing partner at a Houston site where AI servers are assembled for Apple; shipments began in October 2025",
+  "ENR о заводе серверов Apple в Хьюстоне (вторичный источник)": "ENR on the Apple server plant in Houston (secondary source)",
+  "9to5Mac, 24.02.2026 (вторичный источник)": "9to5Mac, 24 February 2026 (secondary source)",
+  "CNBC, 23.10.2025 (вторичный источник)": "CNBC, 23 October 2025 (secondary source)",
+  "план: Samsung выпускает чипы для Tesla": "plan: Samsung makes chips for Tesla",
+  "Tesla сообщает о сотрудничестве с Samsung по выпуску передовых чипов для ИИ в США; выпуск по договору на ИИ-чипы от июля 2025 года (вторая сторона в этой строке не названа) ожидается с 2027 года или позже": "Tesla reports working with Samsung on making advanced AI chips in the US; production under a July 2025 AI chip contract (that line does not name the other party) is expected in 2027 or later",
+  "NVIDIA поставляет чипы Tesla": "NVIDIA supplies chips to Tesla",
+  "В конце 2024 года Tesla запустила кластер Cortex примерно из 50 тыс. GPU NVIDIA H100; по сообщению прессы, 18.03.2026 Маск написал, что Tesla и SpaceX AI продолжат крупные заказы": "In late 2024 Tesla launched the Cortex cluster of about 50,000 NVIDIA H100 GPUs; according to a press report, on 18 March 2026 Musk wrote that Tesla and SpaceX AI will continue large orders",
+  "Tesla, письмо за IV квартал 2024": "Tesla, Q4 2024 update letter",
+  "NVIDIA, 10-K (H100 — изделие NVIDIA)": "NVIDIA, 10-K (the H100 is an NVIDIA product)",
+  "24.03.2026 объявлено партнёрство: Meta — ведущий партнёр и соразработчик процессора Arm AGI CPU для дата-центров": "A partnership was announced on 24 March 2026: Meta is the lead partner and co-developer of the Arm AGI CPU data center processor"
  }
 }
