@@ -536,8 +536,8 @@ function nameLines(t){ // длинное имя — в две строки пр�
 // Размеры знака и подписи компании центра: тикер внутри знака не мельче 12 px
 function measure(n,mode,W){
   const c=W<560;
-  if(isExt(n)){const names=c?[]:nameLines(n.short),sub=c?'':'связь с '+own.length,p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true,r:16,rr:24,hx:HX,hy:16};
-    p.lw=Math.max(c?20:44,sub.length*6.3,...names.map(t=>t.length*7.1));p.lh=c?6:7+names.length*14+14;p.hw=Math.max(HX,p.lw/2);return p;}
+  if(isExt(n)){const names=c?[]:nameLines(n.short),sub=c?'':'связь с '+own.length,p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true,r:16,rr:24,hx:c?Math.max(20,n.id.length*7.9/2+9):HX,hy:16}; // на телефоне ширина знака — по своему тикеру: между знаками остаётся место линиям
+    p.lw=Math.max(c?20:44,sub.length*6.3,...names.map(t=>t.length*7.1));p.lh=c?6:7+names.length*14+14;p.hw=Math.max(p.hx,p.lw/2);return p;}
     const names=c?[]:nameLines(n.short),sub=c?'':'связь с '+degAll.get(n.id),p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true};
   p.r=Math.max(20,(c?25:W<760?26:29)*Math.sqrt(degAll.get(n.id)/maxDeg));p.rr=p.hx=p.hy=p.r;
   p.lw=Math.max(...names.map(t=>t.length*7.1),sub.length*6.3,c?20:44);
@@ -557,7 +557,7 @@ function zonesFor(mode,W,H,compact,size){
   // Сколько высоты нужно зоне такой ширины, чтобы знаки с подписями встали без наложений
   const head=z=>compact?z.w<170?52:36:62, need=z=>{ // раскладка по полкам: сначала широкие
     const rows=[];z.nodes.map(n=>size.get(n.id)).sort((a,b)=>b.hw-a.hw).forEach(p=>{const x=2*p.hw+10,y=2*p.r+p.lh,q=rows.find(r=>r.x+x<=z.w-6);if(q){q.x+=x;q.y=Math.max(q.y,y);}else rows.push({x,y});});
-    return (compact&&strong?Math.min(170,z.deg*1.7):0)+head(z)+rows.reduce((a,r)=>a+r.y+(compact?(all30?30:12):20),0)+10;};
+    return (compact&&strong?Math.min(170,z.deg*1.7):0)+head(z)+rows.reduce((a,r)=>a+r.y+(compact?(all30?62:12):20),0)+10;};
   let min=0;
   if(strong){lay(list,X,Y,w,hh,!compact,compact?z=>1.4+z.nodes.length*.55+z.deg/16:z=>1.6+z.nodes.length*.4+z.deg/3,compact?null:wide);
     if(compact){min=list.reduce((a,z)=>a+need(z)+gap,0);lay(list,X,Y,w,hh,false,z=>1.4+z.nodes.length*.55+z.deg/16,need);}else min=Math.max(...list.map(need));}
@@ -631,7 +631,7 @@ function computeLayout(mode,W,H){
   }
   const total=()=>{let c=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)c+=nn(P[i],P[j]);
     for(const e of L){c+=e1(e)+lines(e)/2;for(const p of P)if(p!==e.a&&p!==e.b)c+=en(e,p);}return c;};
-  const start=P.map(p=>[p.x,p.y,p.up]),ITER=S.ext&&extN.length?3000:7000,L2={zones,P,at,compact,pairs,thr,thx,W,H,HH:H};
+  const start=P.map(p=>[p.x,p.y,p.up]),ITER=S.ext&&extN.length?3000:7000,FIX=700,L2={zones,P,at,compact,pairs,thr,thx,W,H,HH:H};
   function anneal(seed){ // зёрна постоянные: при каждой загрузке один и тот же рисунок
     let best=Infinity,keep=start;const R=rng(seed);P.forEach((p,i)=>{[p.x,p.y,p.up]=start[i];});let cur=total();
     for(let k=0;k<ITER;k++){
@@ -648,10 +648,30 @@ function computeLayout(mode,W,H){
     return{best,keep};
   }
   const laid=()=>{let c=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const p=P[i],q=P[j];if(p.hw+q.hw>Math.abs(p.x-q.x)&&Math.min(bot(p),bot(q))>Math.max(topY(p),topY(q)))c++;}return c;}; // наложения знаков и подписей
-  const settle=k=>{P.forEach((p,i)=>{p.x=p.bx=k.keep[i][0];p.y=p.by=k.keep[i][1];p.up=k.keep[i][2];});if(!k.routes){k.routes=route(L2);k.tr=thin(L2,thr);k.bad=k.routes.real*10+k.tr.real+laid()*10;}return k;};
+  // Правка готового рисунка: пока есть линии, которым не обойти чужой знак, или наложения, двигаются только причастные к ним знаки
+  const Q=thr.size?[...pairs.values(),...thr.values()].map(es=>({es,a:at.get(es[0].from),b:at.get(es[0].to),w:es[0].type==='thin'?1:10})):[];
+  const touch=(p,q)=>p!==q&&p.hw+q.hw+4>Math.abs(p.x-q.x)&&Math.min(bot(p),bot(q))+3>Math.max(topY(p),topY(q));
+  function repair(k,seed){
+    const R=rng(seed),pick=a=>a[Math.floor(R()*a.length)];P.forEach((p,i)=>{[p.x,p.y,p.up]=k.keep[i];});
+    const test=l=>{l.by=new Set();l.g=gapFor(l.es,l.a,l.b,L2,l.by);};Q.forEach(test);
+    const lapped=()=>P.filter(p=>P.some(q=>touch(p,q))),score=()=>Q.reduce((a,l)=>a+(l.g?0:l.w),0)+lapped().length*5;
+    let bad=score(),idle=0;
+    for(let n=0;n<FIX&&bad&&idle<140;n++){idle++;
+      const no=Q.filter(l=>!l.g),lap=lapped(),l=no.length&&(!lap.length||R()<.7)?pick(no):null;
+      const p=l?pick([l.a,l.b,...P.filter(p=>p!==l.a&&p!==l.b&&segDist(p.x,p.y,l.a.x,l.a.y,l.b.x,l.b.y)<p.rr+6)]):pick(lap);
+      const mates=P.filter(t=>t.z===p.z&&t!==p),q=mates.length&&R()<.35?pick(mates):null,o=[p.x,p.y,p.up],oq=q&&[q.x,q.y,q.up],was=part(p,q);
+      if(q){[p.x,p.y]=oq;[q.x,q.y]=o;keepIn(p);keepIn(q);}else{const s=pick([.12,.35,1]);if(R()<.15)p.up=!p.up;p.x+=(R()-.5)*2*(p.x1-p.x0)*s;p.y+=(R()-.5)*2*(p.y1-p.y0)*s;keepIn(p);}
+      const dE=part(p,q)-was,old=[];
+      if(dE<25)for(const l of Q){const mine=l.a===p||l.b===p||q&&(l.a===q||l.b===q);if(mine||(l.g?l.g.qs.some(c=>hitBy(c,p,l.g.n)||q&&hitBy(c,q,l.g.n)):l.by.has(p)||q&&l.by.has(q))){old.push([l,l.g,l.by]);test(l);}} // остальных линий сдвиг не касается
+      const now=dE<25?score():Infinity;
+      if(now<bad||now===bad&&dE<.3){if(now<bad)idle=0;bad=now;k.best+=dE;}else{[p.x,p.y,p.up]=o;if(q)[q.x,q.y,q.up]=oq;old.forEach(([l,g,by])=>{l.g=g;l.by=by;});}
+    }
+    k.keep=P.map(t=>[t.x,t.y,t.up]);k.bad=bad;return k;
+  }
+  const settle=k=>{P.forEach((p,i)=>{p.x=p.bx=k.keep[i][0];p.y=p.by=k.keep[i][1];p.up=k.keep[i][2];});if(!k.routes){k.routes=route(L2);k.tr=thin(L2,thr);if(!thr.size)k.bad=k.routes.real*10+k.tr.real+laid()*10;}return k;};
   // Берётся лучший рисунок, где ни одна линия не идёт сквозь чужой знак; если такого нет — с наименьшим числом таких линий
   let pickd=null;
-  if(thr.size){let k0=0;for(const seed of compact?[41,11,23,37]:[11,23,37,41,59,53,71,89]){if(k0>(compact?0:2)&&!pickd.routes.real)break;const k=settle(anneal(seed));if(!pickd||k.bad<pickd.bad||k.bad===pickd.bad&&k.best<pickd.best)pickd=k;if(++k0>1&&!pickd.bad)break;}} // рисунков мало: каждый — доля секунды загрузки; дальше ищем, только если жирная линия идёт сквозь чужой знак
+  if(thr.size)for(const seed of[11,23,37,41,59,53]){const k=repair(anneal(seed),seed);if(!pickd||k.bad<pickd.bad||k.bad===pickd.bad&&k.best<pickd.best)pickd=k;if(!pickd.bad)break;} // каждый рисунок правится, поэтому берётся первый чистый: второй занимал треть секунды загрузки и лучше не выходил
   else for(const seeds of[[11,23,37,41,59],[53,71,89]]){
     const lot=seeds.map(anneal).sort((a,b)=>a.best-b.best);
     for(const k of lot){settle(k);if(!pickd||k.bad<pickd.bad)pickd=k;if(!k.bad)break;}
@@ -665,22 +685,40 @@ const thinAll=(L,only)=>thin(L,L.thr,only).concat(thin(L,L.thx,only));
 const qp=(a,c,b,t)=>({x:(1-t)*(1-t)*a.x+2*t*(1-t)*c.x+t*t*b.x,y:(1-t)*(1-t)*a.y+2*t*(1-t)*c.y+t*t*b.y});
 function inside(p,pt,g){const dx=Math.abs(pt.x-p.x),dy=Math.abs(pt.y-p.y);if(isExt(p.n))return dy<p.hy+g&&dx<p.hx+g*1.2-Math.max(0,dy-g*.5)*.45;return hyp(dx,dy)<p.r+g;}
 const noted=e=>e.type!=='thin'; // линии со знаком типа
+// Дуга между знаками: k — сдвиг параллельной линии, b — изгиб, s — перекос вдоль линии
+const bend=(A,B,k,b,s)=>{const dx=B.x-A.x,dy=B.y-A.y,D=hyp(dx,dy)||1,nx=-dy/D,ny=dx/D,e=clamp(k*.55,-7,7),a={x:A.x+nx*e,y:A.y+ny*e},z={x:B.x+nx*e,y:B.y+ny*e},m=b*2+(k-e)*2;
+  return[a,{x:(a.x+z.x)/2+nx*m+dx*s,y:(a.y+z.y)/2+ny*m+dy*s},z];};
+const GRID=[];for(let i=0;i<=12;i++)for(let j=0;j<=22;j++)GRID.push([(j%2?1:-1)*Math.ceil(j/2)*30,(i%2?1:-1)*Math.ceil(i/2)*.15]); // частая сетка дуг [изгиб, перекос], от прямых к крутым
+const lane=(es,compact)=>es.map((_,i)=>(i-(es.length-1)/2)*(compact?9:13));
+const hitBy=(q,p,n)=>{for(let i=1;i<n;i++)if(inside(p,qp(...q,i/n),2.4))return true;return false;}; // запас чуть больше, чем при прокладке: шаг здесь крупнее
+// Крутая дуга может выйти из знака и вернуться сквозь него же: такая не годится
+const loops=(q,A,B,n)=>{let a=false,b=false;for(let i=1;i<n;i++){const t=qp(...q,i/n);if(!inside(A,t,1))a=true;else if(a)return true;if(inside(B,t,1))b=true;else if(b)return true;}return false;};
+// Есть ли дуга, которая не задевает чужих знаков и не выходит за край: быстрая проверка без прокладки всей сети
+function gapFor(es,A,B,{P,compact,W,H},by){ // by — сюда попадают знаки, которые закрыли хотя бы одну дугу
+  const ks=lane(es,compact),n=Math.max(14,Math.ceil(hyp(B.x-A.x,B.y-A.y)/11)),N=P.filter(p=>p!==A&&p!==B);
+  next:for(const[b,s]of GRID){const qs=ks.map(k=>bend(A,B,k,b,s));
+    for(const q of qs){const[a,c,z]=q,lx=Math.min(a.x,c.x,z.x),hx=Math.max(a.x,c.x,z.x),ly=Math.min(a.y,c.y,z.y),hy=Math.max(a.y,c.y,z.y);
+      if(lx<4||ly<4||hx>W-4||hy>H-4)for(let i=1;i<n;i++){const t=qp(...q,i/n);if(t.x<4||t.y<4||t.x>W-4||t.y>H-4)continue next;}
+      for(let i=0;i<N.length;i++){const p=N[i];if(p.x+p.hx+5>lx&&p.x-p.hx-5<hx&&p.y+p.hy+5>ly&&p.y-p.hy-5<hy&&hitBy(q,p,n)){N.splice(i,1);N.unshift(p);if(by)by.add(p);continue next;}} // кто помешал, проверяется первым и у следующей дуги
+      if(s&&loops(q,A,B,n))continue next;}
+    return{qs,n};}
+  return null;
+}
 function route({P,at,compact,zones,pairs,W,H},only){ // only — пересчитать линии одного узла
-  const out=[],mids=[],step=compact?9:13,main=es=>es[0].type!=='thin'&&tight(es[0]);let total=0;
+  const out=[],mids=[],main=es=>es[0].type!=='thin'&&tight(es[0]);let total=0;
   const list=[...pairs.values()].filter(es=>!only||es[0].from===only||es[0].to===only).sort((a,b)=>main(b)-main(a)||eExt(a[0])-eExt(b[0])||b.length-a.length);
+  P.forEach(p=>{p.ex=Math.max(p.hx,p.r,p.lw/2)+8;p.et=topY(p)-8;p.eb=bot(p)+8;}); // границы знака с подписью
   for(const es of list){
     const [ka,kb]=[es[0].from,es[0].to].sort(),A=at.get(ka),B=at.get(kb);
-    const dx=B.x-A.x,dy=B.y-A.y,D=hyp(dx,dy)||1,nx=-dy/D,ny=dx/D;
-    const curve=(k,b,s)=>{const e=clamp(k*.55,-7,7),a={x:A.x+nx*e,y:A.y+ny*e},z={x:B.x+nx*e,y:B.y+ny*e},m=b*2+(k-e)*2;
-      return[a,{x:(a.x+z.x)/2+nx*m+dx*s,y:(a.y+z.y)/2+ny*m+dy*s},z];};
-    const ks=es.map((_,i)=>(i-(es.length-1)/2)*step),num=Math.max(18,Math.ceil(D/(es[0].type==='thin'?6:7))),f=20/num;let best=null;
+    const D=hyp(B.x-A.x,B.y-A.y)||1,curve=(k,b,s)=>bend(A,B,k,b,s),ks=lane(es,compact),num=Math.max(18,Math.ceil(D/(es[0].type==='thin'?6:7))),f=20/num;let best=null;
     const attempt=(b,sh)=>{
-      let c=Math.abs(b)*.07+Math.abs(sh)*4,hits=0,real=0,lab=0;
-      for(const k of ks){const q=curve(k,b,sh);
+      let c=Math.abs(b)*.07+Math.abs(sh)*4+Math.max(0,Math.abs(sh)-.5)*25,hits=0,real=0,lab=0,off=0;
+      for(const k of ks){const q=curve(k,b,sh),[qa,qc,qb]=q,lx=Math.min(qa.x,qc.x,qb.x),hx=Math.max(qa.x,qc.x,qb.x),ly=Math.min(qa.y,qc.y,qb.y),hy=Math.max(qa.y,qc.y,qb.y),R=P.filter(p=>p!==A&&p!==B&&p.x+p.ex>lx&&p.x-p.ex<hx&&p.eb>ly&&p.et<hy); // остальные знаки дуга не достаёт
+        if(sh&&loops(q,A,B,num)){c+=1000;real++;}
         for(let i=1;i<num&&(!best||c<best.c);i++){const pt=qp(...q,i/num);
-          for(const p of P)if(p!==A&&p!==B){if(inside(p,pt,6)){const z=inside(p,pt,es[0].type==='thin'?2:1);c+=(z?200:9)*f;hits++;if(z)real++;}else if(inLab(p,pt,2)){c+=8*f;lab++;}}
+          for(const p of R){if(inside(p,pt,6)){const z=inside(p,pt,es[0].type==='thin'?2:1);c+=(z?200:9)*f;hits++;if(z&&!real++)c+=1000;}else if(inLab(p,pt,2)){c+=8*f;lab++;}}
           if(inLab(A,pt,0)||inLab(B,pt,0))c+=.25*f;
-          if(pt.x<4||pt.y<4||pt.x>W-4||pt.y>H-4){c+=150*f;hits++;}
+          if(pt.x<4||pt.y<4||pt.x>W-4||pt.y>H-4){c+=150*f;hits++;if(!off++)c+=1000;}
           for(const z of zones)if(pt.y>z.y&&pt.y<z.y+z.head&&pt.x>z.x&&pt.x<z.x+z.tw)c+=1.2*f;
         }
         const m=qp(...q,.5);for(const o of mids){const d=hyp(o.x-m.x,o.y-m.y);if(d<16)c+=(16-d)*.1;}}
@@ -690,7 +728,7 @@ function route({P,at,compact,zones,pairs,W,H},only){ // only — пересчи�
     if(best.hits||best.lab)for(const sh of[.3,-.3,0,.45,-.45])for(const b of[20,-20,45,-45,75,-75,110,-110,150,-150,195,-195])attempt(b,sh);
     if(best.real&&es[0].type==='thin')for(const sh of[0,.3,-.3,.75,-.75,.9,-.9])for(const b of[25,-25,50,-50,80,-80,130,-130,180,-180,240,-240,320,-320])attempt(b,sh);
     if(best.real)for(const sh of[.6,-.6,.15,-.15])for(const b of[30,-30,60,-60,95,-95,130,-130,230,-230,280,-280])attempt(b,sh); // прямой дугой узел не обойти: пробуем несимметричные
-    if(best.real&&es[0].type==='thin')for(let sh=-.9;sh<.95;sh+=.15)for(let b=-330;b<=330;b+=15)attempt(b,sh); // и частая сетка дуг — только для тонкой линии, которая всё ещё идёт сквозь знак
+    if(best.real)for(const[b,sh]of GRID)attempt(b,sh);
     total+=best.real>0;es.forEach((e,i)=>{const q=curve(ks[i],best.b,best.sh);if(noted(e))mids.push(qp(...q,.5));out.push({e,A,B,q,flip:at.get(e.from)!==A});});
   }
   out.forEach(o=>{o.pts=[];for(let u=.04;u<.97;u+=.03)o.pts.push(qp(...o.q,u));});

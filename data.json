@@ -40,7 +40,7 @@
    },
    {
     "key": "apps",
-    "label": "Программы и внедрение",
+    "label": "Программы, устройства, роботы",
     "core": false
    },
    {
@@ -376,7 +376,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
     },
     {
-     "title": "Broadcom 10-K за финансовый год до 01.11.2026",
+     "title": "Broadcom, 10-K за год до 01.11.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
     }
    ]
@@ -400,7 +400,7 @@
    ],
    "sources": [
     {
-     "title": "NVIDIA 10-K за финансовый год до 25.01.2026",
+     "title": "NVIDIA, 10-K за год до 25.01.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
     },
     {
@@ -467,7 +467,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
     },
     {
-     "title": "Micron 10-Q за квартал до 03.12.2026",
+     "title": "Micron, 10-Q за квартал до 03.12.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm"
     }
    ]
@@ -532,6 +532,60 @@
    ]
   },
   {
+   "id": "AAPL",
+   "name": "Apple Inc.",
+   "short": "Apple",
+   "listing": "Nasdaq: AAPL",
+   "role": "устройства и сервисы",
+   "zone": "apps",
+   "core": false,
+   "ai_strength": "косвенная",
+   "ai_note": "Модели берёт у Google (Gemini); выручка идёт от устройств и сервисов, а не от продажи ИИ",
+   "summary": [
+    "Разрабатывает и продаёт смартфоны, компьютеры, планшеты, носимые устройства и сервисы.",
+    "Выручка за финансовый год до 26.09.2026 — USD 478,8 млрд (+15%).",
+    "Чипы для неё делают Broadcom и TSMC, модели и облако даёт Google.",
+    "Среди рисков — дефицит и подорожание чипов, памяти и накопителей."
+   ],
+   "sources": [
+    {
+     "title": "Apple, 10-K 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+    },
+    {
+     "title": "Заявление Google и Apple",
+     "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/"
+    }
+   ]
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla, Inc.",
+   "short": "Tesla",
+   "listing": "Nasdaq: TSLA",
+   "role": "электромобили, накопители энергии и роботы",
+   "zone": "apps",
+   "core": false,
+   "ai_strength": "косвенная",
+   "ai_note": "Выручка в основном от автомобилей и накопителей; ИИ-продукты — ставка на будущее",
+   "summary": [
+    "Выпускает электромобили и накопители энергии, разрабатывает автопилот и робота Optimus, проектирует свои чипы инференса.",
+    "Выручка за III квартал 2026 года — USD 28,05 млрд, за девять месяцев — USD 78,67 млрд.",
+    "Вложилась в SpaceX и продаёт ей накопители, участвует в проекте Terafab с Intel.",
+    "Среди рисков — сильная зависимость от Илона Маска, который занят и в других компаниях."
+   ],
+   "sources": [
+    {
+     "title": "Tesla, 10-K 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    },
+    {
+     "title": "Tesla, 10-Q III кв. 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+    }
+   ]
+  },
+  {
    "id": "ASML",
    "name": "ASML Holding N.V.",
    "short": "ASML",
@@ -586,6 +640,33 @@
    ]
   },
   {
+   "id": "ARM",
+   "name": "Arm Holdings plc",
+   "short": "Arm",
+   "listing": "Nasdaq: ARM (ADS)",
+   "role": "архитектура процессоров",
+   "zone": "supply",
+   "core": false,
+   "ai_strength": "прямая",
+   "ai_note": "Выручка от всех чипов, включая смартфоны; доля дата-центров растёт",
+   "summary": [
+    "Разрабатывает и лицензирует процессорную архитектуру, с марта 2026 года продаёт собственный процессор Arm AGI CPU.",
+    "Выручка за июль–сентябрь 2026 года — USD 1,443 млрд (+27%).",
+    "Процессоры Amazon, Google, Microsoft и NVIDIA построены на её архитектуре; контроль у SoftBank.",
+    "Среди рисков — вся выручка из Китая идёт через связанную сторону Arm China."
+   ],
+   "sources": [
+    {
+     "title": "Arm, отчёт на 30.09.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm"
+    },
+    {
+     "title": "Arm, письмо акционерам",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000141/exhibit992fye27q230-sepx26.htm"
+    }
+   ]
+  },
+  {
    "id": "MRVL",
    "name": "Marvell Technology Inc",
    "short": "Marvell",
@@ -604,7 +685,7 @@
    ],
    "sources": [
     {
-     "title": "Marvell 10-K за финансовый год до 31.01.2026",
+     "title": "Marvell, 10-K за 2026 финансовый год",
      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm"
     },
     {
@@ -863,6 +944,33 @@
     {
      "title": "Dell 10-K за финансовый год до 30.01.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/dell-20260130.htm"
+    }
+   ]
+  },
+  {
+   "id": "HONHAI",
+   "name": "Hon Hai Precision Industry Co., Ltd. (Foxconn)",
+   "short": "Foxconn",
+   "listing": "TWSE: 2317",
+   "role": "сборка серверов и стоек ИИ",
+   "zone": "net",
+   "core": false,
+   "ai_strength": "прямая",
+   "ai_note": "Облачный и сетевой сегмент — 54% выручки III квартала по прессе; отдельная выручка ИИ-серверов не раскрыта. Маржа низкая",
+   "summary": [
+    "Крупнейший в мире производитель электроники по контракту; собирает серверы и стойки ИИ.",
+    "Выручка за III квартал 2026 года — TWD 3,02 трлн (+46%).",
+    "Собирает продукцию для NVIDIA, Broadcom и Arista, объявила о сотрудничестве с OpenAI и Intel.",
+    "Среди рисков — дефицит чипов и памяти, политика, инфляция, ставки и курсы."
+   ],
+   "sources": [
+    {
+     "title": "Foxconn, релиз с Tech Day 2025",
+     "url": "https://kyodonewsprwire.jp/index.php/release/202511219621"
+    },
+    {
+     "title": "Релиз Foxconn за III кв. 2026 (перепечатка) (вторичный источник)",
+     "url": "https://iconnect007.com/article/152374/foxconn-announces-q3-2026-financial-results/152371/ein"
     }
    ]
   },
@@ -1349,6 +1457,51 @@
     {
      "title": "AWS, объявление о предварительной версии соединения с Microsoft Azure, август 2026",
      "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/aws-announces-AWS-interconnect-multicloud-microsoft-azure-preview/"
+    }
+   ]
+  },
+  {
+   "id": "L56",
+   "from": "MSFT",
+   "to": "ADSK",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "19.11.2026 Autodesk сообщила, что её помощник Autodesk Assistant подключается к Work IQ из Microsoft и получает контекст Outlook, SharePoint и Teams; суммы и условия не названы",
+   "sources": [
+    {
+     "title": "Autodesk Platform Services, блог о Work IQ, 19.11.2026",
+     "url": "https://aps.autodesk.com/blog/bringing-project-context-design-and-make-autodesk-assistant-and-work-iq-microsoft"
+    }
+   ]
+  },
+  {
+   "id": "L58",
+   "from": "MRVL",
+   "to": "MSFT",
+   "type": "supplier",
+   "directed": true,
+   "label": "Marvell поставляет Microsoft",
+   "statement": "Модули безопасности Marvell LiquidSecurity обслуживают Azure Key Vault, Managed HSM и Cloud HSM (релиз от 01.12.2025); поставки других чипов Microsoft не раскрыты",
+   "sources": [
+    {
+     "title": "Marvell, релиз о сотрудничестве с Microsoft, 01.12.2025",
+     "url": "https://investor.marvell.com/news-events/press-releases/detail/998/marvell-extends-collaboration-with-microsoft-expanding-azure-global-cloud-security-services-in-europe"
+    }
+   ]
+  },
+  {
+   "id": "L59",
+   "from": "AVGO",
+   "to": "AMZN",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Сервис Amazon Elastic VMware Service (общедоступен с августа 2025 года) запускает VMware Cloud Foundation компании Broadcom; лицензии клиент переносит свои",
+   "sources": [
+    {
+     "title": "AWS, блог об общей доступности Amazon EVS",
+     "url": "https://aws.amazon.com/blogs/migration-and-modernization/run-vmware-your-way-amazon-elastic-vmware-service-is-now-generally-available/"
     }
    ]
   },
@@ -2958,6 +3111,21 @@
    ]
   },
   {
+   "id": "X108",
+   "from": "META",
+   "to": "MU",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Инженеры Meta и Micron 21.10.2026 опубликовали совместную статью о памяти LPDDR6 для дата-центров Meta; объём и условия закупок не раскрыты",
+   "sources": [
+    {
+     "title": "Micron, статья о LPDDR6 (соавторы из Meta), 21.10.2026",
+     "url": "https://www.micron.com/about/blog/memory/dram/lpddr6-enabling-scalable-power-efficient-memory-systems-for-data-centers"
+    }
+   ]
+  },
+  {
    "id": "X118",
    "from": "ADSK",
    "to": "SIE",
@@ -4444,6 +4612,846 @@
     {
      "title": "Arista 10-K за 2025 год",
      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z110",
+   "from": "INTC",
+   "to": "MSFT",
+   "type": "supplier",
+   "directed": true,
+   "label": "Intel поставляет Microsoft",
+   "statement": "17.11.2026 Microsoft и Intel объявили о долгосрочном соглашении: многолетнее резервирование поставок Xeon для Azure и использование упаковки EMIB от Intel Foundry для собственных чипов Microsoft. Сумма не раскрыта",
+   "sources": [
+    {
+     "title": "Microsoft и Intel, релиз 17.11.2026",
+     "url": "https://news.microsoft.com/2026/11/18/microsoft-and-intel-deepen-collaboration-to-deliver-differentiated-azure-infrastructure/"
+    }
+   ]
+  },
+  {
+   "id": "Z111",
+   "from": "INTC",
+   "to": "AMZN",
+   "type": "supplier",
+   "directed": true,
+   "label": "Intel поставляет Amazon",
+   "statement": "16.09.2024 Intel и AWS объявили о плане на несколько лет: Intel выпустит для AWS чип для ИИ-сетей по процессу 18A и заказной Xeon 6. Сообщений об изменении в 2026 году не найдено",
+   "sources": [
+    {
+     "title": "Intel и AWS, релиз 16.09.2024",
+     "url": "https://www.intc.com/news-events/press-releases/detail/1709/intel-and-aws-expand-strategic-collaboration-helping"
+    }
+   ]
+  },
+  {
+   "id": "Z112",
+   "from": "INTC",
+   "to": "ORCL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Intel поставляет Oracle",
+   "statement": "27.10.2026 Intel и Oracle объявили о планах на несколько лет: расширить вычисления на Xeon в облаке Oracle, включая будущий Diamond Rapids",
+   "sources": [
+    {
+     "title": "Intel и Oracle, релиз 27.10.2026",
+     "url": "https://www.intc.com/news-events/press-releases/detail/1785/intel-and-oracle-plan-expanded-collaboration-to-support-enterprise-and-agentic-ai-on-oracle-cloud-infrastructure"
+    },
+    {
+     "title": "Intel, отчёт за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z113",
+   "from": "INTC",
+   "to": "DELL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Intel поставляет Dell",
+   "statement": "17.11.2025 Dell представила сервер PowerEdge R770AP на Intel Xeon 6",
+   "sources": [
+    {
+     "title": "Dell, блог к SC25",
+     "url": "https://www.dell.com/en-us/blog/sc25-accelerating-enterprise-ai-with-the-dell-ai-factory"
+    },
+    {
+     "title": "Intel, 10-Q за II квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z114",
+   "from": "INTC",
+   "to": "CSCO",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "22.01.2026 Intel сообщила о сотрудничестве с Cisco: платформа Cisco Unified Edge для распределённых ИИ-нагрузок работает на Xeon 6",
+   "sources": [
+    {
+     "title": "Intel, отчёт за IV квартал 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z115",
+   "from": "SBG",
+   "to": "INTC",
+   "type": "investor",
+   "directed": true,
+   "label": "SoftBank вложилась в Intel",
+   "statement": "SoftBank Group купила 87 млн акций Intel по USD 23 (USD 2,0 млрд); соглашение 18.08.2025, сделка закрыта 26.09.2025",
+   "sources": [
+    {
+     "title": "Intel, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z116",
+   "from": "INTC",
+   "to": "AVGO",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Intel в 10-K за 2025 год называет Broadcom конкурентом на рынке заказных ASIC",
+   "sources": [
+    {
+     "title": "Intel, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z117",
+   "from": "MRVL",
+   "to": "INTC",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Marvell в 10-K за 2026 финансовый год называет Intel среди конкурентов",
+   "sources": [
+    {
+     "title": "Marvell, 10-K за 2026 финансовый год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z118",
+   "from": "NBIS",
+   "to": "AMZN",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Nebius в 20-F за 2025 год называет Amazon (AWS) конкурентом в облачных мощностях для ИИ",
+   "sources": [
+    {
+     "title": "Nebius, 20-F за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z119",
+   "from": "NBIS",
+   "to": "GOOGL",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Nebius в 20-F за 2025 год называет Google Cloud конкурентом в облачных мощностях для ИИ",
+   "sources": [
+    {
+     "title": "Nebius, 20-F за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z120",
+   "from": "NBIS",
+   "to": "ORCL",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Nebius в 20-F за 2025 год называет Oracle конкурентом в облачных мощностях для ИИ",
+   "sources": [
+    {
+     "title": "Nebius, 20-F за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z121",
+   "from": "NBIS",
+   "to": "CRWV",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Nebius в 20-F за 2025 год называет CoreWeave среди ключевых конкурентов",
+   "sources": [
+    {
+     "title": "Nebius, 20-F за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z122",
+   "from": "SPCX",
+   "to": "NBIS",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "SpaceX в проспекте от 12.06.2026 пишет, что продажа свободных вычислительных мощностей может сделать её конкурентом Nebius и CoreWeave; речь о возможном, а не о нынешнем соперничестве",
+   "sources": [
+    {
+     "title": "SpaceX, проспект 424B4",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z125",
+   "from": "SKHY",
+   "to": "CRWV",
+   "type": "supplier",
+   "directed": true,
+   "label": "SK hynix поставляет CoreWeave",
+   "statement": "05.08.2026 CoreWeave подписала многолетнее соглашение с Solidigm (дочерняя компания SK hynix) о приоритетном доступе к корпоративным SSD. Объём, срок и сумма не раскрыты",
+   "sources": [
+    {
+     "title": "CoreWeave, релиз 05.08.2026",
+     "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Signs-Multi-Year-Agreement-With-Solidigm-to-Strengthen-Its-Integrated-AI-Cloud-Platform/default.aspx"
+    },
+    {
+     "title": "CoreWeave, отчёт за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z126",
+   "from": "TSM",
+   "to": "OPENAI",
+   "type": "investor",
+   "directed": true,
+   "label": "TSMC одобрила покупку акций OpenAI",
+   "statement": "10.11.2026 совет директоров TSMC одобрил покупку привилегированных акций OpenAI Group PBC не более чем на USD 500 млн. Это предел; о завершении сделки не сообщалось",
+   "sources": [
+    {
+     "title": "TSMC, 6-K с решениями совета директоров",
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000797/tsm-boardx202611xx.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z127",
+   "from": "SMSN",
+   "to": "GLW",
+   "type": "investor",
+   "directed": true,
+   "label": "Samsung владеет долей в Corning",
+   "statement": "Samsung Display (84,8% у Samsung Electronics) владеет 68 млн акций Corning, 7,93% по прокси-заявлению Corning 2026 года (данные на 20.08.2025); есть соглашение о поэтапном выкупе части бумаг до 2027 года",
+   "sources": [
+    {
+     "title": "Corning, прокси-заявление 2026 года",
+     "url": "https://www.sec.gov/Archives/edgar/data/24741/000120677426000148/glw4500541-def14a.htm"
+    },
+    {
+     "title": "Samsung Electronics, полугодовой отчёт 2026",
+     "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf"
+    },
+    {
+     "title": "Corning, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/24741/000002474126000279/glw-20260930.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z129",
+   "from": "CTSH",
+   "to": "DELL",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "В релизе от 29.04.2026 Cognizant сообщила о запуске AI Factory на инфраструктуре Dell и NVIDIA",
+   "sources": [
+    {
+     "title": "Cognizant, отчёт за I квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000015/exhibit9913312026.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z131",
+   "from": "AVGO",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Broadcom поставляет Apple",
+   "statement": "06.07.2026 Broadcom сообщила о новых многолетних соглашениях с Apple на разработку и поставку заказных ASIC до 2031 года; 08.07.2026 Apple оценила своё обязательство более чем в USD 30 млрд",
+   "sources": [
+    {
+     "title": "Broadcom, 8-K, 06.07.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526295589/d84378d8k.htm"
+    },
+    {
+     "title": "Apple, релиз, 08.07.2026",
+     "url": "https://www.apple.com/newsroom/2026/07/apple-to-increase-spend-with-broadcom-to-produce-billions-more-us-chips/"
+    }
+   ]
+  },
+  {
+   "id": "Z132",
+   "from": "GOOGL",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Alphabet поставляет Apple",
+   "statement": "12.01.2026 Apple и Google объявили о многолетнем сотрудничестве: следующее поколение Apple Foundation Models строится на моделях Gemini и облачной технологии Google; сумма не раскрыта",
+   "sources": [
+    {
+     "title": "Совместное заявление Google и Apple, 12.01.2026",
+     "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/"
+    }
+   ]
+  },
+  {
+   "id": "Z133",
+   "from": "GOOGL",
+   "to": "AAPL",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Apple получает доход по лицензионным соглашениям с Google о поиске на своих устройствах; соглашения оспариваются в антимонопольном деле США (решение о мерах от 02.09.2025 обжаловано)",
+   "sources": [
+    {
+     "title": "Apple, 10-K за год до 26.09.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z134",
+   "from": "TSM",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "TSMC поставляет Apple",
+   "statement": "04.12.2026 Тим Кук написал, что Apple — первый и крупнейший клиент TSMC Arizona и что в 2026 году завод выпустит для неё более 100 млн чипов",
+   "sources": [
+    {
+     "title": "9to5Mac, 04.12.2026 (цитата Тима Кука) (вторичный источник)",
+     "url": "https://9to5mac.com/2026-12-04/tim-cook-touts-apples-us-chip-production-as-tsmc-breaks-ground-on-arizona-expansion/"
+    },
+    {
+     "title": "DCD о программе Apple, 08.2025 (вторичный источник)",
+     "url": "https://www.datacenterdynamics.com/en/news/apple-to-invest-600bn-under-its-american-manufacturing-program-to-support-us-production-and-secure-domestic-chip-supply-chain/"
+    }
+   ]
+  },
+  {
+   "id": "Z135",
+   "from": "SMSN",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "план: Samsung выпускает чипы для Apple",
+   "statement": "06.08.2025 Apple сообщила, что вместе с Samsung запустит на заводе в Остине новую технологию производства чипов; объёмы не раскрыты",
+   "sources": [
+    {
+     "title": "DCD о программе Apple, 08.2025 (вторичный источник)",
+     "url": "https://www.datacenterdynamics.com/en/news/apple-to-invest-600bn-under-its-american-manufacturing-program-to-support-us-production-and-secure-domestic-chip-supply-chain/"
+    }
+   ]
+  },
+  {
+   "id": "Z136",
+   "from": "GLW",
+   "to": "AAPL",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Corning в 10-K пишет о совместной разработке стекла для iPhone 15; в августе 2025 года Apple объявила о новой линии стекла для смартфонов на заводе Corning в Кентукки",
+   "sources": [
+    {
+     "title": "Corning, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/24741/000002474126000124/glw-20251231.htm"
+    },
+    {
+     "title": "DCD о программе Apple, 08.2025 (вторичный источник)",
+     "url": "https://www.datacenterdynamics.com/en/news/apple-to-invest-600bn-under-its-american-manufacturing-program-to-support-us-production-and-secure-domestic-chip-supply-chain/"
+    }
+   ]
+  },
+  {
+   "id": "Z137",
+   "from": "AMZN",
+   "to": "AAPL",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "14.04.2026, вместе с соглашением о покупке Globalstar, Amazon и Apple договорились, что спутниковая сеть Amazon Leo обеспечит функции связи iPhone и Apple Watch. Сделка с Globalstar на 30.06.2026 не закрыта",
+   "sources": [
+    {
+     "title": "Amazon, релиз к 8-K, 14.04.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926042880/tm2611746d1_ex99-1.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z138",
+   "from": "NVDA",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "NVIDIA поставляет Apple",
+   "statement": "26.08.2026 NVIDIA сообщила, что её GPU с конфиденциальными вычислениями используются для инференса в Private Cloud Compute компании Apple",
+   "sources": [
+    {
+     "title": "NVIDIA, релиз за II квартал 2027 ф. г.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z139",
+   "from": "OPENAI",
+   "to": "AAPL",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "В июле 2026 года Apple подала к OpenAI иск о краже коммерческой тайны для разработки устройств, в конце ноября OpenAI подала встречный; исход неизвестен. Пресса называет это разрывом прежнего партнёрства",
+   "sources": [
+    {
+     "title": "9to5Mac, 27.11.2026 (вторичный источник)",
+     "url": "https://9to5mac.com/2026/11/27/openai-countersues-apple/"
+    },
+    {
+     "title": "PBS News, июль 2026 (вторичный источник)",
+     "url": "https://pbs.org/newshour/nation/apple-files-lawsuit-against-openai-accusing-chatgpt-maker-of-stealing-trade-secrets"
+    }
+   ]
+  },
+  {
+   "id": "Z140",
+   "from": "META",
+   "to": "AAPL",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Meta в 10-K пишет, что Apple и Google встроили конкурирующие с ней продукты в iOS и Android",
+   "sources": [
+    {
+     "title": "Meta, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z141",
+   "from": "INTC",
+   "to": "AAPL",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Intel в 10-K называет Apple с серией M среди конкурентов на архитектуре Arm",
+   "sources": [
+    {
+     "title": "Intel, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z143",
+   "from": "HONHAI",
+   "to": "AAPL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Foxconn поставляет Apple",
+   "statement": "Foxconn управляет производственным комплексом в Хьюстоне, где для Apple делают серверы",
+   "sources": [
+    {
+     "title": "Greater Houston Partnership о проекте Apple (вторичный источник)",
+     "url": "https://houston.org/news/apples-major-investment-cements-houston-leading-us-manufacturing-and-tech-hub"
+    }
+   ]
+  },
+  {
+   "id": "Z144",
+   "from": "TSLA",
+   "to": "SPCX",
+   "type": "investor",
+   "directed": true,
+   "label": "Tesla вложилась в SpaceX · xAI",
+   "statement": "В марте 2026 года Tesla вложила USD 2 млрд в акции SpaceX (ранее привилегированные акции xAI), доля меньше 1%",
+   "sources": [
+    {
+     "title": "Tesla, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z145",
+   "from": "TSLA",
+   "to": "SPCX",
+   "type": "supplier",
+   "directed": true,
+   "label": "Tesla поставляет SpaceX · xAI",
+   "statement": "За девять месяцев 2026 года Tesla признала USD 626 млн выручки от продажи Megapack компании SpaceX",
+   "sources": [
+    {
+     "title": "Tesla, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+    },
+    {
+     "title": "SpaceX, 10-Q за III квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z146",
+   "from": "TSLA",
+   "to": "SPCX",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "SpaceX и Tesla участвуют в проекте Terafab (к нему присоединилась Intel). 07.12.2026 обе компании прекратили переговоры об объединении: не сошлись в цене и условиях",
+   "sources": [
+    {
+     "title": "Intel, релиз за I квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000077/q126earningsrelease.htm"
+    },
+    {
+     "title": "Tesla, 8-K, 07.12.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z147",
+   "from": "TSLA",
+   "to": "INTC",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Intel присоединилась к проекту Terafab как стратегический партнёр вместе со SpaceX, xAI и Tesla (релиз от 23.04.2026); суммы не названы",
+   "sources": [
+    {
+     "title": "Intel, релиз за I квартал 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000077/q126earningsrelease.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z148",
+   "from": "SMSN",
+   "to": "TSLA",
+   "type": "supplier",
+   "directed": true,
+   "label": "Samsung поставляет Tesla",
+   "statement": "Tesla в 10-K за 2025 год сообщает о сотрудничестве с Samsung по выпуску в США передовых чипов для ИИ; объём и сроки в этой строке не названы. О договоре на выпуск ИИ-чипов от июля 2025 года она пишет отдельно и второй стороны не называет",
+   "sources": [
+    {
+     "title": "Tesla, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z149",
+   "from": "TSM",
+   "to": "TSLA",
+   "type": "supplier",
+   "directed": true,
+   "label": "план: TSMC выпускает чипы для Tesla",
+   "statement": "По сообщениям прессы со слов Илона Маска, чипы Tesla AI5 и AI6 будут выпускать TSMC и Samsung; массовый выпуск AI5 ожидается в 2027 году",
+   "sources": [
+    {
+     "title": "Automotive World, 03.2026 (вторичный источник)",
+     "url": "https://www.automotiveworld.com/news/tesla-to-maintain-nvidia-orders-despite-in-house-chip-push/"
+    },
+    {
+     "title": "TechPowerUp, 04.2026 (вторичный источник)",
+     "url": "https://www.techpowerup.com/348241/tesla-tapes-out-ai5-chip-in-partnership-with-tsmc-and-samsung"
+    }
+   ]
+  },
+  {
+   "id": "Z150",
+   "from": "NVDA",
+   "to": "TSLA",
+   "type": "supplier",
+   "directed": true,
+   "label": "план: NVIDIA поставляет чипы Tesla",
+   "statement": "По сообщению прессы, 18.03.2026 Илон Маск написал, что Tesla и SpaceX AI продолжат крупные заказы чипов NVIDIA; объём не назван",
+   "sources": [
+    {
+     "title": "Automotive World, 03.2026 (вторичный источник)",
+     "url": "https://www.automotiveworld.com/news/tesla-to-maintain-nvidia-orders-despite-in-house-chip-push/"
+    }
+   ]
+  },
+  {
+   "id": "Z151",
+   "from": "NVDA",
+   "to": "TSLA",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "NVIDIA в 10-K называет Tesla среди компаний, разрабатывающих SoC для своих продуктов, то есть среди конкурентов",
+   "sources": [
+    {
+     "title": "NVIDIA, 10-K за год до 25.01.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z153",
+   "from": "SBG",
+   "to": "ARM",
+   "type": "investor",
+   "directed": true,
+   "label": "SoftBank вложилась в Arm",
+   "statement": "На 21.05.2026 SoftBank Group владеет примерно 86,4% акций Arm; кроме того, Arm получает от компаний SoftBank выручку за консультации (USD 208,7 млн за июль–сентябрь 2026)",
+   "sources": [
+    {
+     "title": "Arm, 20-F за год до 31.03.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm"
+    },
+    {
+     "title": "Arm, квартальный отчёт на 30.09.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z154",
+   "from": "ARM",
+   "to": "META",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "24.03.2026 объявлено партнёрство: Meta — ведущий заказчик и соразработчик процессора Arm AGI CPU для дата-центров",
+   "sources": [
+    {
+     "title": "Meta, 24.03.2026",
+     "url": "https://about.fb.com/news/2026/03/meta-partners-with-arm-to-develop-new-class-of-data-center-silicon/"
+    }
+   ]
+  },
+  {
+   "id": "Z155",
+   "from": "ARM",
+   "to": "OPENAI",
+   "type": "supplier",
+   "directed": true,
+   "label": "план: чипы Arm у OpenAI",
+   "statement": "24.03.2026 Arm назвала OpenAI среди клиентов, которые развернут Arm AGI CPU; объёмы не раскрыты",
+   "sources": [
+    {
+     "title": "Arm, релиз, 24.03.2026",
+     "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch"
+    }
+   ]
+  },
+  {
+   "id": "Z156",
+   "from": "ARM",
+   "to": "AMZN",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "Ядро Neoverse V3 в процессоре AWS Graviton5 разработано совместно Arm и Annapurna Labs компании Amazon",
+   "sources": [
+    {
+     "title": "Amazon Science о Graviton5",
+     "url": "https://www.amazon.science/blog/graviton5s-improved-design-increases-speed-and-energy-efficiency-beyond-moores-law"
+    },
+    {
+     "title": "Arm, письмо акционерам за II квартал 2027 ф. г.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000141/exhibit992fye27q230-sepx26.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z157",
+   "from": "ARM",
+   "to": "GOOGL",
+   "type": "supplier",
+   "directed": true,
+   "label": "Arm поставляет Alphabet",
+   "statement": "Собственные процессоры Google Axion построены на архитектуре Arm (заявление Google Cloud в релизе Arm от 24.03.2026)",
+   "sources": [
+    {
+     "title": "Arm, релиз, 24.03.2026 (цитата Google)",
+     "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch"
+    }
+   ]
+  },
+  {
+   "id": "Z158",
+   "from": "ARM",
+   "to": "MSFT",
+   "type": "supplier",
+   "directed": true,
+   "label": "Arm поставляет Microsoft",
+   "statement": "Семейство процессоров Azure Cobalt построено на Neoverse CSS компании Arm (заявление Microsoft в релизе Arm от 24.03.2026)",
+   "sources": [
+    {
+     "title": "Arm, релиз, 24.03.2026 (цитата Microsoft)",
+     "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch"
+    }
+   ]
+  },
+  {
+   "id": "Z159",
+   "from": "ARM",
+   "to": "NVDA",
+   "type": "supplier",
+   "directed": true,
+   "label": "Arm поставляет NVIDIA",
+   "statement": "По письму Arm акционерам от 04.11.2026, процессорная платформа NVIDIA Vera построена на Arm, доступна в Oracle Cloud и работает у OpenAI",
+   "sources": [
+    {
+     "title": "Arm, письмо акционерам за II квартал 2027 ф. г.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000141/exhibit992fye27q230-sepx26.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z160",
+   "from": "ARM",
+   "to": "ORCL",
+   "type": "supplier",
+   "directed": true,
+   "label": "план: чипы Arm в облаке Oracle",
+   "statement": "Oracle Cloud Infrastructure планирует предложить инстансы на Arm AGI CPU в 2027 году (письмо Arm от 04.11.2026)",
+   "sources": [
+    {
+     "title": "Arm, письмо акционерам за II квартал 2027 ф. г.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000141/exhibit992fye27q230-sepx26.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z161",
+   "from": "TSM",
+   "to": "ARM",
+   "type": "supplier",
+   "directed": true,
+   "label": "TSMC поставляет Arm",
+   "statement": "TSMC производит Arm AGI CPU — первый собственный серийный процессор Arm",
+   "sources": [
+    {
+     "title": "Arm, релиз, 24.03.2026 (цитата TSMC)",
+     "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch"
+    }
+   ]
+  },
+  {
+   "id": "Z162",
+   "from": "INTC",
+   "to": "ARM",
+   "type": "competitor",
+   "directed": false,
+   "label": "конкуренты",
+   "statement": "Intel в 10-K называет конкуренцией процессоры на архитектуре Arm",
+   "sources": [
+    {
+     "title": "Intel, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z173",
+   "from": "HONHAI",
+   "to": "NVDA",
+   "type": "supplier",
+   "directed": true,
+   "label": "Foxconn поставляет NVIDIA",
+   "statement": "NVIDIA называет Hon Hai среди подрядчиков по сборке, тестированию и упаковке своих продуктов",
+   "sources": [
+    {
+     "title": "NVIDIA, 10-K за год до 25.01.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z174",
+   "from": "HONHAI",
+   "to": "OPENAI",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "20.11.2025 OpenAI и Foxconn объявили о совместном проектировании стоек и производстве оборудования в США; обязательств по закупкам нет",
+   "sources": [
+    {
+     "title": "OpenAI, 20.11.2025",
+     "url": "https://openai.com/index/openai-and-foxconn-collaborate/"
+    },
+    {
+     "title": "TechPowerUp, 11.2025 (вторичный источник)",
+     "url": "https://techpowerup.com/343139/foxconn-advances-usd-1-4b-nvidia-gpu-cluster-deepens-hardware-partnership-with-openai"
+    }
+   ]
+  },
+  {
+   "id": "Z175",
+   "from": "HONHAI",
+   "to": "INTC",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "04.06.2026 Foxconn и Intel объявили о стратегическом сотрудничестве по стойкам ИИ, периферийному и физическому ИИ; суммы не раскрыты",
+   "sources": [
+    {
+     "title": "Foxconn и Intel, релиз, 04.06.2026",
+     "url": "https://download.intel.com/newsroom/2026/Foxconn_Intel_Press_Release_20260604.pdf"
+    }
+   ]
+  },
+  {
+   "id": "Z176",
+   "from": "HONHAI",
+   "to": "ANET",
+   "type": "supplier",
+   "directed": true,
+   "label": "Foxconn поставляет Arista",
+   "statement": "Arista называет Foxconn Hon Hai одним из основных контрактных производителей своей продукции",
+   "sources": [
+    {
+     "title": "Arista, 10-K за 2025 год",
+     "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z177",
+   "from": "HONHAI",
+   "to": "AVGO",
+   "type": "supplier",
+   "directed": true,
+   "label": "Foxconn поставляет Broadcom",
+   "statement": "Broadcom в 10-K называет Foxconn Technology Group среди подрядчиков по сборке и тестированию",
+   "sources": [
+    {
+     "title": "Broadcom, 10-K за год до 01.11.2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
     }
    ]
   }
