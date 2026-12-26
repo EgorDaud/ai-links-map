@@ -277,9 +277,6 @@ code{font:12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .rg path,.rg circle{fill:none;stroke:var(--c);stroke-width:4}
 #panel .route{max-width:330px;margin:10px auto 0} #panel .route+.ends{justify-content:space-between;margin-top:4px} #panel .who{padding-right:36px} #panel .who h2{padding-right:0}
 
-footer{font-size:12px;line-height:1.35;color:var(--ink-2)}
-footer ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px}
-footer li{padding-left:0}
 
 .tkey{display:none!important}
 .touch-only{display:none!important}
@@ -299,7 +296,7 @@ footer li{padding-left:0}
 }
 @media (max-width:900px){
   .app{display:grid;grid-template-columns:1fr 1fr;align-content:start;height:auto;min-height:100%;padding:10px 12px}
-  header,.facts,header .top{display:contents} h1{order:0;font-size:17px;grid-area:1/1/2/-1;padding-right:76px} #lang{order:0;grid-area:1/2/2/3;justify-self:end;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;padding-left:12px} .dates{order:3;grid-column:1/-1} .toolbar{order:1} main{order:2} footer{order:4}
+  header,.facts,header .top{display:contents} h1{order:0;font-size:17px;grid-area:1/1/2/-1;padding-right:76px} #lang{order:0;grid-area:1/2/2/3;justify-self:end;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;padding-left:12px} .dates{order:3;grid-column:1/-1} .toolbar{order:1} main{order:2}
   .app>*,.fact:nth-child(n+3){grid-column:1/-1;min-width:0}
   .fact{order:3;background:var(--surface);border:1px solid var(--line);border-radius:8px} .fact:nth-child(n+3){order:3}
   .toolbar{gap:8px}
@@ -333,7 +330,7 @@ footer li{padding-left:0}
   html,body,.app{height:auto} .app{display:block;padding:0} .app>*{margin-bottom:8px} body{background:#fff;font-size:11pt}
   .toolbar,.skip,#tabs,#cols-group,#back,#details,.state .btn,#zoom,#float,#tip,#hint,#mark-hint,.x,.path{display:none!important}
   main{display:block} .view,.scroll,#net{position:static;height:auto!important;overflow:visible;flex:none} #net svg.map{height:auto} #panel{overflow:visible;max-height:none!important;position:static!important;margin-top:8px;box-shadow:none} .ph{position:static}
-  .links>li,.fact,footer li,.lt tr{break-inside:avoid} .lt th,.mx th{position:static!important}
+  .links>li,.fact,.lt tr{break-inside:avoid} .lt th,.mx th{position:static!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -372,7 +369,6 @@ footer li{padding-left:0}
     </section>
     <aside class="card" id="panel" aria-label="Подробности" tabindex="-1"></aside>
   </main>
-  <footer aria-label="Пометки"><ul id="notes"></ul></footer>
 </div>
 <div id="tip" hidden></div>
 <script type="application/json" id="graph-data">__DATA__</script>
@@ -1152,7 +1148,7 @@ function cbPick(n){cbClose();select({k:'node',id:n.id});$('company-search').valu
 function statics(){
   document.title=M.title;$('title').textContent=M.title;
   $('lang').addEventListener('click',ev=>{const a=ev.currentTarget;a.href=a.getAttribute('href').split(/[?#]/)[0]+location.search+location.hash;}); // другой язык открывается на том же экране
-  $('dates').textContent=`Данные на ${date(M.written)} · у каждой связи есть ссылка на документ или публикацию`;
+  $('dates').textContent=`Данные на ${date(M.written)} · не инвестиционная рекомендация`;
   const top=own.map(n=>[n,degAll.get(n.id)]).sort((a,b)=>b[1]-a[1]),[t1,...rest]=top,inv=[...allPairs.values()].filter(es=>es.some(e=>e.type==='investor'));
   const loop=inv.filter(es=>es.some(e=>e.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===e.from))),dx=extN.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]);
   put($('facts'),{},[
@@ -1180,7 +1176,6 @@ function statics(){
     h('span',{id:'pan',role:'group','aria-label':'Сдвиг карты',hidden:true},zb('pan-left','←','Сдвинуть карту влево',()=>panBy(120,0)),zb('pan-up','↑','Сдвинуть карту вверх',()=>panBy(0,120)),zb('pan-down','↓','Сдвинуть карту вниз',()=>panBy(0,-120)),zb('pan-right','→','Сдвинуть карту вправо',()=>panBy(-120,0)))]);
   put($('zoom'),{},[h('output',{id:'zoom-value',class:'num','aria-label':'Масштаб',text:'100%'}),
     zb('zoom-out','−','Уменьшить',()=>zoomTo(V.k/1.4,null,null,true)),zb('zoom-in','+','Увеличить',()=>zoomTo(V.k*1.4,null,null,true)),zb('zoom-fit','Вписать','Вписать карту целиком',()=>zoomTo(1,null,null,true))]);
-  put($('notes'),{},M.notes.map(t=>h('li',{text:t})));
   $('empty').append('Под фильтр не попала ни одна связь.',h('br'),h('button',{class:'btn',type:'button',id:'empty-reset',text:'Сбросить фильтры',on:{click:reset}}));
 }
 function reset(){

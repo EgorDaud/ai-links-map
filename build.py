@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # Пересказы и копии документов на чужих сайтах: в названии источника должна быть пометка «вторичный источник»
-PRESS = r"//(?:www\.|en\.)?(finance\.yahoo|finviz|fool|techcrunch|tomshardware|siliconangle|datacenterdynamics|technode|techpowerup|sedaily|ksl|pubt)\."
+PRESS = r"//(?:www\.|en\.)?(finance\.yahoo|finviz|fool|techcrunch|tomshardware|siliconangle|datacenterdynamics|technode|techpowerup|sedaily|ksl|pubt|trendforce|koreajoongangdaily|businesstoday|thenextweb|investingnews)\."
 EXTERNAL = r"<script[^>]+src=|<link[^>]+href=|@import|url\(\s*['\"]?http|\bfetch\("
 
 
