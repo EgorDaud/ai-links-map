@@ -1683,6 +1683,10 @@
   "В конце 2024 года Tesla запустила кластер Cortex примерно из 50 тыс. GPU NVIDIA H100; по сообщению прессы, 18.03.2026 Маск написал, что Tesla и SpaceX AI продолжат крупные заказы": "In late 2024 Tesla launched the Cortex cluster of about 50,000 NVIDIA H100 GPUs; according to a press report, on 18 March 2026 Musk wrote that Tesla and SpaceX AI will continue large orders",
   "Tesla, письмо за IV квартал 2024": "Tesla, Q4 2024 update letter",
   "NVIDIA, 10-K (H100 — изделие NVIDIA)": "NVIDIA, 10-K (the H100 is an NVIDIA product)",
-  "24.03.2026 объявлено партнёрство: Meta — ведущий партнёр и соразработчик процессора Arm AGI CPU для дата-центров": "A partnership was announced on 24 March 2026: Meta is the lead partner and co-developer of the Arm AGI CPU data center processor"
+  "24.03.2026 объявлено партнёрство: Meta — ведущий партнёр и соразработчик процессора Arm AGI CPU для дата-центров": "A partnership was announced on 24 March 2026: Meta is the lead partner and co-developer of the Arm AGI CPU data center processor",
+  "25.02.2025 Broadcom сообщила, что вместе с Micron успешно проверила совместимость своих коммутатора и ретаймера PCIe Gen 6 с накопителем Micron; о поставках или договоре не сообщалось": "On 25 February 2025 Broadcom said that, together with Micron, it had successfully tested its PCIe Gen 6 switch and retimer for compatibility with a Micron storage drive; no supply or contract was reported",
+  "Broadcom, релиз о PCIe Gen 6 от 25.02.2025": "Broadcom release on PCIe Gen 6, 25 February 2025",
+  "21.03.2023 NVIDIA сообщила, что ASML работает с ней над GPU и библиотекой cuLitho и планирует добавить поддержку GPU во все свои программы вычислительной литографии; выполнение этого плана документами не подтверждено": "On 21 March 2023 NVIDIA said that ASML was working with it on GPUs and the cuLitho library and planned to add GPU support to all of its computational lithography software; no document confirms that this plan was carried out",
+  "Релиз NVIDIA о cuLitho от 21.03.2023": "NVIDIA release on cuLitho, 21 March 2023"
  }
 }

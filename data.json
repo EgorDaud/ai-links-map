@@ -14,6 +14,7 @@
    "NVDA",
    "AMZN",
    "AMD|AVGO",
+   "AVGO|MU",
    "AMD|TSM",
    "MU|TSM",
    "ASML|TSM",
@@ -1550,6 +1551,21 @@
     {
      "title": "AWS, блог об общей доступности Amazon EVS",
      "url": "https://aws.amazon.com/blogs/migration-and-modernization/run-vmware-your-way-amazon-elastic-vmware-service-is-now-generally-available/"
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "from": "AVGO",
+   "to": "MU",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "25.02.2025 Broadcom сообщила, что вместе с Micron успешно проверила совместимость своих коммутатора и ретаймера PCIe Gen 6 с накопителем Micron; о поставках или договоре не сообщалось",
+   "sources": [
+    {
+     "title": "Broadcom, релиз о PCIe Gen 6 от 25.02.2025",
+     "url": "https://www.broadcom.com/company/news/product-releases/62886"
     }
    ]
   },
@@ -5610,6 +5626,21 @@
     {
      "title": "TeraWulf 10-Q за квартал до 30.09.2026",
      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm"
+    }
+   ]
+  },
+  {
+   "id": "Z196",
+   "from": "ASML",
+   "to": "NVDA",
+   "type": "partner",
+   "directed": false,
+   "label": "партнёры",
+   "statement": "21.03.2023 NVIDIA сообщила, что ASML работает с ней над GPU и библиотекой cuLitho и планирует добавить поддержку GPU во все свои программы вычислительной литографии; выполнение этого плана документами не подтверждено",
+   "sources": [
+    {
+     "title": "Релиз NVIDIA о cuLitho от 21.03.2023",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-asml-tsmc-and-synopsys-set-foundation-for-next-generation-chip-manufacturing"
     }
    ]
   }

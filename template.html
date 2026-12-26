@@ -1284,9 +1284,20 @@ function tabStop(id){
   if(!NET||!NET.at)return;if(id)rove=id;const a=[...NET.at.values()].filter(p=>!offN(p.n)),first=S.at&&NET.focus?selIds(S.at)[0]:rove&&NET.at.has(rove)&&!S.off.has(rove)?rove:(a.sort((p,q)=>p.x+p.y-q.x-q.y)[0]||{n:{}}).n.id;
   const to=id||first;$('net').querySelectorAll('.node').forEach(g=>g.setAttribute('tabindex',g.dataset.n===to?0:-1));
 }
+// Куда ведёт каждая стрелка: ближайший узел в эту сторону. Узел, который всегда проигрывает соседям, получает одну из стрелок, если остальные узлы при этом не теряются
+function arrowMap(){
+  const a=[...NET.at].filter(([k])=>!S.off.has(k)).sort((p,q)=>p[1].x+p[1].y-q[1].x-q[1].y),D=Object.values(ARROWS),next=new Map(),start=NET.focus?selIds(S.at)[0]:a.length&&a[0][0];
+  const cost=(p,q,d)=>{const x=q.x-p.x,y=q.y-p.y,along=x*d[0]+y*d[1];return along<4?Infinity:along+Math.abs(x*d[1]-y*d[0])*2;},key=(id,d)=>id+d;
+  a.forEach(([i,p])=>D.forEach(d=>{let best=Infinity;a.forEach(([k,q])=>{const c=k===i?Infinity:cost(p,q,d);if(c<best){best=c;next.set(key(i,d),k);}});}));
+  const reach=()=>{const seen=new Set([start]);for(const i of seen)D.forEach(d=>{const k=next.get(key(i,d));if(k)seen.add(k);});return seen;};let seen=reach();
+  a.forEach(([u,q])=>{if(seen.has(u))return;
+    const ways=a.filter(([i])=>seen.has(i)).flatMap(([i,p])=>D.map(d=>({k:key(i,d),c:cost(p,q,d)}))).filter(w=>w.c<Infinity).sort((v,w)=>v.c-w.c);
+    for(const w of ways){const old=next.get(w.k);next.set(w.k,u);const now=reach();if(now.has(u)&&[...seen].every(k=>now.has(k))){seen=now;break;}next.set(w.k,old);}});
+  return(id,d)=>next.get(key(id,d));
+}
 function roam(id,d){
-  const p=NET.at.get(id);let best=null;NET.at.forEach((q,k)=>{if(k===id||S.off.has(k))return;const along=(q.x-p.x)*d[0]+(q.y-p.y)*d[1],side=Math.abs((q.x-p.x)*d[1]-(q.y-p.y)*d[0]);if(along<4)return;const c=along+side*2;if(!best||c<best.c)best={c,k};});
-  if(best){tabStop(best.k);$('node-'+best.k).focus({preventScroll:true});$('node-'+best.k).scrollIntoView({block:'nearest'});}
+  const to=arrowMap()(id,d);
+  if(to){tabStop(to);$('node-'+to).focus({preventScroll:true});$('node-'+to).scrollIntoView({block:'nearest'});}
 }
 function resetState(){const d=fresh();$('reset').classList.toggle('idle',!(S.types.size<types.length||S.ext!==d.ext||S.fold!==d.fold||S.thin!==d.thin||S.cols!==d.cols||S.off.size||S.q||MOVED[S.layout].size));} // кнопка видна, когда есть что сбрасывать
 function render(){
