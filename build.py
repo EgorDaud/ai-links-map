@@ -1,6 +1,7 @@
-"""Сборка страницы: python build.py
+"""Сборка страниц: python build.py
 
-Проверяет data.json, вставляет его в template.html и пишет index.html — один файл без внешних загрузок.
+Проверяет data.json, вставляет его в template.html и пишет index.html, а с переводом из i18n/en.json — en/index.html.
+Каждая страница — один файл без внешних загрузок.
 """
 import json
 import re
@@ -11,6 +12,9 @@ HERE = Path(__file__).resolve().parent
 # Пересказы и копии документов на чужих сайтах: в названии источника должна быть пометка «вторичный источник»
 PRESS = r"//(?:www\.|en\.)?(finance\.yahoo|finviz|fool|techcrunch|tomshardware|siliconangle|datacenterdynamics|technode|techpowerup|sedaily|ksl|pubt)\."
 EXTERNAL = r"<script[^>]+src=|<link[^>]+href=|@import|url\(\s*['\"]?http|\bfetch\("
+
+
+CYRILLIC = re.compile("[А-Яа-яЁё]")
 
 
 def check(data):
@@ -39,6 +43,46 @@ def check(data):
     return bad
 
 
+def translate(value, text, missing):
+    if isinstance(value, dict):
+        return {k: translate(v, text, missing) for k, v in value.items()}
+    if isinstance(value, list):
+        return [translate(v, text, missing) for v in value]
+    if isinstance(value, str) and CYRILLIC.search(value):
+        if value not in text:
+            missing.add(value)
+        return text.get(value, value)
+    return value
+
+
+def translate_template(template, ui, bad):
+    # Сначала длинные куски, чтобы короткие не попали внутрь них
+    for ru, en in sorted(ui, key=lambda x: -len(x[0])):
+        if ru not in template:
+            bad.append(f"в шаблоне нет куска из i18n/en.json: {ru}")
+        template = template.replace(ru, en)
+    # Русские комментарии в английскую страницу не попадают
+    template = re.sub(r"/\*[^*]*[А-Яа-яЁё][^*]*\*/\n?", "", template)
+    template = re.sub(r"[ \t]*(?<![:'\"])// [^\n]*[А-Яа-яЁё][^\n]*", "", template)
+    for line in template.splitlines():
+        if m := CYRILLIC.search(line):
+            bad.append("в шаблоне остался русский текст: " + line[max(0, m.start() - 60):m.end() + 60])
+    return template
+
+
+def stop(bad):
+    if bad:
+        sys.exit("не собрано:\n  " + "\n  ".join(bad))
+
+
+def write(path, template, data):
+    packed = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = template.replace("__DATA__", packed)
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(page, encoding="utf-8", newline="\n")
+    return len(page.encode())
+
+
 def main():
     data = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
     template = (HERE / "template.html").read_text(encoding="utf-8")
@@ -47,13 +91,15 @@ def main():
         bad.append("метка __DATA__ нужна в шаблоне ровно одна")
     if re.search(EXTERNAL, template):
         bad.append("внешняя загрузка в шаблоне")
-    if bad:
-        sys.exit("не собрано:\n  " + "\n  ".join(bad))
-    packed = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    page = template.replace("__DATA__", packed)
-    (HERE / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    en = json.loads((HERE / "i18n/en.json").read_text(encoding="utf-8"))
+    missing = set()
+    data_en = translate(data, en["text"], missing)
+    bad += [f"нет перевода в i18n/en.json: {x}" for x in sorted(missing)]
+    template_en = translate_template(template, en["ui"], bad)
+    stop(bad)
+    sizes = write(HERE / "index.html", template, data), write(HERE / "en/index.html", template_en, data_en)
     core = sum(n["core"] for n in data["nodes"])
-    print(f"центр {core}, вокруг {len(data['nodes']) - core}, связей {len(data['edges'])}, {len(page.encode())} байт")
+    print(f"центр {core}, вокруг {len(data['nodes']) - core}, связей {len(data['edges'])}, байт: русская {sizes[0]}, английская {sizes[1]}")
 
 
 if __name__ == "__main__":

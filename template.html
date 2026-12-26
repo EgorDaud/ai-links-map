@@ -56,6 +56,7 @@ a{color:var(--accent);text-underline-offset:2px}
 header .top{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
 h1{font-size:19px;line-height:1.25;font-weight:650}
 .dates{color:var(--ink-2);font-size:13px}
+#lang{margin-left:auto;font-size:13px}
 .facts{display:grid;grid-template-columns:1.2fr 1.1fr 1.3fr 1.25fr;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .fact{padding:4px 14px 5px;line-height:1.35;border-left:1px solid var(--line);font-size:13px;color:var(--ink-2);min-width:0}
 .fact:first-child{border-left:0}
@@ -298,7 +299,7 @@ footer li{padding-left:0}
 }
 @media (max-width:900px){
   .app{display:grid;grid-template-columns:1fr 1fr;align-content:start;height:auto;min-height:100%;padding:10px 12px}
-  header,.facts,header .top{display:contents} h1{order:0;font-size:17px;grid-column:1/-1} .dates{order:3;grid-column:1/-1} .toolbar{order:1} main{order:2} footer{order:4}
+  header,.facts,header .top{display:contents} h1{order:0;font-size:17px;grid-area:1/1/2/-1;padding-right:76px} #lang{order:0;grid-area:1/2/2/3;justify-self:end;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;padding-left:12px} .dates{order:3;grid-column:1/-1} .toolbar{order:1} main{order:2} footer{order:4}
   .app>*,.fact:nth-child(n+3){grid-column:1/-1;min-width:0}
   .fact{order:3;background:var(--surface);border:1px solid var(--line);border-radius:8px} .fact:nth-child(n+3){order:3}
   .toolbar{gap:8px}
@@ -341,7 +342,7 @@ footer li{padding-left:0}
 <a class="skip" href="#stage" id="skip">К карте связей</a>
 <div class="app">
   <header>
-    <div class="top"><h1 id="title"></h1><p class="dates" id="dates"></p></div>
+    <div class="top"><h1 id="title"></h1><p class="dates" id="dates"></p><a id="lang" href="en/index.html" lang="en" hreflang="en">English</a></div>
     <div class="facts" id="facts"></div>
   </header>
   <div class="toolbar" id="toolbar" role="group" aria-label="Поиск и фильтры">
@@ -1150,6 +1151,7 @@ function cbPick(n){cbClose();select({k:'node',id:n.id});$('company-search').valu
 /* ---------- неизменная часть страницы ---------- */
 function statics(){
   document.title=M.title;$('title').textContent=M.title;
+  $('lang').addEventListener('click',ev=>{const a=ev.currentTarget;a.href=a.getAttribute('href').split(/[?#]/)[0]+location.search+location.hash;}); // другой язык открывается на том же экране
   $('dates').textContent=`Данные на ${date(M.written)} · у каждой связи есть ссылка на документ или публикацию`;
   const top=own.map(n=>[n,degAll.get(n.id)]).sort((a,b)=>b[1]-a[1]),[t1,...rest]=top,inv=[...allPairs.values()].filter(es=>es.some(e=>e.type==='investor'));
   const loop=inv.filter(es=>es.some(e=>e.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===e.from))),dx=extN.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]);

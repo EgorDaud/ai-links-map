@@ -1,12 +1,12 @@
 # Карта связей ИИ-индустрии
 
-*An interactive map of who supplies, funds, partners and competes with whom in the AI industry. The page is in Russian.*
+*An interactive map of who supplies, funds, partners and competes with whom in the AI industry: 28 companies, 177 links, each citing its sources.*
+
+**[Open the map in English](https://egordaud.github.io/ai-links-map/en/)** · **[Открыть карту на русском](https://egordaud.github.io/ai-links-map/)**
 
 28 компаний и 177 связей между ними: поставки, вложения, партнёрства, конкуренция. У каждой связи есть краткое описание и ссылки на источники, в основном на отчётность в SEC и релизы компаний. Данные собраны 26.12.2026.
 
-**[Открыть карту](https://egordaud.github.io/ai-links-map/)**
-
-Карту можно открыть и без сети: `index.html` — один файл, он ничего не загружает.
+Карту можно открыть и без сети: `index.html` и `en/index.html` ничего не загружают. Ссылка на другой язык работает, если сохранить оба файла.
 
 ## Что показано
 
@@ -18,17 +18,21 @@
 <iframe src="https://egordaud.github.io/ai-links-map/" style="width:100%;height:1000px;border:0" title="Карта связей ИИ-индустрии"></iframe>
 ```
 
+- Английская карта: `https://egordaud.github.io/ai-links-map/en/` и `title="AI Industry Links Map"`.
 - Тема берётся из настроек браузера. Задать её явно: `index.html?theme=light` или `index.html?theme=dark`.
 - Открыть сразу на компании или паре: `index.html#node=NVDA`, `index.html#pair=ANT~NVDA`.
 - Внутри `<iframe>` карта не добавляет шагов в историю сайта и не прокручивает его страницу.
 
 ## Как изменить
 
-Данные лежат в `data.json`, оформление и код страницы — в `template.html`. `index.html` собирается из них, вручную его не правят.
+Данные лежат в `data.json`, оформление и код страницы — в `template.html`, английский перевод — в `i18n/en.json`: `text` для данных, `ui` для подписей в шаблоне. `index.html` и `en/index.html` собираются из них, вручную их не правят.
+
+Ключ перевода — сам русский текст. Если изменить его в `data.json` или `template.html`, сборка остановится, пока не обновлён перевод.
 
 ```sh
 python build.py    # Python 3.10+, без зависимостей
 node checks.mjs    # Node 22+ и Chrome, меньше минуты
+node checks.mjs все en/index.html    # то же для английской страницы
 ```
 
 Сборка останавливается, если у связи нет https-источника, стороны связи неизвестны или пересказ не помечен как вторичный источник. `checks.mjs` открывает страницу в Chrome без окна и сверяет её с `data.json`. Если Chrome установлен не в обычном месте, укажите путь в переменной `CHROME_PATH`.
