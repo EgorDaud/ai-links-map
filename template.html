@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта связей ИИ-индустрии</title>
+<script>{const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}</script>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f6f8; --surface:#ffffff; --sunken:#eef1f5; --zone:#f7f9fb; --line:#dde3ea; --line-2:#c3ccd7;
+  --ink:#17202b; --ink-2:#4c5a6b; --ink-3:#5f6c7c;
+  --accent:#1e40af; --accent-soft:#e6ecfa; --on-accent:#ffffff;
+  --supplier:#c56c06; --competitor:#9e0148; --partner:#009090; --investor:#5e45cd; --neutral:#7d8998;
+  --rank1:#1e3f9e; --rank1-ink:#ffffff; --rank2:#3f66bd; --rank2-ink:#ffffff; --rank3:#7090d6; --rank3-ink:#0b1833;
+  --shadow:0 6px 20px rgba(23,32,43,.16);
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
+    --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
+    --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
+    --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --neutral:#75818f;
+    --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
+    --shadow:0 8px 24px rgba(0,0,0,.55);
+  }
+}
+@media screen{
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
+  --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
+  --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
+  --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --neutral:#75818f;
+  --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
+  --shadow:0 8px 24px rgba(0,0,0,.55);
+}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:4px;z-index:9;background:var(--surface);padding:6px 10px;border:1px solid var(--accent)}
+.skip:focus{left:8px}
+.app{height:100%;display:flex;flex-direction:column;gap:7px;padding:9px 16px 8px}
+[hidden]{display:none!important}
+
+header .top{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+h1{font-size:19px;line-height:1.25;font-weight:650}
+.dates{color:var(--ink-2);font-size:13px}
+.facts{display:grid;grid-template-columns:1.2fr 1.1fr 1.3fr 1.25fr;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.fact{padding:4px 14px 5px;line-height:1.35;border-left:1px solid var(--line);font-size:13px;color:var(--ink-2);min-width:0}
+.fact:first-child{border-left:0}
+.fact b{color:var(--ink);font-weight:650}
+.fact .big{font-size:15px;line-height:1.3;color:var(--ink);font-weight:650}
+.fact .out{display:flex;gap:6px;align-items:center;line-height:1.35}
+.fact .out svg{flex:none}
+.tiers{display:grid;align-content:start;grid-template-columns:auto auto auto 1fr;gap:0 10px;align-items:center;line-height:1.35}
+.tiers svg,.bars{vertical-align:-1px}
+.num{font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.group{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:0;margin:0;padding:0;min-width:0}
+.group>.cap{font-size:12px;color:var(--ink-2);margin-right:4px}
+.btn{min-height:32px;padding:4px 10px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;display:inline-flex;gap:6px;align-items:center;font-size:13px;line-height:1.2;touch-action:manipulation}
+.btn:hover{border-color:var(--accent)}
+.btn:active{background:var(--accent-soft)}
+.btn .n{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.btn svg{flex:none}
+.toolbar .chip{padding:4px 6px}
+.chip[aria-pressed="false"]{background:transparent;color:var(--ink-3);border-style:dashed;text-decoration:line-through}
+.chip[aria-pressed="false"] svg{opacity:.35}
+.seg{display:inline-flex}
+.seg .btn{border-radius:0;margin-left:-1px}
+.seg .btn:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg .btn:last-child{border-radius:0 6px 6px 0}
+.seg .btn[aria-pressed="true"],.seg .btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);position:relative}
+.seg .btn[aria-pressed="true"] .n,.seg .btn[aria-selected="true"] .n{color:inherit}
+select,input{min-height:32px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);padding:4px 8px;font-size:13px;max-width:100%}
+::placeholder{color:var(--ink-3);opacity:1}
+#filters-toggle{display:none} .details{display:none}
+@media (min-width:1101px) and (max-width:1760px){.toolbar{gap:8px} .toolbar .cb input{width:146px} #f-company>.cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:1101px) and (max-width:1439px){.bar{gap:6px 8px!important;padding:6px 8px} .bar .seg .btn{padding:4px 8px} .bar .state{gap:4px 8px} .state .btn{padding:4px 6px}}
+
+/* поиск компании */
+.cb{position:relative}
+.cb input{width:164px;padding-right:30px}
+.cb kbd{position:absolute;right:7px;top:50%;transform:translateY(-50%);font:12px/1.3 ui-monospace,Consolas,monospace;color:var(--ink-2);border:1px solid var(--line-2);border-radius:4px;padding:0 5px;pointer-events:none}
+.cb input:focus+kbd{display:none}
+#company-list{position:absolute;left:0;top:calc(100% + 4px);z-index:15;width:max(100%,300px);max-width:calc(100vw - 24px);max-height:340px;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:8px;box-shadow:var(--shadow);padding:4px}
+#company-list li{display:grid;grid-template-columns:22px 58px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:32px;padding:3px 8px;border-radius:4px;font-size:13px;cursor:pointer}
+#company-list li.none{display:block;color:var(--ink-2);cursor:default;padding:7px 8px}
+#company-list li[aria-selected="true"]{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+#company-list small{color:var(--ink-2);font-size:12px}
+
+html{scrollbar-gutter:stable;background:var(--page)}
+main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:minmax(0,1fr);gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0;min-height:0}
+#stage{display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+.bar .state{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.state .btn{padding:4px 8px} .tog::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid var(--ink-3);border-radius:3px}
+.tog[aria-pressed="true"]{border-color:var(--accent)} .tog[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+#reset.idle{visibility:hidden} #hint{display:none}
+#mark-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 24px);background:var(--ink);color:var(--surface);border-radius:6px;padding:7px 12px;font-size:13px;pointer-events:none}
+#mark-hint:empty{display:none}
+.view{flex:1 1 0;min-height:0;position:relative}
+.scroll{overflow:auto;height:100%}
+#net{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:pan-x pan-y}
+#net svg.map{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+#net.zoomed{cursor:grab} #net.drag,#net.drag *{cursor:grabbing!important}
+#world{transform-origin:0 0}
+#world.glide{transition:transform .18s ease-out}
+.empty{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:12px 16px;text-align:center}
+.empty .btn{margin-top:8px}
+.foot{border-top:1px solid var(--line);padding:4px 10px 4px 12px;display:flex;gap:6px 16px;align-items:center}
+.legend{flex:1 1 0;min-width:0;font-size:12px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:3px 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none} .lg{fill:var(--rank1)}
+.zoom{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;flex:none;max-width:50%}
+.zoom .btn{justify-content:center;min-width:32px;padding:4px 8px}
+.zoom output{font-size:12px;color:var(--ink-2);min-width:38px;text-align:right}
+#pan{display:flex;gap:4px} #pan .btn{min-width:32px;justify-content:center;padding:4px}
+#float{position:absolute;right:14px;top:13px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;pointer-events:none} #float .btn{pointer-events:auto}
+
+/* сеть */
+.zone rect{fill:var(--zone);stroke:var(--line)}
+
+.zone.core rect{stroke:var(--line-2)}
+.zone text{fill:var(--ink);font-size:12.5px;font-weight:650}
+.zt text{paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round} .zt{pointer-events:none}
+.zone text.sub{fill:var(--ink-2);font-weight:400;font-size:12px}
+.t-supplier{--c:var(--supplier)} .t-competitor{--c:var(--competitor)} .t-partner{--c:var(--partner)} .t-investor{--c:var(--investor)} .t-common_driver,.t-other{--c:var(--neutral)}
+.edge{transition:opacity .16s}
+.edge .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round}
+.edge.judgement .ln{stroke-width:1.5;stroke-dasharray:5 5}
+.edge.judgement.plain .ln{stroke-width:1.1;stroke-dasharray:2 5;opacity:.85}
+.dense .edge:not(.on):not(:hover) .ln{stroke-width:1.4;stroke-opacity:.75} .dense .edge.judgement:not(.on):not(:hover) .ln{stroke-width:1.2}
+.trunk .ln{fill:none;stroke:var(--neutral);stroke-width:1.4} .trunk.judgement .ln{stroke-dasharray:4 5} .trunk .hit{fill:none;stroke:transparent;stroke-width:20;cursor:pointer;pointer-events:stroke}
+.fr:hover .trunk .ln{stroke:var(--ink);stroke-width:2} .fr .edge{cursor:pointer} .fr .edge .ring{fill:transparent;stroke:none} .fr .edge:hover .ring{stroke:var(--line-2)} .fr .edge.sel .ring{stroke:var(--accent);stroke-width:2}
+.fr .edge.judgement .hd{fill:var(--surface);stroke:var(--c)} .tl{fill:var(--ink);font-size:13px;font-weight:600} .tl.s{fill:var(--ink-2);font-size:12px;font-weight:400}
+/* тонкие линии: одна на пару компаний */
+.th .ln{fill:none;stroke:var(--c);stroke-width:1.1;stroke-opacity:.42;stroke-linecap:round} .th.mix{--c:var(--neutral)} .th.judgement .ln{stroke-dasharray:2 5}
+.th .hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer;pointer-events:stroke} .th.on .ln{stroke-width:2.2;stroke-opacity:1} .stubs .th:not(.on) .ln{stroke-dasharray:var(--d);stroke-opacity:.8;stroke-width:1.3;stroke-linecap:butt} .focus .th:not(.on){opacity:.12}
+.edge .hd{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.edge .hit{fill:none;stroke:transparent;stroke-width:13;cursor:pointer;pointer-events:stroke}
+.edge:hover .ln,.edge.on .ln{stroke-width:3;opacity:1}
+.edge.judgement:hover .ln,.edge.judgement.on .ln{stroke-width:2.2}
+.gl{transition:opacity .16s;pointer-events:none}
+.ic .bg{fill:var(--c);stroke:var(--surface);stroke-width:1.5}
+.ic .sy{fill:none;stroke:var(--surface);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic .sy.f{fill:var(--surface);stroke:none}
+.ic.judgement .bg{fill:var(--surface);stroke:var(--c);stroke-width:1.4;stroke-dasharray:2.6 2}
+.ic.judgement .sy{stroke:var(--c)} .ic.judgement .sy.f{fill:var(--c);stroke:none}
+.node{cursor:pointer;transition:opacity .16s;outline:none}
+.node .body{stroke:var(--surface);stroke-width:2}
+.node .tk{font-weight:700;text-anchor:middle}
+.node .halo{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:0}
+.node:hover .halo{opacity:.45} .node.sel .halo,.node:focus-visible .halo{opacity:1}
+.node:focus-visible .halo{stroke-dasharray:5 3} .node.was .halo{opacity:.7}
+.node .nm{text-anchor:middle;font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round}
+.node .sh{text-anchor:middle;font-size:12px;fill:var(--ink-2);paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round}
+.node .sh.nt{font-style:italic}
+.r1{--f:var(--rank1);--fi:var(--rank1-ink)} .r2{--f:var(--rank2);--fi:var(--rank2-ink)} .r3{--f:var(--rank3);--fi:var(--rank3-ink)}
+.node .body{fill:var(--f)} .node .tk{fill:var(--fi)} .node .bars rect{fill:var(--fi)}
+.node.ext{--f:var(--surface);--fi:var(--ink)} .node.ext .body,.hex{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.8}
+.focus .edge:not(.on),.focus .gl:not(.on){opacity:.1}
+.focus .node:not(.on){opacity:.28}
+.node.off{opacity:.18!important}
+.bars rect{fill:var(--ink)} .bars rect.z{opacity:.4}
+
+/* матрица */
+.mx{border-collapse:separate;border-spacing:0;font-size:12px;margin:10px}
+.mx th{font-weight:600;background:var(--surface);position:sticky;z-index:1;padding:4px 6px}
+.mx thead th{top:0;min-width:47px;border-bottom:1px solid var(--line-2)}
+.mx tbody th{left:0;text-align:left;white-space:nowrap;border-right:1px solid var(--line-2)}
+.mx thead th:first-child{left:0;z-index:3;text-align:left;font-weight:400;color:var(--ink-2)}
+.mx th small{color:var(--ink-2);font-weight:400;font-size:12px}
+.mx td{padding:0;height:30px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;min-width:47px}
+.mx.many{margin:8px 6px} .mx.many th{padding:3px 2px} .mx.many th button{padding:2px 1px} .mx.many thead th,.mx.many td{min-width:29px} .mx.many thead button{writing-mode:vertical-rl;transform:rotate(180deg)} .mx.many td button{padding:0 1px} .mx.many tbody small{display:none}
+.mx td button{flex-wrap:wrap;align-content:center} .mx td button svg{width:16px;height:16px} .mx.many td button svg{width:14px;height:14px}
+.mx tbody th.gh{position:static;background:var(--sunken);padding:4px 8px;border-right:0} .mx tbody th.gh span{position:sticky;left:8px} .mx td.ct{font-weight:650;font-variant-numeric:tabular-nums;border-right:1px solid var(--line-2);min-width:52px} .mx thead th.ct{font-weight:400;color:var(--ink-2);line-height:1.2}
+.mx tfoot td,.mx tfoot th{border-top:2px solid var(--line-2);height:28px;font-weight:650} .mx tfoot th{position:sticky;left:0;font-weight:400;color:var(--ink-2);text-align:left}
+.mx .gs>*{border-top:2px solid var(--line-2)} .mx .gc{border-left:2px solid var(--line-2)}
+.mx .xs>*{border-top:2px solid var(--ink-2)} .mx .xc{border-left:2px solid var(--ink-2)}
+.mx td.dg{background:var(--sunken)}
+.mx td button{width:100%;min-height:29px;border:0;background:transparent;padding:0 2px;display:flex;gap:1px;align-items:center;justify-content:center}
+.mx td button:hover{background:var(--accent-soft)} .mx td.sel button{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.mx td button:focus-visible{outline-offset:-2px}
+.mx th button{border:0;background:none;padding:2px;font-weight:650;text-align:left}
+.mx thead button{display:grid;justify-items:center;gap:1px;margin:auto} .mx thead tr>th{vertical-align:bottom}
+.mx th button:hover{color:var(--accent)}
+.mx .hl{background:var(--accent-soft)}
+.hx{vertical-align:-1px;flex:none}
+
+/* таблица */
+.tools{padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.tools input{width:300px}
+#view-table{display:flex;flex-direction:column}
+#view-table .scroll{flex:1 1 0;min-height:0}
+.lt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.lt th{position:sticky;top:0;background:var(--sunken);text-align:left;padding:0;border-bottom:1px solid var(--line-2);z-index:1}
+.lt th button{width:100%;border:0;background:none;text-align:left;font-weight:650;padding:8px 10px;white-space:nowrap}
+.lt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt tr.row{cursor:pointer} .lt tr.row:hover td{background:var(--zone)} .lt tr.sel td{background:var(--accent-soft)}
+.lt .lnk{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.lt td.st{min-width:240px}
+.lt .hx{margin-left:5px} .lt td:nth-child(1),.lt td:nth-child(3){white-space:nowrap}
+.ty{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+
+/* панель */
+#panel{overflow:auto;padding:0 14px 12px;position:relative}
+.ph{position:sticky;top:0;z-index:4;background:var(--surface);margin:0 -14px;padding:11px 14px 7px} .ph.line{border-bottom:1px solid var(--line)}
+#panel h2{font-size:17px;line-height:1.3;padding-right:36px}
+#panel h3{font-size:13px;font-weight:650;margin:14px 0 6px;color:var(--ink)}
+#panel .muted{color:var(--ink-2);font-size:13px} #panel .muted+.muted{margin-top:7px}
+.x{position:absolute;right:8px;top:7px;width:32px;height:32px;border:1px solid transparent;background:transparent;border-radius:6px;display:grid;place-items:center}
+.x:hover{border-color:var(--line-2)}
+.kv{display:grid;grid-template-columns:132px 1fr;gap:5px 10px;font-size:13px;margin-top:10px}
+.kv dt{color:var(--ink-2)}
+.outside{display:flex;gap:8px;align-items:center;border:1px solid var(--ink-2);border-radius:6px;padding:5px 10px;font-size:13px;margin-top:8px}
+.path{margin-top:12px;padding:8px 10px;background:var(--sunken);border-radius:6px;font-size:13px}
+.path label{display:block;font-weight:650;margin-bottom:4px} .path .go{display:flex;gap:6px} .path select{flex:1 1 0;min-width:0;width:100%} .path p{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.sum li{position:relative;padding-left:14px;margin-bottom:6px;font-size:13px}
+.sum li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:1.5px;background:var(--ink-3)}
+.links>li{border-top:1px solid var(--line);padding:9px 0;font-size:13px}
+#panel h3.gt{display:flex;gap:7px;align-items:center;margin:16px 0 6px;scroll-margin-top:52px} .gt .n{font-weight:400;color:var(--ink-2)}
+.gt+.links>li:first-child{border-top-color:var(--line-2)} .links .hd small{font-size:12px;font-weight:400;color:var(--ink-2)} .links .hd .hx{margin-top:4px}
+#panel .ledger{margin-top:4px;padding-top:6px;border-top:0} .ledger .lk{text-align:left}
+.about{margin-top:12px;border:1px solid var(--line);border-radius:6px} .about summary{padding:7px 10px;font-size:13px;font-weight:650;cursor:pointer} .about summary small{font-weight:400;font-size:12px;color:var(--ink-2)} .about[open] summary{border-bottom:1px solid var(--line)} .about>div{padding:0 10px 10px}
+.lk{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.links .hd{display:flex;gap:7px;align-items:flex-start;border:0;background:none;padding:0;text-align:left;font-weight:650}
+.links .hd:hover{color:var(--accent)} .links .hd svg{margin-top:1px;flex:none}
+.links p{margin-top:3px}
+.links .step{margin-top:6px;padding-left:2px;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;justify-content:space-between} .links .step .hd{font-weight:400}
+.meta{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.why{color:var(--ink-2)}
+.src{margin-top:4px;font-size:13px} .src li{margin-top:3px;overflow-wrap:anywhere}
+.ends{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rank{display:grid;gap:1px}
+.rank button{display:grid;grid-template-columns:16px 54px minmax(0,1fr) 72px 46px;gap:6px;align-items:center;width:100%;border:0;background:none;border-radius:4px;padding:3px 4px;text-align:left;font-size:13px;min-height:24px}
+.rank button:hover{background:var(--sunken)}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.rank .tr{display:flex;gap:2px;height:7px}
+.rank .tr i{border-radius:2px;background:var(--ink-2)} .rank .tr i+i,.rank .tr i.j{background:repeating-linear-gradient(90deg,var(--neutral) 0 3px,transparent 3px 5px)}
+.rank .c{display:grid;grid-template-columns:1fr 24px;text-align:right;font-variant-numeric:tabular-nums;font-weight:650} .rank .c small{font-size:12px;font-weight:400;color:var(--ink-2);align-self:center}
+
+code{font:12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+#tip{position:fixed;z-index:20;left:0;top:0;pointer-events:none;width:320px;max-width:calc(100vw - 12px);background:var(--surface);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:13px;line-height:1.42;animation:tipin .12s ease-out}
+@keyframes tipin{from{opacity:0}}
+#tip .hint{margin-top:9px;font-size:12px;color:var(--ink-2)}
+.who{display:flex;gap:12px;align-items:center} .who>svg{flex:none} .who b{display:block;font-size:15px;line-height:1.25} .who .grp{display:flex;gap:6px;align-items:center;color:var(--ink-2)} .who .grp+.grp{margin-top:1px}
+.zi{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} .zone .zi{color:var(--ink-2)}
+.role{margin-top:8px}
+.ledger{display:grid;grid-template-columns:18px max-content minmax(0,1fr) auto;gap:5px 8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ledger .tks{color:var(--ink-2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ledger b{font-variant-numeric:tabular-nums;text-align:right}
+.route{display:block;width:100%;height:auto;overflow:visible} .route .ln{fill:none;stroke:var(--c);stroke-width:2.4} .route .hd{fill:var(--c)} .route .dim{opacity:.4} .route .dim .ln{stroke-width:1.6} .route .node{cursor:inherit}
+.names{display:flex;justify-content:space-between;gap:12px;margin:3px 0 10px;font-weight:650} .names span+span{text-align:right}
+.rel{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 8px} .rel+.rel{margin-top:9px} .rel>svg{margin-top:1px} .rel b{font-weight:650} .rel p{grid-column:2;color:var(--ink-2)} .rel p b{color:var(--ink);white-space:nowrap} .rel.one p{color:var(--ink)}
+#tip .rel:not(.one) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.from{display:flex;gap:7px;align-items:flex-start;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)} .from svg{flex:none;margin-top:1px}
+.rel .press{grid-column:2;justify-self:start} .press{display:inline-block;margin-top:3px;padding:0 6px;border:1px dashed var(--ink-2);border-radius:4px;color:var(--ink);font-size:12px}
+.also{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:12px;color:var(--ink-2)} .also span{display:inline-flex;gap:5px;align-items:center}
+.loop{margin-top:9px;padding:5px 9px;border-radius:6px;background:var(--sunken);font-size:12px}
+.links p b{font-weight:650;white-space:nowrap}
+/* кольцо узла: доли видов связей */
+.rg path,.rg circle{fill:none;stroke:var(--c);stroke-width:4}
+#panel .route{max-width:330px;margin:10px auto 0} #panel .route+.ends{justify-content:space-between;margin-top:4px} #panel .who{padding-right:36px} #panel .who h2{padding-right:0}
+
+footer{font-size:12px;line-height:1.35;color:var(--ink-2)}
+footer ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px}
+footer li{padding-left:0}
+
+.tkey{display:none!important}
+.touch-only{display:none!important}
+@media (pointer:coarse){.touch-only{display:inline-flex!important} .mouse-only{display:none!important} .cb kbd{display:none}}
+@media (max-width:1200px){
+  main{grid-template-columns:minmax(0,1fr) 316px;flex-basis:max(720px,var(--main-h,0px))}
+  .facts{grid-template-columns:1.15fr 1fr 1.28fr 1.1fr}
+  .fact{padding:7px 10px;font-size:12.5px} .fact .big{font-size:15px} .tiers{column-gap:7px}
+  .kv{grid-template-columns:112px 1fr}
+  .rank button{grid-template-columns:16px 50px minmax(0,1fr) 48px 44px}
+  .foot{align-items:flex-end}
+}
+@media (max-width:1100px){
+  .tkey{display:inline-flex!important}
+  #filters-toggle{display:inline-flex} #f-company{order:0} #filters-toggle{order:1} #ext-toggle{order:2} .toolbar .fold{order:4} #reset{order:3}
+  .toolbar:not(.open) .fold{display:none}
+}
+@media (max-width:900px){
+  .app{display:grid;grid-template-columns:1fr 1fr;align-content:start;height:auto;min-height:100%;padding:10px 12px}
+  header,.facts,header .top{display:contents} h1{order:0;font-size:17px;grid-column:1/-1} .dates{order:3;grid-column:1/-1} .toolbar{order:1} main{order:2} footer{order:4}
+  .app>*,.fact:nth-child(n+3){grid-column:1/-1;min-width:0}
+  .fact{order:3;background:var(--surface);border:1px solid var(--line);border-radius:8px} .fact:nth-child(n+3){order:3}
+  .toolbar{gap:8px}
+  #f-company{flex:1 1 0} #ext-toggle,#reset{flex:1 1 0;justify-content:center} .toolbar:not(.open) #ext-toggle{display:none} #reset.idle{display:none}
+  .toolbar .group>.cap{flex:none;width:100%;margin:0} #f-company{flex-wrap:nowrap} #f-company>.cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cb{flex:1 1 0;min-width:0} .cb input{width:100%}
+  #company-list{width:100%} #company-list li{min-height:44px}
+  .btn,select,input{min-height:44px}
+  select,input{font-size:16px} .tools input{width:100%}
+  /* над картой только вкладки, раскладка и счётчик; переключатели линий — под картой */
+  #stage{flex-flow:row wrap;align-items:center;column-gap:8px} #stage>.view,#stage>.foot{width:100%} .bar,.bar .state{display:contents}
+  #tabs{order:0;margin:8px 8px 0} #cols-group,#back,#details{order:1;margin:8px 0 8px 8px} #status{order:2;flex:1 1 0;min-width:120px;margin:8px 10px;font-size:13px;color:var(--ink-2)} #hint{display:block;order:3;width:100%;padding:0 10px 8px;font-size:13px;color:var(--ink-2)}
+  #stage>.view{order:4;border-top:1px solid var(--line)} .state .btn{order:5;flex:1 1 auto;justify-content:center;margin:8px 0 8px 8px} .state .btn~.btn{margin-left:0} #all{margin:8px!important} #stage>.foot{order:6}
+  .details{display:inline-flex} #back{flex:1 1 auto;justify-content:center} .mx td button{min-height:44px;min-width:44px}
+  #tabs{width:calc(100% - 16px)} #tabs .btn{flex:1 1 auto;justify-content:center}
+  main{display:block;flex:none}
+  #view-net{height:var(--net-h,690px);flex:none}
+  #view-matrix,#view-table{height:560px;flex:none}
+  .foot{flex-direction:column-reverse;align-items:stretch} .legend{flex:none} .zoom{max-width:none} .zoom .btn,#pan .btn{min-width:44px}
+  #panel{margin-top:10px} #panel:not(.sheet){overflow:visible} .about summary{padding:12px 10px;min-height:46px} .lk{min-height:32px} .ledger .lk{min-height:44px}
+  #panel.sheet{position:fixed;left:0;right:0;bottom:0;margin:0;max-height:58%;z-index:10;border-radius:12px 12px 0 0;box-shadow:var(--shadow);border-color:var(--line-2);overscroll-behavior:contain;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .x{width:44px;height:44px;right:4px;top:4px;background:var(--surface)}
+  #panel h2{padding-right:44px}
+  .lt,.lt tbody,.lt caption{display:block} .lt thead{display:block;position:sticky;top:0;z-index:1} .lt thead tr{display:flex;overflow-x:auto;background:var(--sunken)} .lt th{position:static;flex:none} .lt th button{min-height:44px}
+  .lt tr.row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:10px;border-bottom:1px solid var(--line-2)} .lt tr.row td{padding:0;border:0} .lt tr.row td.st{min-width:0;width:100%} .lt tr.row td:last-child{width:100%} .lt tr.row td.st{order:2} .lt tr.row td:last-child{order:3} .lt tr.sel{background:var(--accent-soft)} .lt .lnk{min-height:32px}
+  .mx tbody small{display:none}
+  .rank button{min-height:44px} .links .hd{min-height:32px;align-items:center}
+}
+@media (forced-colors:active){.seg .btn[aria-pressed="true"],.seg .btn[aria-selected="true"],.tog[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight} .node.sel .halo,.node:focus-visible .halo{stroke:Highlight}}
+@media print{
+  html,body,.app{height:auto} .app{display:block;padding:0} .app>*{margin-bottom:8px} body{background:#fff;font-size:11pt}
+  .toolbar,.skip,#tabs,#cols-group,#back,#details,.state .btn,#zoom,#float,#tip,#hint,#mark-hint,.x,.path{display:none!important}
+  main{display:block} .view,.scroll,#net{position:static;height:auto!important;overflow:visible;flex:none} #net svg.map{height:auto} #panel{overflow:visible;max-height:none!important;position:static!important;margin-top:8px;box-shadow:none} .ph{position:static}
+  .links>li,.fact,footer li,.lt tr{break-inside:avoid} .lt th,.mx th{position:static!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage" id="skip">К карте связей</a>
+<div class="app">
+  <header>
+    <div class="top"><h1 id="title"></h1><p class="dates" id="dates"></p></div>
+    <div class="facts" id="facts"></div>
+  </header>
+  <div class="toolbar" id="toolbar" role="group" aria-label="Поиск и фильтры">
+    <div class="group" id="f-company"><label class="cap" for="company-search">Компания</label>
+      <div class="cb"><input type="text" id="company-search" role="combobox" aria-expanded="false" aria-controls="company-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="компания, тикер"><kbd aria-hidden="true">/</kbd><ul id="company-list" role="listbox" aria-label="Компании" hidden></ul></div></div>
+    <button class="btn" id="filters-toggle" type="button" aria-expanded="false" aria-controls="toolbar"></button>
+    <div class="group fold" id="f-type" role="group" aria-label="Тип связи"></div>
+    <button class="btn chip" id="ext-toggle" type="button" hidden></button>
+    <button class="btn idle" id="reset" type="button">Сбросить</button>
+  </div>
+  <main>
+    <section class="card" id="stage" aria-label="Карта связей" tabindex="-1">
+      <div class="bar">
+        <div class="seg" role="tablist" aria-label="Вид" id="tabs"></div>
+        <button class="btn" id="back" type="button" hidden>← Вся сеть</button><button class="btn details" id="details" type="button" hidden>Подробности</button>
+        <div class="group" id="cols-group" role="group" aria-label="Столбцы матрицы" hidden></div>
+        <div class="state"><p id="status" role="status" aria-live="polite"></p><button class="btn tog" id="thin" type="button" hidden title="Показать тонкие линии целиком, а не штрихами у знаков">Тонкие линии</button><button class="btn tog" id="fold" type="button"></button><button class="btn" id="all" type="button"></button></div>
+        <p id="hint">Нажмите на компанию — карта покажет её связи.</p>
+      </div>
+      <div class="view" id="view-net" role="tabpanel" aria-labelledby="tab-net"><div id="net"></div><div id="float"></div><div class="empty" id="empty" hidden></div><div id="mark-hint" role="status"></div></div>
+      <div class="view" id="view-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden><div class="scroll" id="matrix"></div></div>
+      <div class="view" id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+        <div class="tools"><label for="table-search">Поиск по таблице</label><input type="search" id="table-search" autocomplete="off"><span id="table-count"></span></div>
+        <div class="scroll" id="table"></div>
+      </div>
+      <div class="foot"><div class="legend" id="legend"></div><div class="zoom" id="zoom" role="group" aria-label="Масштаб и сдвиг карты"></div></div>
+    </section>
+    <aside class="card" id="panel" aria-label="Подробности" tabindex="-1"></aside>
+  </main>
+  <footer aria-label="Пометки"><ul id="notes"></ul></footer>
+</div>
+<div id="tip" hidden></div>
+<script type="application/json" id="graph-data">__DATA__</script>
+<script id="app-js">
+'use strict';
+(function(){
+const G=JSON.parse(document.getElementById('graph-data').textContent);
+const M=G.meta,N=G.nodes,E=G.edges;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- общие помощники ---------- */
+function put(el,at,kids){
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k==='on')for(const ev in v)el.addEventListener(ev,v[ev]);
+    else if(k==='text')el.textContent=v;else el.setAttribute(k,v===true?'':v);}
+  (kids||[]).flat(3).forEach(c=>{if(c!=null&&c!==false)el.append(c);});
+  return el;
+}
+const h=(t,at,...kids)=>put(document.createElement(t),at,kids);
+const s=(t,at,...kids)=>put(document.createElementNS(NS,t),at,kids);
+const date=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?d.split('-').reverse().join('.'):(d||'');
+const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c;};
+const comp=n=>`${n} ${pl(n,'компания','компании','компаний')}`,withComp=n=>`${n} ${pl(n,'компанией','компаниями','компаниями')}`,linksN=n=>`${n} ${pl(n,'связь','связи','связей')}`;
+const cap=t=>t&&!/^[a-zа-я][A-ZА-Я]/.test(t)?t[0].toUpperCase()+t.slice(1):t||'';
+const plus=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---------- модель ---------- */
+// Центр — круги, компании вокруг — шестиугольники. Все связи карты подтверждены документом или публикацией
+const Z=new Map(M.zones.map(z=>[z.key,z]));
+N.forEach(n=>{n.external=!n.core;n.ai_channel=Z.get(n.zone).label;});E.forEach(e=>{e.basis='document';});
+const byId=new Map(N.map(n=>[n.id,n])), edgeById=new Map(E.map(e=>[e.id,e]));
+const isExt=n=>!!(n&&n.external), own=N.filter(n=>!isExt(n)), extN=N.filter(isExt), extLabel='вокруг центра';
+const eExt=e=>isExt(byId.get(e.from))||isExt(byId.get(e.to)), ownE=E.filter(e=>!eExt(e)), extE=E.filter(eExt);
+const strengths=['прямая','косвенная'];
+const rank=n=>strengths.indexOf(n.ai_strength);
+const coreZ=M.rows[0], rcls=n=>isExt(n)?'ext':'r'+(coreZ.indexOf(n.zone)+1);
+const types=Object.keys(M.types);
+E.forEach(e=>{if(!types.includes(e.type))types.push(e.type);});
+const typeName=t=>M.types[t]||t;
+const KNOWN=['supplier','investor','competitor','partner'];
+const tcls=t=>'t-'+(KNOWN.includes(t)?t:'other');
+const pairKey=e=>[e.from,e.to].sort().join('|');
+const allPairs=new Map();E.forEach(e=>plus(allPairs,pairKey(e),e));
+const tight=e=>!eExt(e)&&allPairs.get(pairKey(e)).length>1; // тесная пара центра: две связи и больше
+const pairSort=(a,b)=>(a.basis!=='document')-(b.basis!=='document')||types.indexOf(a.type)-types.indexOf(b.type);
+const other=(e,id)=>e.from===id?e.to:e.from;
+const short=id=>byId.get(id).short;
+const degOwn=(id,list)=>{const o=new Set();(list||E).forEach(e=>{const x=e.from===id?e.to:e.to===id?e.from:null;if(x&&!isExt(byId.get(x)))o.add(x);});return o.size;};
+const groupOf=n=>n.ai_channel;
+const XG=(()=>{const m=new Map();extN.forEach(n=>plus(m,groupOf(n),n));
+  return[...m].map(([key,l])=>({key,nodes:l.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]||N.indexOf(a[0])-N.indexOf(b[0])).map(x=>x[0]),top:Math.max(...l.map(n=>degOwn(n.id)))})).sort((a,b)=>b.top-a.top||b.nodes.length-a.nodes.length);})();
+const xg=n=>XG.findIndex(g=>g.nodes.includes(n));
+const degAll=new Map(N.map(n=>[n.id,new Set(E.filter(e=>e.from===n.id||e.to===n.id).map(e=>other(e,n.id))).size]));
+const ordered=[...N].sort((a,b)=>isExt(a)-isExt(b)||N.indexOf(a)-N.indexOf(b));
+const edgeTitle=e=>e.directed?cap(e.label):cap(e.label)+': '+short(e.from)+' и '+short(e.to);
+
+/* ---------- состояние ---------- */
+const VIEWS=['net','matrix','table'];
+const fresh=()=>({view:'net',layout:'zones',types:new Set(types),ext:extN.length>0,fold:true,thin:'stub',cols:'own',sel:null,at:null,q:''});
+const S={...fresh(),hover:null,sort:['from',1]};
+const liveN=()=>S.ext?N:own, liveE=()=>S.ext?E:ownE, liveOrd=()=>S.ext?ordered:ordered.filter(n=>!isExt(n));
+const inc=id=>liveE().filter(e=>e.from===id||e.to===id);
+const neigh=(id,list)=>new Set((list||inc(id)).map(e=>other(e,id)));
+const vis=e=>(S.ext||!eExt(e))&&S.types.has(e.type);
+// Тесные пары центра — обычные линии со знаками, остальные пары — тонкие, одна на пару.
+// Связи компаний вокруг центра между собой видны при наведении, на экране выбранной компании и в матрице
+const LIMIT=40;
+let foldable=false,foldOn=false;
+const bothExt=e=>isExt(byId.get(e.from))&&isExt(byId.get(e.to));
+function foldState(){const o=ownE.filter(vis),m=o.filter(tight);foldable=m.length>0&&m.length<o.length;foldOn=foldable&&S.fold;}
+const slim=e=>eExt(e)?S.ext&&!bothExt(e):foldOn&&!tight(e); // пара показана тонкой линией
+const thinE=key=>direct(key).filter(slim); // связи, которые сейчас показывает тонкая линия пары
+const folded=e=>eExt(e)||foldOn&&!tight(e);
+// Компании, через которые связаны a и b, с линиями обеих сторон
+function via(a,b){
+  const A=inc(a).filter(vis),B=inc(b).filter(vis),nb=neigh(b,B),out=[];
+  neigh(a,A).forEach(c=>{if(c!==b&&nb.has(c)){const ea=A.filter(e=>other(e,a)===c).sort(pairSort),eb=B.filter(e=>other(e,b)===c).sort(pairSort);
+    out.push({c,ea,eb});}});
+  return out.sort((x,y)=>ordered.indexOf(byId.get(x.c))-ordered.indexOf(byId.get(y.c)));
+}
+const direct=key=>(allPairs.get(key)||[]).filter(vis).sort(pairSort);
+
+/* ---------- состояние в адресе ---------- */
+let hashDead=false,seen=null,navAt=null; // seen — адрес, который страница уже показывает; navAt — вид и выбор, для которых есть запись в истории браузера
+const FRAMED=window.self!==window.top; // внутри чужой страницы «Назад» браузера принадлежит ей: шагов истории не добавляем
+const navKey=()=>[S.view,S.sel&&S.sel.k+S.sel.id,S.at&&S.at.k+S.at.id].join();
+function writeHash(){
+  if(hashDead)return;
+  const p=[],off=(set,all)=>all.map((t,i)=>set.has(t)?'':t).filter(Boolean),d=fresh();
+  if(S.view!==d.view)p.push('v='+S.view);
+  const t=off(S.types,types);
+  if(t.length)p.push('hide='+t.join(','));
+  if(S.ext!==d.ext)p.push('ext=0');if(!S.fold)p.push('full=1');if(S.thin==='full')p.push('thin=full');if(S.cols!=='own')p.push('cols=all');if(S.sel&&S.sel.k==='edge'&&S.at)p.push('at='+encodeURIComponent(S.at.id.replace('|','~')));
+  if(S.sel)p.push(S.sel.k+'='+encodeURIComponent(S.sel.id.replace('|','~')));
+  if(S.q)p.push('q='+encodeURIComponent(S.q));
+  const want=p.length?'#'+p.join('&'):'';
+  const nav=navKey(),step=!FRAMED&&navAt!==null&&nav!==navAt;navAt=nav;
+  if(want===location.hash){seen=want;return;}
+  // Новый вид или выбор — новый шаг истории, чтобы «Назад» браузера возвращал к нему; фильтры и поиск меняют адрес на месте
+  try{const to=want||location.pathname+location.search;if(step){history.replaceState({top:leftTop},'');history.pushState(null,'',to);}else history.replaceState(history.state,'',to);seen=location.hash;}catch(e){hashDead=true;} // во фрейме без своего адреса состояние просто не сохраняется
+}
+function readHash(){
+  const raw=location.hash.slice(1);if(raw&&!raw.includes('='))return false;
+  const g={};raw.split('&').forEach(x=>{const i=x.indexOf('=');if(i>0){try{g[x.slice(0,i)]=decodeURIComponent(x.slice(i+1));}catch(e){}}});
+  const n=fresh();
+  if(VIEWS.includes(g.v))n.view=g.v;
+  (g.hide||'').split(',').forEach(t=>n.types.delete(t));
+  if(g.ext==='0')n.ext=false;if(g.full==='1')n.fold=false;if(g.cols==='all'&&extN.length)n.cols='all';if(g.thin==='full')n.thin='full';if(g.q)n.q=g.q;
+  if(g.node&&byId.has(g.node))n.sel={k:'node',id:g.node};
+  else if(g.edge&&edgeById.has(g.edge))n.sel={k:'edge',id:g.edge};
+  else if(g.pair){const a=g.pair.split('~').sort();if(a.length===2&&a[0]!==a[1]&&a.every(x=>byId.has(x)))n.sel={k:'pair',id:a.join('|')};}
+  if(n.sel)n.at=n.sel.k!=='edge'?n.sel:!g.at&&!eExt(edgeById.get(n.sel.id))?null:byId.has(g.at)&&selIds(n.sel).includes(g.at)?{k:'node',id:g.at}:{k:'pair',id:pairKey(edgeById.get(n.sel.id))};
+  Object.assign(S,n);if(S.sel&&!S.ext&&selIds(S.sel).some(id=>isExt(byId.get(id))))S.sel=S.at=null;
+  return true;
+}
+let leftTop=0; // прокрутка панели на шаге, с которого уходим
+const selIds=x=>x.k==='node'?[x.id]:x.k==='edge'?[edgeById.get(x.id).from,edgeById.get(x.id).to]:x.id.split('|');
+
+/* ---------- знаки ---------- */
+function bars(i,x,y){ // ступени силы: сколько столбиков закрашено
+  const total=strengths.length,g=s('g',{class:'bars'}),lit=total-i;
+  for(let k=0;k<total;k++){const hh=3+k*2.2;g.append(s('rect',{x:x+k*5,y:y+3+(total-1)*2.2-hh,width:3.6,height:hh,class:k<lit?'':'z'}));}
+  return g;
+}
+const barsSvg=i=>s('svg',{class:'bars',width:strengths.length*5,height:4+strengths.length*2.2,'aria-hidden':'true'},bars(i,0,1));
+const hexD=(x,y,c)=>`M${-x},0L${-x+c},${-y}H${x-c}L${x},0L${x-c},${y}H${-x+c}Z`;
+const hexSvg=()=>s('svg',{class:'hx',width:18,height:12,viewBox:'-9 -6 18 12','aria-hidden':'true'},s('path',{class:'hex',d:hexD(8,4.8,3.6)}));
+const SY={supplier:['M-4,0H3M.2,-3.2L3.6,0L.2,3.2',0],competitor:['M-2.8,-2.8L2.8,2.8M2.8,-2.8L-2.8,2.8',0],
+  partner:['M-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0',0],investor:['M0,-4.4L4.4,0L0,4.4L-4.4,0Z',1]};
+function icon(e,x,y,rot){
+  const sy=SY[e.type]||['M-3,0H3',0];
+  return s('g',{class:'ic '+tcls(e.type)+' '+e.basis,transform:`translate(${x},${y})`},s('circle',{class:'bg',r:7.6}),
+    s('path',{class:'sy'+(sy[1]?' f':''),d:sy[0],transform:rot?`rotate(${rot})`:null}));
+}
+const iconSvg=(e,rot)=>s('svg',{width:18,height:18,viewBox:'-9 -9 18 18','aria-hidden':'true'},icon(e,0,0,rot));
+const typeIcon=t=>iconSvg({type:t,basis:'document'});
+const lineSvg=w=>s('svg',{width:26,height:8,'aria-hidden':'true'},s('path',{d:'M1,4H25',stroke:'currentColor','stroke-width':w,fill:'none'}));
+
+const ZI={models:'M3,3.5h10v7H8l-3,2.5v-2.5H3zM6,7h.01M8,7h.01M10,7h.01',clouds:'M4.8,12.5h6.7a2.6,2.6 0 0,0 .3-5.2A3.9,3.9 0 0,0 4.4,6.6a3,3 0 0,0 .4,5.9z',
+  chips:'M4.5,4.5h7v7h-7zM6.5,2v2.5M9.5,2v2.5M6.5,11.5V14M9.5,11.5V14M2,6.5h2.5M2,9.5h2.5M11.5,6.5H14M11.5,9.5H14',apps:'M2.5,3.5h11v9h-11zM2.5,6.2h11M5.5,8.5l1.5,1.2l-1.5,1.2M8.5,11h2',
+  supply:'M8,2.5a5.5,5.5 0 1,0 .01,0M5,3.4v9.2M8,2.5v11M11,3.4v9.2M3.4,5h9.2M2.5,8h11M3.4,11h9.2',infra:'M9,2L3.5,9H7.5L7,14L12.5,7H8.5z',net:'M2.5,3h11v4h-11zM2.5,9h11v4h-11zM5,5h.01M5,11h.01M8,5h3M8,11h3'};
+const zoneIcon=(k,at)=>s('svg',{class:'zi',width:16,height:16,viewBox:'0 0 16 16','aria-hidden':'true',...at},s('path',{d:ZI[k]||'M4,8h8'}));
+
+/* ---------- раскладка (детерминированная) ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hyp=(a,b)=>Math.sqrt(a*a+b*b);
+const segDist=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/L;t=t<0?0:t>1?1:t;return hyp(px-ax-t*dx,py-ay-t*dy);};
+const orient=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
+const cross=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0;
+const maxDeg=Math.max(...own.map(n=>degAll.get(n.id)))||1;
+
+function wrap(text,width){
+  const out=[];let cur='';
+  text.split(' ').forEach(w=>{if(cur&&(cur+' '+w).length*6.9>width){out.push(cur);cur=w;}else cur=cur?cur+' '+w:w;});
+  out.push(cur);return out;
+}
+function nameLines(t){ // длинное имя — в две строки примерно равной длины
+  if(t.length<16||!t.includes(' '))return[t];
+  const w=t.split(' ');let best=null;
+  for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(a.length,b.length);if(!best||m<best.m)best={m,l:[a,b]};}
+  return best.l;
+}
+// Размеры знака и подписи компании центра: тикер внутри знака не мельче 12 px
+function measure(n,mode,W){
+  const c=W<560;
+  if(isExt(n)){const names=c?[]:nameLines(n.short),sub=c?'':'связь с '+own.length,p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true,r:16,rr:24,hx:HX,hy:16};
+    p.lw=Math.max(c?20:44,sub.length*6.3,...names.map(t=>t.length*7.1));p.lh=c?6:7+names.length*14+14;p.hw=Math.max(HX,p.lw/2);return p;}
+    const names=c?[]:nameLines(n.short),sub=c?'':'связь с '+degAll.get(n.id),p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true};
+  p.r=Math.max(20,(c?25:W<760?26:29)*Math.sqrt(degAll.get(n.id)/maxDeg));p.rr=p.hx=p.hy=p.r;
+  p.lw=Math.max(...names.map(t=>t.length*7.1),sub.length*6.3,c?20:44);
+  p.lh=c?6:7+names.length*14+14;
+  p.hw=Math.max(p.hx,p.lw/2);
+  return p;
+}
+const HX=Math.max(0,...extN.map(n=>n.id.length))*7.9/2+9;
+function zonesFor(mode,W,H,compact,size){
+  const nodes=liveOrd(),all30=S.ext&&extN.length>0,strong=false,map=new Map();
+  nodes.forEach(n=>plus(map,n.zone,n));
+  const list=[...map].filter(z=>z[1].length).map(([key,nodes])=>({key,label:Z.get(key).label,core:Z.get(key).core,nodes,deg:nodes.reduce((a,n)=>a+ownE.filter(e=>e.from===n.id||e.to===n.id).length,0)}));
+  const gap=8,pad=8;let X=pad,Y=pad,w=W-2*pad,hh=H-2*pad;
+  const lay=(items,x,y,W2,H2,horiz,wt,mn)=>{const sum=items.reduce((a,z)=>a+wt(z),0),ms=items.map(z=>mn?mn(z):0),all=(horiz?W2:H2)-gap*(items.length-1),need=ms.reduce((a,b)=>a+b,0),q=need>all?all/need:1,free=Math.max(0,all-need);let p=horiz?x:y;
+    items.forEach((z,i)=>{const len=ms[i]*q+free*wt(z)/sum;Object.assign(z,horiz?{x:p,y,w:len,h:H2}:{x,y:p,w:W2,h:len});p+=len+gap;});};
+  const wide=z=>Math.max(...z.nodes.map(n=>size.get(n.id).hw))*2+18, tall=z=>Math.max(...z.nodes.map(n=>{const p=size.get(n.id);return 2*p.r+p.lh;}));
+  // Сколько высоты нужно зоне такой ширины, чтобы знаки с подписями встали без наложений
+  const head=z=>compact?z.w<170?52:36:62, need=z=>{ // раскладка по полкам: сначала широкие
+    const rows=[];z.nodes.map(n=>size.get(n.id)).sort((a,b)=>b.hw-a.hw).forEach(p=>{const x=2*p.hw+10,y=2*p.r+p.lh,q=rows.find(r=>r.x+x<=z.w-6);if(q){q.x+=x;q.y=Math.max(q.y,y);}else rows.push({x,y});});
+    return (compact&&strong?Math.min(170,z.deg*1.7):0)+head(z)+rows.reduce((a,r)=>a+r.y+(compact?(all30?30:12):20),0)+10;};
+  let min=0;
+  if(strong){lay(list,X,Y,w,hh,!compact,compact?z=>1.4+z.nodes.length*.55+z.deg/16:z=>1.6+z.nodes.length*.4+z.deg/3,compact?null:wide);
+    if(compact){min=list.reduce((a,z)=>a+need(z)+gap,0);lay(list,X,Y,w,hh,false,z=>1.4+z.nodes.length*.55+z.deg/16,need);}else min=Math.max(...list.map(need));}
+  else{
+    const weigh=z=>.6+z.nodes.length*(!compact&&W<760?1.3:.9)+z.deg/14,minW=z=>Math.max(wide(z),compact?z.nodes.length>1?120:96:128);let pickd=null;
+    for(let cols=compact&&all30?1:2;cols<=(compact?(all30?1:2):Math.max(2,Math.floor(W/195)));cols++){
+      let rows=[];for(let i=0;i<list.length;i+=cols)rows.push(list.slice(i,i+cols));
+      if(W>=760)rows=M.rows.map(l=>l.map(k=>list.find(z=>z.key===k)).filter(Boolean)).filter(l=>l.length); // широкий экран: центр сверху, остальные под ним
+      rows.forEach(r=>lay(r,X,0,w,0,true,weigh,minW));
+      const nd=rows.map(r=>Math.max(...r.map(need))),sum=nd.reduce((a,b)=>a+b+gap,0),worst=Math.max(...rows.map(r=>r.reduce((a,z)=>a+minW(z),0)/w)),bad=worst>1?1e4*worst:0;
+      if(!pickd||sum+bad<pickd.score)pickd={score:sum+bad,sum,rows,nd};
+    }
+    min=pickd.sum;const box=pickd.rows.map((r,i)=>({r,nd:pickd.nd[i]}));
+    lay(box,X,Y,w,hh,false,b=>b.r[0].core?9:1,b=>b.nd);
+    box.forEach(b=>lay(b.r,b.x,b.y,b.w,b.h,true,weigh,minW));
+  }
+  list.forEach(z=>{z.title=wrap(z.label,z.w-44);const k=z.nodes.length;
+    z.sub=compact?[]:[comp(k)+(z.core?' в центре':'')];
+    z.head=(z.sub.length?12:16)+(z.title.length+z.sub.length)*16;z.tw=Math.max(...z.title.map(x=>x.length*7.2+(strong?34:36)),...z.sub.map(x=>x.length*6.6+14));});
+  return{zones:list,need:Math.ceil(min+(Y-pad)+2*pad)};
+}
+const topY=p=>p.y-p.r-(p.up?p.lh:0),bot=p=>p.y+p.r+(p.up?0:p.lh),labY=p=>p.up?p.y-p.r-p.lh/2:p.y+p.r+p.lh/2;
+const inLab=(p,pt,g)=>Math.abs(pt.x-p.x)<p.lw/2+g&&Math.abs(pt.y-labY(p))<p.lh/2+g;
+const keepIn=p=>{p.x=clamp(p.x,p.x0,p.x1);const u=p.up?p.lh:0;p.y=clamp(p.y,p.y0+u,p.y1+u);};
+function plan(mode,W,H){
+  const compact=W<560,size=new Map(liveN().map(n=>[n.id,measure(n,mode,W)])),z=zonesFor(mode,W,H,compact,size);
+  return{compact,size,zones:z.zones,need:z.need};
+}
+function computeLayout(mode,W,H){
+  const {compact,size,zones}=plan(mode,W,H),P=[],at=new Map();
+  zones.forEach(z=>z.nodes.forEach((n,i)=>{
+    const p=Object.assign(size.get(n.id),{z,up:false}),m=compact?5:8;
+    p.x0=z.x+m+p.hw;p.x1=z.x+z.w-m-p.hw;p.y0=z.y+z.head+m+p.r;p.y1=z.y+z.h-m-p.r-p.lh;
+    if(p.x1<p.x0)p.x0=p.x1=z.x+z.w/2;if(p.y1<p.y0)p.y0=p.y1=(p.y0+p.y1)/2;
+    const k=z.nodes.length,a=-Math.PI/2+(i+.5)*2*Math.PI/k,q=k===1?0:1;
+    p.x=(p.x0+p.x1)/2+q*Math.cos(a)*(p.x1-p.x0)/2;p.y=(p.y0+p.y1)/2+q*Math.sin(a)*(p.y1-p.y0)/2;
+    p.i=P.length;p.m=Math.max(p.rr+9,p.lh/2+3);p.m2=p.rr+p.lh+9;P.push(p);at.set(n.id,p);
+  }));
+  const pairs=new Map();ownE.forEach(e=>plus(pairs,pairKey(e),e));
+  const thr=new Map(),thx=new Map();allPairs.forEach((es,key)=>{const e=es[0];if(eExt(e)?S.ext:!tight(e))(bothExt(e)?thx:thr).set(key,[{id:key,from:e.from,to:e.to,type:'thin',basis:'document'}]);});
+  const L=[...[...pairs.values()].filter(es=>tight(es[0])),...thr.values()].map((es,i)=>es[0].type==='thin'?{i,t:true,f:false,a:at.get(es[0].from),b:at.get(es[0].to),k:1,w:eExt(es[0])?.03:.3}:({i,f:false,a:at.get(es[0].from),b:at.get(es[0].to),k:es.length,w:es.length*.75+.04}));
+  const incL=P.map(p=>L.filter(e=>e.a===p||e.b===p)),near=compact?6:12;
+  const ownLab=(p,q)=>{const dy=(q.y-p.y)*(p.up?-1:1);if(dy<=0)return 0;const w=Math.abs(q.x-p.x)/dy*(p.r+p.lh/2);return w<p.lw/2+4?1:0;}; // линия уходит сквозь свою же подпись
+  const nn=(p,q)=>{let c=0;const ox=p.hw+q.hw+near-Math.abs(p.x-q.x),oy=Math.min(bot(p),bot(q))-Math.max(topY(p),topY(q))+near;
+    if(ox>0&&oy>0)c+=(ox>near&&oy>near?70:18)+Math.min(ox,oy)*5;
+    return c+(p.z===q.z?9000:3500)/((p.x-q.x)**2+(p.y-q.y)**2+100);};
+  const en=(e,p)=>{const m=p.m,ax=e.a.x,ay=e.a.y,bx=e.b.x,by=e.b.y;if(ax<p.x-m&&bx<p.x-m||ax>p.x+m&&bx>p.x+m||ay<p.y-p.m2&&by<p.y-p.m2||ay>p.y+p.m2&&by>p.y+p.m2)return 0; // далеко: без точного расчёта
+    let c=0;const d=segDist(p.x,p.y,e.a.x,e.a.y,e.b.x,e.b.y);if(d<p.rr+9)c+=(e.w+.3)*(6+(p.rr+9-d)*.35);
+    const dl=segDist(p.x,labY(p),e.a.x,e.a.y,e.b.x,e.b.y);if(dl<p.lh/2+3)c+=e.w*2.2;return c;};
+  const e1=e=>{let c=0;const len=hyp(e.a.x-e.b.x,e.a.y-e.b.y),want=e.a.rr+e.b.rr+(compact?26:52)+e.k*(compact?14:26);if(len<want)c+=(want-len)*.12*e.w;
+    return c+e.w*(ownLab(e.a,e.b)+ownLab(e.b,e.a))*1.6;};
+  const crossC=(e,f)=>{const a=e.a,b=e.b,c=f.a,d=f.b;
+    if(a.x<c.x&&a.x<d.x&&b.x<c.x&&b.x<d.x||a.x>c.x&&a.x>d.x&&b.x>c.x&&b.x>d.x||a.y<c.y&&a.y<d.y&&b.y<c.y&&b.y<d.y||a.y>c.y&&a.y>d.y&&b.y>c.y&&b.y>d.y)return 0;
+    return cross(a,b,c,d)?e.w*f.w:0;};
+  const fanC=(e,f,o,u,v)=>{const ux=u.x-o.x,uy=u.y-o.y,vx=v.x-o.x,vy=v.y-o.y,dot=ux*vx+uy*vy;if(dot<=0)return 0; // две линии из одного узла под малым углом
+    const cs=dot/(Math.sqrt((ux*ux+uy*uy)*(vx*vx+vy*vy))||1),lim=e.k+f.k>3?.9:.955;return cs>lim?(cs-lim)*45*Math.min(e.w,f.w)+(cs-lim)*20*Math.min(1,e.w+f.w):0;};
+  L.forEach(e=>{e.far=[];e.fan=[];if(!e.f)L.forEach(f=>{if(f===e||f.f)return; // пересечения тонких линий между собой не считаются, только проход сквозь знаки
+    const o=e.a===f.a||e.a===f.b?e.a:e.b===f.a||e.b===f.b?e.b:null;
+    if(o)e.fan.push({f,o,u:e.a===o?e.b:e.a,v:f.a===o?f.b:f.a});else if(!(e.t&&f.t))e.far.push(f);});});
+  // пары линий, где одна из сторон — e; пары внутри набора считаются один раз
+  const lines=(e,skip)=>{let c=0;for(const f of e.far)if(!(skip&&mark[f.i]&&f.i<e.i))c+=crossC(e,f);for(const x of e.fan)if(!(skip&&mark[x.f.i]&&x.f.i<e.i))c+=fanC(e,x.f,x.o,x.u,x.v);return c;};
+  const mark=new Uint8Array(L.length);
+  function part(p,q){ // слагаемые, которые меняются при сдвиге p (и q)
+    let c=0;const ls=q?[...new Set([...incL[p.i],...incL[q.i]])]:incL[p.i];
+    for(const t of P){if(t!==p)c+=nn(p,t);if(q&&t!==q&&t!==p)c+=nn(q,t);}
+    for(const e of ls)mark[e.i]=1;
+    for(const e of ls){c+=e1(e)+lines(e,true);for(const t of P)if(t!==e.a&&t!==e.b)c+=en(e,t);}
+    for(const f of L)if(!mark[f.i]){c+=en(f,p);if(q)c+=en(f,q);}
+    for(const e of ls)mark[e.i]=0;
+    return c;
+  }
+  const total=()=>{let c=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)c+=nn(P[i],P[j]);
+    for(const e of L){c+=e1(e)+lines(e)/2;for(const p of P)if(p!==e.a&&p!==e.b)c+=en(e,p);}return c;};
+  const start=P.map(p=>[p.x,p.y,p.up]),ITER=S.ext&&extN.length?3000:7000,L2={zones,P,at,compact,pairs,thr,thx,W,H,HH:H};
+  function anneal(seed){ // зёрна постоянные: при каждой загрузке один и тот же рисунок
+    let best=Infinity,keep=start;const R=rng(seed);P.forEach((p,i)=>{[p.x,p.y,p.up]=start[i];});let cur=total();
+    for(let k=0;k<ITER;k++){
+      const T=3*(1-k/ITER)**2+.01,p=P[Math.floor(R()*P.length)],ox=p.x,oy=p.y,ou=p.up;let q=null,qx,qy;const mv=R();
+      if(mv>=.1&&mv<.36){const m=P.filter(t=>t.z===p.z&&t!==p);if(m.length){q=m[Math.floor(R()*m.length)];qx=q.x;qy=q.y;}}
+      const was=part(p,q);
+      if(mv<.1){p.up=!p.up;keepIn(p);}
+      else if(q){p.x=qx;p.y=qy;q.x=ox;q.y=oy;keepIn(p);keepIn(q);}
+      else{const st=(1-k/ITER)*.5+.04;p.x+=(R()-.5)*(p.x1-p.x0)*st*2;p.y+=(R()-.5)*(p.y1-p.y0)*st*2;keepIn(p);}
+      const c=cur+part(p,q)-was;
+      if(c<=cur||R()<Math.exp((cur-c)/T)){cur=c;if(c<best-1e-6){best=c;keep=P.map(t=>[t.x,t.y,t.up]);}}
+      else{p.x=ox;p.y=oy;p.up=ou;if(q){q.x=qx;q.y=qy;}}
+    }
+    return{best,keep};
+  }
+  const laid=()=>{let c=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const p=P[i],q=P[j];if(p.hw+q.hw>Math.abs(p.x-q.x)&&Math.min(bot(p),bot(q))>Math.max(topY(p),topY(q)))c++;}return c;}; // наложения знаков и подписей
+  const settle=k=>{P.forEach((p,i)=>{p.x=p.bx=k.keep[i][0];p.y=p.by=k.keep[i][1];p.up=k.keep[i][2];});if(!k.routes){k.routes=route(L2);k.tr=thin(L2,thr);k.bad=k.routes.real*10+k.tr.real+laid()*10;}return k;};
+  // Берётся лучший рисунок, где ни одна линия не идёт сквозь чужой знак; если такого нет — с наименьшим числом таких линий
+  let pickd=null;
+  if(thr.size){let k0=0;for(const seed of compact?[41,11,23,37]:[11,23,37,41,59,53,71,89]){if(k0>(compact?0:2)&&!pickd.routes.real)break;const k=settle(anneal(seed));if(!pickd||k.bad<pickd.bad||k.bad===pickd.bad&&k.best<pickd.best)pickd=k;if(++k0>1&&!pickd.bad)break;}} // рисунков мало: каждый — доля секунды загрузки; дальше ищем, только если жирная линия идёт сквозь чужой знак
+  else for(const seeds of[[11,23,37,41,59],[53,71,89]]){
+    const lot=seeds.map(anneal).sort((a,b)=>a.best-b.best);
+    for(const k of lot){settle(k);if(!pickd||k.bad<pickd.bad)pickd=k;if(!k.bad)break;}
+    if(!pickd.bad)break;
+  }
+  settle(pickd);L2.routes=L2.base=pickd.routes;L2.tr=L2.tbase=pickd.tr.concat(thin(L2,thx));
+  return L2;
+}
+const thin=(L,pairs,only)=>pairs.size?route({...L,pairs},only):Object.assign([],{real:0}); // тонкие линии прокладываются после обычных
+const thinAll=(L,only)=>thin(L,L.thr,only).concat(thin(L,L.thx,only));
+const qp=(a,c,b,t)=>({x:(1-t)*(1-t)*a.x+2*t*(1-t)*c.x+t*t*b.x,y:(1-t)*(1-t)*a.y+2*t*(1-t)*c.y+t*t*b.y});
+function inside(p,pt,g){const dx=Math.abs(pt.x-p.x),dy=Math.abs(pt.y-p.y);if(isExt(p.n))return dy<p.hy+g&&dx<p.hx+g*1.2-Math.max(0,dy-g*.5)*.45;return hyp(dx,dy)<p.r+g;}
+const noted=e=>e.type!=='thin'; // линии со знаком типа
+function route({P,at,compact,zones,pairs,W,H},only){ // only — пересчитать линии одного узла
+  const out=[],mids=[],step=compact?9:13,main=es=>es[0].type!=='thin'&&tight(es[0]);let total=0;
+  const list=[...pairs.values()].filter(es=>!only||es[0].from===only||es[0].to===only).sort((a,b)=>main(b)-main(a)||eExt(a[0])-eExt(b[0])||b.length-a.length);
+  for(const es of list){
+    const [ka,kb]=[es[0].from,es[0].to].sort(),A=at.get(ka),B=at.get(kb);
+    const dx=B.x-A.x,dy=B.y-A.y,D=hyp(dx,dy)||1,nx=-dy/D,ny=dx/D;
+    const curve=(k,b,s)=>{const e=clamp(k*.55,-7,7),a={x:A.x+nx*e,y:A.y+ny*e},z={x:B.x+nx*e,y:B.y+ny*e},m=b*2+(k-e)*2;
+      return[a,{x:(a.x+z.x)/2+nx*m+dx*s,y:(a.y+z.y)/2+ny*m+dy*s},z];};
+    const ks=es.map((_,i)=>(i-(es.length-1)/2)*step),num=Math.max(18,Math.ceil(D/(es[0].type==='thin'?6:7))),f=20/num;let best=null;
+    const attempt=(b,sh)=>{
+      let c=Math.abs(b)*.07+Math.abs(sh)*4,hits=0,real=0,lab=0;
+      for(const k of ks){const q=curve(k,b,sh);
+        for(let i=1;i<num&&(!best||c<best.c);i++){const pt=qp(...q,i/num);
+          for(const p of P)if(p!==A&&p!==B){if(inside(p,pt,6)){const z=inside(p,pt,es[0].type==='thin'?2:1);c+=(z?200:9)*f;hits++;if(z)real++;}else if(inLab(p,pt,2)){c+=8*f;lab++;}}
+          if(inLab(A,pt,0)||inLab(B,pt,0))c+=.25*f;
+          if(pt.x<4||pt.y<4||pt.x>W-4||pt.y>H-4){c+=150*f;hits++;}
+          for(const z of zones)if(pt.y>z.y&&pt.y<z.y+z.head&&pt.x>z.x&&pt.x<z.x+z.tw)c+=1.2*f;
+        }
+        const m=qp(...q,.5);for(const o of mids){const d=hyp(o.x-m.x,o.y-m.y);if(d<16)c+=(16-d)*.1;}}
+      if(!best||c<best.c-1e-9)best={c,b,sh,hits,real,lab};
+    };
+    for(const b of[0,12,-12,24,-24,38,-38,54,-54,72,-72,92,-92,114,-114])attempt(b,0);
+    if(best.hits||best.lab)for(const sh of[.3,-.3,0,.45,-.45])for(const b of[20,-20,45,-45,75,-75,110,-110,150,-150,195,-195])attempt(b,sh);
+    if(best.real&&es[0].type==='thin')for(const sh of[0,.3,-.3,.75,-.75,.9,-.9])for(const b of[25,-25,50,-50,80,-80,130,-130,180,-180,240,-240,320,-320])attempt(b,sh);
+    if(best.real)for(const sh of[.6,-.6,.15,-.15])for(const b of[30,-30,60,-60,95,-95,130,-130,230,-230,280,-280])attempt(b,sh); // прямой дугой узел не обойти: пробуем несимметричные
+    if(best.real&&es[0].type==='thin')for(let sh=-.9;sh<.95;sh+=.15)for(let b=-330;b<=330;b+=15)attempt(b,sh); // и частая сетка дуг — только для тонкой линии, которая всё ещё идёт сквозь знак
+    total+=best.real>0;es.forEach((e,i)=>{const q=curve(ks[i],best.b,best.sh);if(noted(e))mids.push(qp(...q,.5));out.push({e,A,B,q,flip:at.get(e.from)!==A});});
+  }
+  out.forEach(o=>{o.pts=[];for(let u=.04;u<.97;u+=.03)o.pts.push(qp(...o.q,u));});
+  out.sort((a,b)=>eExt(b.e)-eExt(a.e)||tight(a.e)-tight(b.e)); // знаки тесных пар расставляются первыми
+  const placed=[],iconed=out.filter(o=>noted(o.e));
+  for(const o of[...out].reverse()){
+    let[a,c,b]=o.q,S0=o.A,S1=o.B;if(o.flip){[a,b]=[b,a];[S0,S1]=[S1,S0];}
+    const gapEnd=o.e.directed?9:7;let t0=0,t1=1;
+    while(t0<.45&&inside(S0,qp(a,c,b,t0),7))t0+=.004;while(t1>.55&&inside(S1,qp(a,c,b,t1),gapEnd))t1-=.004;
+    const mix=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t}),sub=(u,v)=>mix(mix(a,c,u),mix(c,b,u),v);
+    o.p0=qp(a,c,b,t0);o.p1=qp(a,c,b,t1);o.pc=sub(t0,t1);
+    o.ang=Math.atan2(o.p1.y-o.pc.y,o.p1.x-o.pc.x)*180/Math.PI;
+    if(noted(o.e)){
+      let g=null;
+      for(const t of[.5,.45,.55,.4,.6,.34,.66,.28,.72,.22,.78]){const u=t0+(t1-t0)*t,pt=qp(a,c,b,u);let k=Math.abs(t-.5)*4;
+        for(const q of placed){const d=hyp(q.x-pt.x,q.y-pt.y);if(d<19)k+=(19-d)*.6;}
+        for(const p of P){if(inside(p,pt,11))k+=9;else if(inLab(p,pt,9))k+=6;}
+        for(const z of zones)if(pt.y>z.y-8&&pt.y<z.y+z.head+6&&pt.x>z.x&&pt.x<z.x+z.tw+8)k+=14;
+        if(g&&k>=g.k)continue;
+        for(const x of iconed)if(x!==o){let m=99;for(const y of x.pts){const d=hyp(y.x-pt.x,y.y-pt.y);if(d<m)m=d;}if(m<10)k+=(10-m)*.25;}
+        if(!g||k<g.k){const q2=qp(a,c,b,u+.02);g={k,x:pt.x,y:pt.y,rot:Math.atan2(q2.y-pt.y,q2.x-pt.x)*180/Math.PI};}}
+      o.g=g;placed.push(g);
+    }
+  }
+  out.real=total;
+  return out;
+}
+
+/* ---------- сеть ---------- */
+let NET=null,svg=null,world=null,hg=null,eg=null,gg=null;const cache=new Map(),MOVED={zones:new Map()};
+const f1=v=>v.toFixed(1);
+function place(L){ // узлы, сдвинутые вручную: место хранится долей своей зоны
+  const mv=MOVED[S.layout];let any=false;
+  L.P.forEach(p=>{const m=mv.get(p.n.id);p.x=m?p.x0+m[0]*(p.x1-p.x0):p.bx;p.y=m?p.y0+m[1]*(p.y1-p.y0)+(p.up?p.lh:0):p.by;any=any||!!m;});
+  L.routes=any?route(L):L.base;L.tr=any?thinAll(L):L.tbase;
+}
+function drawEdges(){
+  const a=[],b=[];
+  NET.routes.forEach(o=>{
+    const e=o.e,d=pathD(o),g=s('g',{class:`edge ${tcls(e.type)} ${e.basis}${o.g?'':' plain'}`,id:'edge-'+e.id,'data-e':e.id},s('path',{class:'ln',d}));
+    if(e.directed)g.append(s('path',{class:'hd',d:'M1,0L-10,-5.2L-7.5,0L-10,5.2Z',transform:`translate(${f1(o.p1.x)},${f1(o.p1.y)}) rotate(${f1(o.ang)})`}));
+    g.append(s('path',{class:'hit',d}));a.push(g);
+    if(o.g)b.push(s('g',{class:'gl','data-g':e.id},icon(e,f1(o.g.x),f1(o.g.y),e.type==='supplier'?f1(o.g.rot):0)));
+  });
+  eg.replaceChildren(...a);gg.replaceChildren(...b);
+  hg.replaceChildren(...NET.tr.map(o=>{const d=pathD(o),q=stub(o);return s('g',{class:'th','data-p':o.e.id,style:`--d:${q.d}`},s('path',{class:'ln',d}),s('path',{class:'hit','data-full':d,'data-stub':q.hit,d:q.hit}));}));
+}
+// Тонкая линия в покое — два штриха у своих знаков: видно, что связь есть и куда она идёт, а поле не превращается в клубок
+function stub(o){
+  const at=u=>qp(o.p0,o.pc,o.p1,u),n=24;let L=0,p=at(0);const cum=[0];for(let i=1;i<=n;i++){const q=at(i/n);L+=hyp(q.x-p.x,q.y-p.y);cum.push(L);p=q;}
+  const w=Math.min(NET.compact?14:22,L*.3),i=Math.max(1,cum.findIndex(c=>c>=w)),u=(i-1+(w-cum[i-1])/(cum[i]-cum[i-1]||1))/n,a=at(u),j=cum.findIndex(c=>c>=L-w),v=(j-1+(L-w-cum[j-1])/(cum[j]-cum[j-1]||1))/n,b=at(v),f=x=>x.toFixed(1);
+  return{d:`${f(w)} ${f(Math.max(0,L-2*w))} ${f(w+1)} 0`,hit:`M${f(o.p0.x)},${f(o.p0.y)}L${f(a.x)},${f(a.y)}M${f(o.p1.x)},${f(o.p1.y)}L${f(b.x)},${f(b.y)}`};
+}
+const pathD=o=>`M${f1(o.p0.x)},${f1(o.p0.y)}Q${f1(o.pc.x)},${f1(o.pc.y)} ${f1(o.p1.x)},${f1(o.p1.y)}`;
+// Доли видов связей: какие типы и сколько связей у компании при текущих фильтрах
+const mixOf=id=>{const l=inc(id).filter(vis);return types.map(t=>[t,l.filter(e=>e.type===t).length]).filter(x=>x[1]);};
+function ring(n,p,mix){
+  const sum=mix.reduce((a,x)=>a+x[1],0),g=s('g',{class:'rg'}),gap=mix.length>1?2.2:0;let at=0;if(!sum)return g;
+  mix.forEach(([t,k])=>{const len=k/sum*100,a={class:tcls(t),pathLength:100,'stroke-dasharray':`${f1(Math.max(1.2,len-gap))} 100`,'stroke-dashoffset':f1(-(at+gap/2))};at+=len;
+    g.append(isExt(n)?s('path',{...a,d:hexD(p.hx+4,p.hy+4,9.6)}):s('circle',{...a,r:f1(p.r+4),transform:'rotate(-90)'}));});
+  return g;
+}
+function glyph(n,p){ // знак компании с тикером и столбиками силы
+  const x=isExt(n),i=rank(n),shape=(cls,d)=>x?s('path',{class:cls,d:hexD(p.hx+d,p.hy+d,8+d*.4)}):s('circle',{class:cls,r:f1(p.r+d)});
+  const fs=x?p.fs||12:clamp(1.75*p.r/(n.id.length*.7),n.id.length>4?10:p.r<22?11:12,13),noBars=p.bars===false;
+  return[shape('halo',p.ring?8.5:4),p.ring?ring(n,p,mixOf(n.id)):null,shape('body',0),s('text',{class:'tk',y:f1(noBars?4.3:1),'font-size':f1(fs),text:n.id}),noBars?null:bars(i,-(strengths.length*5-1.4)/2,x?3:4)].filter(Boolean);
+}
+const ink=document.createElement('canvas').getContext('2d'),F_NAME='600 13px ',F_SUB='400 12px ',F_ROW='400 12.5px ';
+function textW(t,font){ink.font=font+getComputedStyle(document.body).fontFamily;return ink.measureText(t).width;}
+function fit(t,w,font){if(textW(t,font)<=w)return t;let k=t.length-1;while(k>1&&textW(t.slice(0,k).trimEnd()+'…',font)>w)k--;return t.slice(0,k).trimEnd()+'…';}
+function drawNet(){
+  const net=$('net'),W=net.clientWidth;if(W<50)return;
+  sizeNet(plan(S.layout,W,600).need);
+  const H=net.clientHeight;if(H<50)return;
+  const key=S.layout+W+'x'+H+(S.ext?'+':'');if(NET&&NET.key===key)return;
+  const L=cache.get(key)||computeLayout(S.layout,W,H);cache.set(key,L);NET=L;NET.key=key;place(L);
+  const zg=s('g'),tg=s('g',{class:'zone zt'}),ng=s('g');hg=s('g');eg=s('g');gg=s('g');
+  L.zones.forEach(z=>{
+    zg.append(s('g',{class:'zone'+(z.core?' core':'')},s('rect',{x:f1(z.x),y:f1(z.y),width:f1(z.w),height:f1(z.h),rx:6})));
+    tg.append(zoneIcon(z.key,{x:f1(z.x+10),y:f1(z.y+7.5)}));
+    z.title.forEach((t,k)=>tg.append(s('text',{x:f1(z.x+(k?10:32)),y:f1(z.y+20+k*16),text:t})));
+    z.sub.forEach((x,k)=>tg.append(s('text',{class:'sub',x:f1(z.x+10),y:f1(z.y+21+(z.title.length+k)*16),text:x})));
+  });
+  [...L.P].sort((a,b)=>ordered.indexOf(a.n)-ordered.indexOf(b.n)).forEach(p=>{
+    const n=p.n,c=L.compact;
+    const g=s('g',{class:'node '+rcls(n),id:'node-'+n.id,'data-n':n.id,tabindex:-1,role:'button','aria-pressed':'false',transform:`translate(${f1(p.x)},${f1(p.y)})`,
+      'aria-label':isExt(n)?`${n.short}, ${extLabel}, связь с ИИ ${n.ai_strength}, связана с ${withComp(degOwn(n.id))} центра`:`${n.short}, центр, связь с ИИ ${n.ai_strength}, связана с ${withComp(degAll.get(n.id))}`});
+    g.append(s('rect',{x:f1(-Math.max(p.hx+4,22)),y:f1(-Math.max(p.r+4,22)),width:f1(2*Math.max(p.hx+4,22)),height:f1(2*Math.max(p.r+4,22)),fill:'transparent'}),...glyph(n,p));
+    let y=p.up?-p.r-p.lh+(c?10:11):p.r+(c?16:18);
+    p.names.forEach(t=>{g.append(s('text',{class:'nm',y:f1(y),text:t}));y+=14;});
+    if(p.sub){g.append(s('text',{class:'sh num',y:f1(y),text:p.sub}));y+=14;}
+    if(p.cnt)g.append(s('text',{class:'sh num xc',y:f1(y)}));
+    ng.append(g);
+  });
+  world=s('g',{id:'world',class:'stagein'},zg,hg,eg,tg,gg,ng);
+  svg=s('svg',{class:'map',viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'Сеть связей компаний. Те же данные есть на вкладке «Таблица». Стрелки — к соседнему узлу, Enter — выбрать, Shift и Enter — отметить пару, Shift и стрелки — сдвинуть узел, плюс и минус — масштаб, ноль — вписать.'},world);
+  $('net').replaceChildren(svg);drawEdges();zoomTo(1);
+}
+function sizeNet(nd){ // высота карты растёт вместе с содержимым: страница прокручивается, а знаки не налезают друг на друга
+  const st=document.documentElement.style,net=$('net');st.setProperty('--net-h',Math.max(420,nd)+'px');st.setProperty('--main-h',nd+$('stage').offsetHeight-net.clientHeight+'px');
+}
+
+/* ---------- экран выбранной компании или пары ---------- */
+// Одна линия на пару; соседи стоят столбцами, поэтому линии не пересекаются. Знаки на линии — отдельные связи
+function relText(es){let who='';const out=[];types.forEach(t=>{const l=es.filter(e=>e.type===t);if(!l.length)return;if(!l[0].directed){who='';out.push(...new Set(l.map(e=>e.label||typeName(t))));return;}
+    const from=[...new Set(l.map(e=>e.from))];if(from.length>1){who='';out.push(typeName(t)+' ⇄');}else{out.push((from[0]===who?'':from[0]+' ')+typeName(t));who=from[0];}});return out;}
+function strip(es,near,x,y,d){ // знаки связей в ряд от узла near; d — направление ряда
+  let q=x;const els=es.map(e=>{const cx=q;q+=d*19;const sx=S.sel&&S.sel.k==='edge'&&S.sel.id===e.id,to=(e.from===near?1:-1)*d>0?0:180;let hd=null;
+    if(e.directed&&e.type!=='supplier'){hd=s('path',{class:'hd',d:'M5,0L-4,-5L-4,5Z',transform:`translate(${f1(cx+d*14.5)},${y}) rotate(${to})`});q+=d*11;}
+    return s('g',{class:`edge on ${tcls(e.type)} ${e.basis}${sx?' sel':''}`,id:'edge-'+e.id,'data-e':e.id},[s('circle',{class:'ring',cx:f1(cx),cy:y,r:11}),icon(e,f1(cx),y,e.type==='supplier'?to:0),hd]);});
+  return els;
+}
+const stripW=es=>es.reduce((a,e)=>a+19+(e.directed&&e.type!=='supplier'?11:0),0);
+const trunk=(key,d,es)=>s('g',{class:'trunk '+(es.some(e=>e.basis==='document')?'document':'judgement'),'data-p':key},s('path',{class:'ln',d}),s('path',{class:'hit',d}));
+const relSort=(a,b)=>types.indexOf(a[1][0].type)-types.indexOf(b[1][0].type)||ordered.indexOf(byId.get(a[0]))-ordered.indexOf(byId.get(b[0]));
+function nodeAt(id,x,y,o={}){
+  const n=byId.get(id),e=isExt(n),r=o.r||21,k=r,p=e?{hx:o.big?HX+8:HX,hy:o.big?22:13,fs:o.big?14:12,bars:!!o.big,ring:!!o.big}:{r,hx:k,hy:k,ring:!!o.big};NET.at.set(id,{x,y,n,fixed:true});
+  return s('g',{class:'node on '+rcls(n)+(o.sel?' sel':''),id:'node-'+id,'data-n':id,tabindex:-1,role:'button','aria-pressed':String(!!o.sel),transform:`translate(${f1(x)},${f1(y)})`,'aria-label':`${n.short}, ${e?extLabel:'центр'}`},s('rect',{x:f1(-Math.max(22,p.hx)),y:-22,width:f1(2*Math.max(22,p.hx)),height:44,fill:'transparent'}),glyph(n,p));
+}
+function drawFocus(){
+  const net=$('net'),W=net.clientWidth,at=S.at;if(W<50)return;
+  const c=W<560,rows=s('g'),heads=s('g',{class:'zone'}),top=34;let label;
+  const start=n=>{const rh0=c?48:44;sizeNet(top+n*rh0+24);const H=Math.max(net.clientHeight,200);NET={key:'focus',W,H,HH:H,at:new Map(),focus:true};return{H,rh:clamp((H-top-24)/Math.max(1,n),rh0,58)};};
+  const caption=(g,name,sub,y)=>g.append(s('text',{class:'nm',y:f1(y),text:name}),s('text',{class:'sh num',y:f1(y+15),text:sub}));
+  if(at.k==='node'){
+    const id=at.id,n=byId.get(id),m=new Map();inc(id).filter(vis).sort(pairSort).forEach(e=>plus(m,other(e,id),e));
+    m.forEach(es=>es.sort((a,b)=>types.indexOf(a.type)-types.indexOf(b.type)));
+    let L=[...m].filter(x=>!isExt(byId.get(x[0]))).sort(relSort),R=[...m].filter(x=>isExt(byId.get(x[0]))).sort(relSort);const two=L.length&&R.length,no=L.length,nx=R.length;
+    if(!two){const all=L.concat(R),k=Math.ceil(all.length/2);L=all.slice(0,k);R=all.slice(k);}
+    const {H,rh}=start(Math.max(L.length,R.length,3)),cy=top+(H-top-24)/2,half=W/2,iw=l=>Math.max(0,...l.map(x=>stripW(x[1]))),nh=l=>l.some(x=>isExt(byId.get(x[0])))?HX:21;
+    const side=(l,d)=>{const w=nh(l),tw=c?0:clamp(half-2*w-iw(l)-140,80,270),xn=d>0?10+tw+w:W-10-tw-w,xi=xn+d*(w+15);return{l,d,tw,xn,xi,xe:xi+d*iw(l),w};},A=side(L,1),B=side(R,-1);
+    const cx=c?clamp((A.xe+B.xe)/2,A.xe+36,W-60):half;
+    [A,B].forEach(({l,d,tw,xn,xi,xe,w})=>{const y0=cy-l.length*rh/2;l.forEach(([o,es],i)=>{const y=Math.round(y0+(i+.5)*rh),q=byId.get(o),x0=xn+d*(isExt(q)?HX:21),t=xn-d*(w+8),an=d>0?'end':'start';
+      const g=s('g',{class:'fr'},phone()?s('g',{class:'trunk','data-p':[id,o].sort().join('|')},s('rect',{x:f1(Math.min(xi-d*10,xe)),y:y-22,width:f1(Math.abs(xe-xi)+10),height:44,fill:'transparent',style:'cursor:pointer'})):'',trunk([id,o].sort().join('|'),`M${f1(x0)},${y}H${f1(xe)}C${f1(xe+(cx-xe)*.6)},${y} ${f1(cx-(cx-xe)*.45)},${f1(cy+(y-cy)*.12)} ${f1(cx)},${f1(cy)}`,es),strip(es,o,xi,y,d),nodeAt(o,xn,y));
+      if(tw){const rel=relText(es),slim=tw<150,part='';let line=slim?part:rel.join(', '),k=rel.length;while(!slim&&textW(line,F_SUB)>tw&&k>1)line=rel.slice(0,--k).join(', ')+` и ещё ${rel.length-k}`;
+        g.append(s('text',{class:'tl',x:f1(t),y:line?y-2:y+4.5,'text-anchor':an,text:fit(q.short+(part&&!slim?', '+part:''),tw,F_NAME)}),line&&s('text',{class:'tl s',x:f1(t),y:y+14,'text-anchor':an,text:fit(line,tw,F_SUB)})||'');}
+      rows.append(g);});});
+    const hd=(t,x,an)=>heads.append(s('text',{x:f1(x),y:22,'text-anchor':an,text:t}));
+    if(no)hd(`Центр · ${no}`,12,'start');if(nx)hd(`Вокруг · ${nx}`,two?W-12:12,two?'end':'start');
+    if(!m.size)heads.append(s('text',{class:'sub',x:W/2,y:cy+80,'text-anchor':'middle',text:inc(id).length?'Все связи скрыты фильтром':'Связей с компаниями карты в данных нет'}));
+    const g=nodeAt(id,cx,cy,{r:30,big:true,sel:true});if(!c||!m.size)caption(g,n.short,'связь с '+m.size,(isExt(n)?22:30)+21);rows.append(g);
+    label=`${n.short} и связанные компании`;
+  }else{
+    const [a,b]=at.id.split('|'),dir=direct(at.id),v=via(a,b),{H,rh}=start(Math.max(3,v.length+1)),cy=top+(H-top-24)/2,edgeX=id=>c?(isExt(byId.get(id))?HX+6:26):96,xa=edgeX(a),xb=W-edgeX(b),mid=(xa+xb)/2,y0=cy-(v.length+1)*rh/2,half=(c?0:HX+16)+90;
+    // дуга от знака пары (x, cy) к строке на высоте y; xe — где строка становится прямой
+    const arc=(x,y,xe)=>`M${f1(x)},${f1(cy)}C${f1(x-(x-xe)*.4)},${f1(cy+(y-cy)*.15)} ${f1(xe+(x-xe)*.6)},${y} ${f1(xe)},${y}`;
+    const yd=Math.round(y0+rh/2),wd=stripW(dir),l=mid-half,r=mid+half;
+    if(dir.length)rows.append(s('g',{class:'fr'},trunk(at.id,arc(xa,yd,l)+`H${f1(r)}`+arc(xb,yd,r).replace(/^M[^C]+C(\S+) (\S+) (\S+)$/,(_,p,q)=>`C${q} ${p} ${f1(xb)},${f1(cy)}`),dir),strip(dir,a,mid-wd/2+9,yd,1),s('text',{class:'tl s',x:f1(mid),y:yd-14,'text-anchor':'middle',text:'напрямую: '+dir.length})));
+    else rows.append(s('text',{class:'tl s',x:f1(mid),y:yd+4,'text-anchor':'middle',text:'прямой связи '+((allPairs.get(at.id)||[]).length?'при этих фильтрах нет':'нет')}));
+    v.forEach((x,i)=>{const y=Math.round(y0+(i+1.5)*rh),nh=isExt(byId.get(x.c))?HX:21,xl=mid-HX-(c?10:16),xr=mid+HX+(c?10:16),el=Math.min(l,xl-stripW(x.ea)),er=Math.max(r,xr+stripW(x.eb));
+      rows.append(s('g',{class:'fr'},[trunk([a,x.c].sort().join('|'),arc(xa,y,el)+`H${f1(mid-nh)}`,x.ea),trunk([b,x.c].sort().join('|'),arc(xb,y,er)+`H${f1(mid+nh)}`,x.eb),strip(x.ea,x.c,xl,y,-1),strip(x.eb,x.c,xr,y,1),nodeAt(x.c,mid,y),c?null:s('text',{class:'tl s',x:f1(xr+stripW(x.eb)-4),y:y-7,text:short(x.c)})]));});
+    heads.append(s('text',{x:12,y:22,text:`Через одну общую компанию: ${v.length}`}));
+    [[a,xa],[b,xb]].forEach(([id,x])=>{const g=nodeAt(id,x,cy,{r:c?22:28,big:!c,sel:true});if(!c)caption(g,short(id),'связь с '+neigh(id).size,50);rows.append(g);});
+    label=`Как связаны ${short(a)} и ${short(b)}`;
+  }
+  world=s('g',{id:'world'},heads,rows);
+  svg=s('svg',{class:'map',viewBox:`0 0 ${W} ${NET.H}`,role:'group','aria-label':label+'. Подробности — в панели.'},world);net.replaceChildren(svg);applyV();
+}
+const focusShown=()=>{const a=S.at;if(a.k==='node')return inc(a.id).filter(vis);const[x,y]=a.id.split('|');return direct(a.id).concat(via(x,y).flatMap(v=>v.ea.concat(v.eb)));};
+function focusSets(f){
+  const onN=new Set(),onE=new Set(),add=e=>{onE.add(e.id);onN.add(e.from).add(e.to);};
+  if(f&&f.k==='node'){onN.add(f.id);inc(f.id).filter(vis).forEach(add);}
+  if(f&&f.k==='edge')add(edgeById.get(f.id));
+  if(f&&f.k==='pair'){const [a,b]=f.id.split('|');onN.add(a).add(b);direct(f.id).forEach(add);if(!f.near)via(a,b).forEach(v=>v.ea.concat(v.eb).forEach(add));}
+  return{onN,onE};
+}
+const NONE=new Set(),thinCount=()=>{let c=0;allPairs.forEach((es,key)=>{c+=thinE(key).length;});return c;},drawn=(e,onE)=>!eExt(e)&&vis(e)&&(!folded(e)||onE.has(e.id));
+function paintNet(){
+  if(!svg||NET.focus)return;
+  const f=S.hover||S.sel,{onN,onE}=focusSets(f);
+  svg.classList.toggle('focus',!!f);svg.classList.toggle('stubs',S.thin!=='full');svg.classList.toggle('dense',ownE.filter(e=>drawn(e,NONE)).length>LIMIT);
+  svg.querySelectorAll('.edge,.gl').forEach(g=>{const id=g.dataset.e||g.dataset.g;g.style.display=drawn(edgeById.get(id),onE)?'':'none';g.classList.toggle('on',onE.has(id));});
+  svg.querySelectorAll('.node').forEach(g=>{const id=g.dataset.n,sel=S.mark===id;
+    g.classList.toggle('on',onN.has(id));g.classList.toggle('sel',sel);g.classList.toggle('was',S.was===id&&!f);g.setAttribute('aria-pressed',sel);});
+  svg.querySelectorAll('.th').forEach(g=>{const key=g.dataset.p,all=direct(key),on=all.some(e=>onE.has(e.id)),es=on?(eExt(all[0])?all:[]):thinE(key);g.style.display=es.length?'':'none';g.classList.toggle('on',on);if(!es.length)return;
+    const q=g.querySelector('.hit');q.setAttribute('d',S.thin==='full'?q.dataset.full:q.dataset.stub);
+    const one=new Set(es.map(e=>e.type)).size===1;g.setAttribute('class','th '+(one?tcls(es[0].type):'mix')+' document'+(on?' on':''));});
+  const mk=[...S.types].sort().join()+S.ext;if(NET.mk!==mk){NET.mk=mk;svg.querySelectorAll('.node').forEach(g=>{const n=byId.get(g.dataset.n),p=NET.at.get(n.id),r=g.querySelector('.rg');if(r&&p)r.replaceWith(ring(n,p,mixOf(n.id)));});}
+  const seen=liveE().filter(vis);svg.querySelectorAll('.node .xc').forEach(t=>{const id=t.parentNode.dataset.n;t.textContent='связь с '+(isExt(byId.get(id))?degOwn(id,seen):neigh(id,seen.filter(e=>e.from===id||e.to===id)).size);});
+}
+
+/* ---------- масштаб, сдвиг, перетаскивание ---------- */
+const V={k:1,x:0,y:0},KMAX=4;
+function applyV(glide){
+  if(!world)return;const W=NET.W,H=NET.HH;V.k=clamp(V.k,1,KMAX);if(V.k<1.02)V.k=1;V.x=clamp(V.x,W-W*V.k,0);V.y=clamp(V.y,H-H*V.k,0);
+  world.classList.toggle('glide',!!glide);world.style.transform=V.k===1?'':`translate(${V.x}px,${V.y}px) scale(${V.k})`;
+  $('net').classList.toggle('zoomed',V.k>1);$('zoom-value').textContent=Math.round(V.k*100)+'%';
+  const act=document.activeElement;$('pan').hidden=V.k===1;['zoom-out','zoom-fit'].forEach(id=>$(id).setAttribute('aria-disabled',V.k===1));$('zoom-in').setAttribute('aria-disabled',V.k>=KMAX);
+  if($('pan').hidden&&$('pan').contains(act))$('zoom-in').focus({preventScroll:true});
+}
+function zoomTo(k,cx,cy,glide){ // точка (cx, cy) окна карты остаётся на месте
+  if(!NET)return;k=clamp(k,1,KMAX);if(cx==null){cx=NET.W/2;cy=NET.H/2;}
+  const wx=(cx-V.x)/V.k,wy=(cy-V.y)/V.k;V.k=k;V.x=cx-wx*k;V.y=cy-wy*k;applyV(glide);
+}
+const panBy=(dx,dy)=>{V.x+=dx;V.y+=dy;applyV(true);};
+function reveal(ids){ // при увеличенной карте довести её до выбранного
+  if(V.k===1||!NET)return;const ps=ids.map(id=>NET.at.get(id)).filter(Boolean);if(!ps.length)return;
+  const m=50,x=ps.reduce((a,p)=>a+p.x,0)/ps.length*V.k+V.x,y=ps.reduce((a,p)=>a+p.y,0)/ps.length*V.k+V.y;
+  if(x<m||y<m||x>NET.W-m||y>NET.H-m){V.x+=NET.W/2-x;V.y+=NET.H/2-y;applyV(true);}
+}
+let raf=0,late=0;
+function moveNode(p,x,y){
+  p.x=x;p.y=y;keepIn(p);const u=p.up?p.lh:0;
+  MOVED[S.layout].set(p.n.id,[(p.x-p.x0)/(p.x1-p.x0||1),(p.y-u-p.y0)/(p.y1-p.y0||1)]);
+  $('node-'+p.n.id).setAttribute('transform',`translate(${f1(p.x)},${f1(p.y)})`);$('unmove').hidden=false;resetState();
+  const L=NET,id=p.n.id;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(NET!==L)return;const far=o=>o.e.from!==id&&o.e.to!==id;L.routes=L.routes.filter(far).concat(route(L,id));L.tr=L.tr.filter(far).concat(thinAll(L,id));drawEdges();paintNet();}); // во время движения — только линии узла
+  clearTimeout(late);late=setTimeout(()=>{if(NET===L&&MOVED[S.layout].size){L.routes=route(L);L.tr=thinAll(L);drawEdges();paintNet();}},140);
+}
+function unmove(){MOVED[S.layout].clear();if(NET){NET.key='';drawNet();paintNet();}$('unmove').hidden=true;resetState();}
+
+/* ---------- подсказка ---------- */
+// Карточка стоит на месте, пока наведён тот же объект, и выбирает сторону, где закрывает меньше связанных компаний
+let tipKey=null,tipT=0;
+function tip(key,make,x,y,box){
+  const t=$('tip');
+  if(!key){clearTimeout(tipT);tipKey=null;t.hidden=true;return;}
+  if(key===tipKey)return;
+  clearTimeout(tipT);tipKey=key;const wait=t.hidden&&!box?.now?90:0;
+  const show=()=>{t.replaceChildren(...make().filter(Boolean));t.hidden=false;t.style.animation='none';t.offsetWidth;t.style.animation='';
+    const w=t.offsetWidth,hh=t.offsetHeight,W=document.documentElement.clientWidth,H=window.innerHeight,b=box||{left:x-6,right:x+6,top:y-6,bottom:y+6},g=12,mx=(b.left+b.right)/2,my=(b.top+b.bottom)/2;
+    const near=S.view==='net'&&svg?[...svg.querySelectorAll('.node.on')].map(n=>(n.querySelector('.body')||n).getBoundingClientRect()):[];
+    const few=near.length&&near.length<3,u=few?{left:Math.min(...near.map(r=>r.left)),right:Math.max(...near.map(r=>r.right)),top:Math.min(...near.map(r=>r.top)),bottom:Math.max(...near.map(r=>r.bottom))}:b; // у связи и пары карточка не закрывает сами компании
+    let best=null;[[b.right+g,my-hh/2],[b.left-g-w,my-hh/2],[mx-w/2,b.bottom+g],[mx-w/2,b.top-g-hh],[b.right+g,b.bottom+g],[b.left-g-w,b.bottom+g],[b.right+g,b.top-g-hh],[b.left-g-w,b.top-g-hh],[mx-w/2,u.bottom+g],[mx-w/2,u.top-g-hh],[u.right+g,my-hh/2],[u.left-g-w,my-hh/2]].forEach(([l,p],i)=>{
+      const L=clamp(l,6,Math.max(6,W-w-6)),T=clamp(p,6,Math.max(6,H-hh-6)),hits=r=>Math.max(0,Math.min(L+w,r.right)-Math.max(L,r.left))*Math.max(0,Math.min(T+hh,r.bottom)-Math.max(T,r.top));
+      const c=near.reduce((s,r)=>s+hits(r)/Math.max(1,r.width*r.height)*(few?10:1),0)+(hits(b)>0?50:0)+i*.05;if(!best||c<best.c)best={c,L,T};});
+    t.style.left=best.L+'px';t.style.top=best.T+'px';};
+  if(wait)tipT=setTimeout(show,wait);else show();
+}
+const NOUN={supplier:'Поставка',investor:'Вложение',partner:'Партнёрство',competitor:'Конкуренция'},noun=t=>NOUN[t]||cap(typeName(t));
+const AMOUNT=/((?:(?:не менее|не более|более|около|примерно|почти|до|ещё) )*(?:(?:USD|EUR|KRW)\s\d[\d\s,.]*(?:\s?(?:млн|млрд|трлн))?|\d[\d\s,.]*\s?(?:ГВт|МВт)|\d[\d,.]*%))/;
+const rich=t=>t.split(AMOUNT).map((x,i)=>{if(!(i%2))return x;const v=x.trimEnd();return[h('b',{text:v}),x.slice(v.length)];}); // суммы и мощности — жирным вместе с оговорками «до», «около»
+const PRESS=/\s*\(вторичный источник\)/,isPress=e=>e.sources.every(x=>/вторичн/.test(x.title));
+const docSvg=()=>s('svg',{class:'zi',width:14,height:14,viewBox:'0 0 16 16','aria-hidden':'true'},s('path',{d:'M4,2h5.5L12.5,5v9H4zM9.5,2v3h3M6,8h4.5M6,11h4.5'}));
+const fromRow=e=>h('div',{class:'from'},docSvg(),h('div',{},e.sources[0].title.replace(PRESS,'')+(e.sources.length>1?` и ещё ${e.sources.length-1}`:''),isPress(e)?[h('br'),h('span',{class:'press',text:'только вторичный источник'})]:null));
+const hint=t=>h('div',{class:'hint mouse-only',text:t});
+function badge(n,r=27){const x=isExt(n),p=x?{hx:HX+6,hy:19,fs:13,ring:true}:{r,ring:true},w=x?HX+13:r+7,y=x?26:r+7;
+  return s('svg',{width:f1(2*w),height:2*y,viewBox:`${f1(-w)} ${-y} ${f1(2*w)} ${2*y}`,'aria-hidden':'true'},s('g',{class:'node '+rcls(n)},glyph(n,p)));}
+const who=(n,title)=>h('div',{class:'who'},badge(n),h('div',{},title||h('b',{text:n.short}),h('span',{class:'grp'},zoneIcon(n.zone),n.ai_channel),h('span',{class:'grp',text:cap(n.listing)})));
+// Связи компании по видам: знак и цвет те же, что на карте и в кольце
+function ledger(n,go){ // go — в панели: название вида ведёт к его группе ниже
+  const l=inc(n.id).filter(vis),rows=[['supplier','Поставляет',e=>e.from===n.id,0],['supplier','Закупает у',e=>e.to===n.id,180],['investor','Вложилась в',e=>e.from===n.id,0],['investor','Инвесторы',e=>e.to===n.id,0],['partner','Партнёры',()=>true,0],['competitor','Конкуренты',()=>true,0]]
+    .map(([t,k,f,rot])=>[t,k,l.filter(e=>e.type===t&&f(e)),rot]).filter(r=>r[2].length);
+  return rows.length?h('div',{class:'ledger'},rows.map(([t,k,es,rot])=>{const ids=[...new Set(es.map(e=>other(e,n.id)))].sort((a,b)=>degAll.get(b)-degAll.get(a));
+    const lg='lg-'+t+(es[0].directed&&es[0].to===n.id?1:0);return[iconSvg({type:t,basis:'document'},rot),go?h('button',{class:'lk',type:'button',text:k,on:{click:()=>jump($(lg))}}):h('span',{text:k}),h('span',{class:'tks',text:ids.slice(0,3).join(', ')+(ids.length>3?` +${ids.length-3}`:'')}),h('b',{text:ids.length})];})):h('div',{class:'role',text:'При этих фильтрах связей нет'});
+}
+// Та же линия, что на карте: цвет, знак и стрелка; остальные связи пары показаны бледнее
+function route2(a,b,es,main){
+  const W=292,mk=id=>{const n=byId.get(id);return isExt(n)?{n,hx:HX,hy:14,fs:12,bars:false,e:HX}:{n,r:23,e:23};},A=mk(a),B=mk(b),gap=21,H=Math.max(54,es.length*gap+12),x0=2*A.e+2,x1=W-2*B.e-2,g=[];
+  es.forEach((e,i)=>{const y=(i-(es.length-1)/2)*gap,fwd=e.from===a,l=x0+7,r=x1-7,m=(l+r)/2,dy=y*.35;
+    const d=`M${f1(x0+3)},${f1(dy)}C${f1(l+22)},${f1(y)} ${f1(l+22)},${f1(y)} ${f1(l+38)},${f1(y)}H${f1(r-38)}C${f1(r-22)},${f1(y)} ${f1(r-22)},${f1(y)} ${f1(x1-3)},${f1(dy)}`,ang=Math.atan2(dy-y,19)*180/Math.PI;
+    g.push(s('g',{class:tcls(e.type)+(main&&e!==main?' dim':'')},s('path',{class:'ln',d}),e.directed?s('path',{class:'hd',d:'M1,0L-10,-5.2L-7.5,0L-10,5.2Z',transform:fwd?`translate(${f1(x1-1)},${f1(dy)}) rotate(${f1(ang)})`:`translate(${f1(x0+1)},${f1(dy)}) rotate(${f1(180-ang)})`}):null,icon(e,f1(m),f1(y),e.type==='supplier'&&!fwd?180:0)));});
+  const node=(q,x)=>s('g',{class:'node '+rcls(q.n),transform:`translate(${f1(x)},0)`},glyph(q.n,q));
+  return s('svg',{class:'route',viewBox:`0 ${-H/2} ${W} ${H}`,'aria-hidden':'true'},g,node(A,A.e+1),node(B,W-B.e-1));
+}
+const ends2=(a,b)=>h('div',{class:'names'},h('span',{text:short(a)}),h('span',{text:short(b)}));
+const loopNote=es=>es.some(i=>i.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===i.from))?h('div',{class:'loop',text:'Инвестор сам поставляет тому, в кого вложился'}):null;
+const relRow=(e,one)=>h('div',{class:'rel'+(one?' one':'')},iconSvg(e,0),h('b',{text:e.directed?cap(e.label):noun(e.type)}),h('p',{},rich(e.statement)),!one&&isPress(e)?h('span',{class:'press',text:'только вторичный источник'}):null); // у одной связи ту же пометку ставит fromRow
+const nodeTip=n=>[who(n),h('div',{class:'role',text:cap(n.role)}),h('div',{class:'grp',style:'color:var(--ink-2)'},barsSvg(rank(n)),` Связь с ИИ: ${n.ai_strength}`),ledger(n),hint('Щёлкните — появятся все связи и документы')];
+const edgeTip=e=>{const all=direct(pairKey(e)),rest=all.filter(x=>x!==e);return[route2(e.from,e.to,all,e),ends2(e.from,e.to),relRow(e,true),fromRow(e),
+  rest.length?h('div',{class:'also'},'Ещё между ними:',rest.map(x=>h('span',{},iconSvg(x,0),x.directed?x.label:typeName(x.type)))):null,loopNote(all),hint('Щёлкните — откроются документы')];};
+const pairTip=key=>{const es=direct(key);if(es.length===1)return edgeTip(es[0]);let[a,b]=key.split('|');if(es.filter(e=>e.directed&&e.from===b).length>es.filter(e=>e.directed&&e.from===a).length)[a,b]=[b,a];
+  return[route2(a,b,es),ends2(a,b),...es.map(e=>relRow(e)),loopNote(es),hint('Щёлкните — откроются документы')];};
+const tipFor=f=>f.k==='node'?nodeTip(byId.get(f.id)):f.k==='pair'?pairTip(f.id):edgeTip(edgeById.get(f.id));
+const bodyBox=el=>{const r=(el.querySelector('.rg')||el.querySelector('.body')||el).getBoundingClientRect();return{left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
+
+/* ---------- выбор ---------- */
+function select(sel){
+  const from=S.at&&S.view==='net'?selIds(S.at)[0]:null;
+  if(sel&&!S.ext&&selIds(sel).some(id=>isExt(byId.get(id))))S.ext=true;
+  const was=JSON.stringify(S.at);S.mark=null;
+  if(!sel)S.at=null;else if(sel.k!=='edge')S.at={k:sel.k,id:sel.id};
+  else{const e=edgeById.get(sel.id),stay=S.at&&(S.at.k==='node'?[e.from,e.to].includes(S.at.id):[e.from,e.to].some(x=>S.at.id.split('|').includes(x)));if(!stay)S.at=eExt(e)||S.at?{k:'pair',id:pairKey(e)}:null;}
+  if(was!==JSON.stringify(S.at)){V.k=1;V.x=V.y=0;}
+  S.sel=sel;S.hover=null;tip(null);S.was=S.at?null:from;render();$('panel').scrollTop=0;
+  bring();
+}
+const stepBack=()=>select(S.sel&&S.sel.k==='edge'&&S.at&&S.view==='net'?S.at:null); // из связи — к компании, из компании — ко всей сети
+const phone=()=>window.matchMedia('(max-width:900px)').matches;
+const markHint=()=>{$('mark-hint').textContent=S.mark?`${short(S.mark)}: теперь Shift + щелчок по второй компании. Esc — отмена`:'';};
+function bring(){ // показать экран выбранной компании, а при увеличенной сети — выбранную связь
+  const sel=S.sel;if(!sel||S.view!=='net')return;
+  if(S.at&&sel.k!=='edge'){const b=$('stage').getBoundingClientRect();if(b.top<-4||phone()&&b.top>window.innerHeight*.3)window.scrollBy({top:b.top-6});}
+  else reveal(selIds(sel));
+}
+const pick=(k,id)=>select(S.sel&&S.sel.k===k&&S.sel.id===id?null:{k,id});
+const pickPair=(a,b)=>select({k:'pair',id:[a,b].sort().join('|')});
+
+/* ---------- панель ---------- */
+const links=x=>x&&x.length?h('ul',{class:'src'},x.map(y=>h('li',{},/^https?:\/\//.test(y.url||'')?h('a',{href:y.url,target:'_blank',rel:'noopener',text:y.title}):h('span',{text:y.title})))):null;
+const rotFor=(e,id)=>e.type==='supplier'&&e.to===id?180:0;
+const btnNode=id=>h('button',{class:'btn',type:'button',on:{click:()=>select({k:'node',id})}},isExt(byId.get(id))?hexSvg():null,h('b',{text:id}),short(id));
+const edgeBody=e=>[h('p',{},rich(e.statement)),links(e.sources)];
+const edgeBtn=(e,id)=>h('button',{class:'hd',type:'button',on:{click:()=>select({k:'edge',id:e.id})}},iconSvg(e,id?rotFor(e,id):0),h('span',{text:e.directed||!id?edgeTitle(e):cap(e.label)+': '+short(other(e,id))}));
+// Внутри группы заголовок — только вторая компания; подпись связи остаётся, если она не совпадает с названием типа
+const edgeItem=(e,id)=>{const o=id&&other(e,id),extra=e.label&&!e.label.includes(typeName(e.type))?e.label:'';
+  return h('li',{},id?h('button',{class:'hd',type:'button','aria-label':edgeTitle(e),on:{click:()=>select({k:'edge',id:e.id})}},iconSvg(e,rotFor(e,id)),h('span',{},short(o),extra?h('small',{text:' · '+extra}):null),isExt(byId.get(o))?hexSvg():null):edgeBtn(e),edgeBody(e));};
+// Связи компании по направлению и типу: кому поставляет, от кого получает, вложения, остальное
+const GN={supplier:['Поставляет','Закупает у'],investor:['Вложилась в','Инвесторы']};
+function linkGroups(n,list){
+  const m=new Map();types.forEach(t=>[0,1].forEach(k=>{const l=list.filter(e=>e.type===t&&(e.directed&&e.to===n.id?1:0)===k);if(l.length)m.set(t+k,{l,t,k});}));
+  return[...m].map(([key,{l,t,k}])=>({key,l:l.sort((a,b)=>isExt(byId.get(other(a,n.id)))-isExt(byId.get(other(b,n.id)))||pairSort(a,b)),name:l[0].directed?(GN[t]||[cap(typeName(t))+' →',cap(typeName(t))+' ←'])[k]:cap(typeName(t))}));
+}
+function rankRows(list,kind){ // полоса — компании центра; число после «+» — компании вокруг
+  const rows=list.map(n=>{const v=inc(n.id).filter(vis),o=v.filter(e=>!isExt(byId.get(other(e,n.id)))),all=neigh(n.id,o).size;
+    return{n,all,x:neigh(n.id,v).size-all};}).sort((a,b)=>b.all-a.all||b.x-a.x||N.indexOf(a.n)-N.indexOf(b.n));
+  const mx=Math.max(1,own.length-(kind==='own'));
+  return h('div',{class:'rank'},rows.map(r=>h('button',{type:'button',title:r.n.short,'aria-label':`${r.n.short}: связана с компаниями центра ${r.all}${r.x?', вокруг '+r.x:''}`,on:{click:()=>select({k:'node',id:r.n.id})}},
+    barsSvg(rank(r.n)),h('b',{text:r.n.id}),h('span',{class:'nm',text:r.n.short}),
+    h('span',{class:'tr'},h('i',{style:`width:${r.all/mx*100}%`})),h('span',{class:'c'},h('span',{text:r.all}),h('small',{text:r.x?'+'+r.x:''})))));
+}
+function jump(el){ // к группе связей: прокручивается панель, а где она во всю длину (телефон) — страница
+  const p=$('panel');if(p.scrollHeight>p.clientHeight+1&&getComputedStyle(p).overflowY!=='visible')p.scrollTop=el.offsetTop-p.querySelector('.ph').offsetHeight-4;else window.scrollBy({top:el.getBoundingClientRect().top-p.querySelector('.ph').offsetHeight-4}); // не scrollIntoView: он прокрутил бы и страницу сайта вокруг фрейма
+  el.focus({preventScroll:true});
+}
+function pathPicker(n){
+  const near=new Set(neigh(n.id,inc(n.id).filter(vis))),one=[],none=[],dir=[];
+  liveOrd().filter(x=>x!==n).forEach(x=>{const d=near.has(x.id),v=d?0:via(n.id,x.id).length;(d?dir:v?one:none).push(h('option',{value:x.id,text:`${x.id} — ${x.short}${d?'':v?`, общих: ${v}`:''}`}));});
+  const og=(t,l)=>l.length?h('optgroup',{label:t},l):null;
+  return h('div',{class:'path'},h('label',{for:'path-select',text:'Как связана с другой компанией'}),
+    h('div',{class:'go'},h('select',{id:'path-select',on:{ // стрелки только перебирают список; экран меняют Enter, кнопка или выбор мышью
+      keydown:ev=>{if(ev.key==='Enter'&&ev.target.value){ev.preventDefault();pickPair(n.id,ev.target.value);}else ev.target.dataset.keys=1;},pointerdown:ev=>{delete ev.target.dataset.keys;},
+      change:ev=>{const v=ev.target.value;$('path-go').hidden=!v;if(v&&!ev.target.dataset.keys)pickPair(n.id,v);}}},h('option',{value:'',text:'выберите компанию'}),og('Напрямую',dir),og('Через одну общую компанию',one),og('Не связаны и через одну',none)),h('button',{class:'btn',type:'button',id:'path-go',hidden:true,text:'Показать',on:{click:()=>pickPair(n.id,$('path-select').value)}})),
+    h('p',{class:'mouse-only',text:'Или в сети: Shift + щелчок (Shift + Enter) по двум компаниям.'}));
+}
+function panel(){
+  const p=$('panel'),sel=S.sel,out=[],kv=(k,...x)=>[h('dt',{text:k}),h('dd',{},...x)];
+  p.classList.toggle('sheet',!!sel&&(S.view!=='net'||sel.k==='edge'));
+  const head=(title,...x)=>h('div',{class:'ph'+(sel?' line':'')},h('h2',{text:title}),...x),close=sel&&h('button',{class:'x',id:'panel-close',type:'button','aria-label':sel.k==='edge'&&S.at&&S.view==='net'?'Назад':'Снять выбор',on:{click:stepBack}},s('svg',{width:14,height:14,'aria-hidden':'true'},s('path',{d:'M2,2L12,12M12,2L2,12',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round'})));
+  if(!sel){
+    out.push(head('Обзор'),h('p',{class:'muted',text:'Выберите компанию: карта покажет только её связи, а здесь появятся формулировки и документы.'}),
+      S.view==='net'?h('p',{class:'muted mouse-only',text:'Shift + щелчок по двум компаниям покажет, как они связаны. Узел можно перетащить; Ctrl + колесо меняет масштаб.'}):null,S.view==='net'?h('p',{class:'muted touch-only',text:'Двумя пальцами карту можно увеличить и сдвинуть.'}):null);
+    if(S.view==='net'){const thin=foldOn||S.ext&&extN.length;out.push(h('p',{class:'muted',id:'fold-note',text:`Жирные линии — ${foldOn?'пары центра с двумя и более связями':'все связи центра'}. `+(thin?`${S.thin==='full'?'Тонкие линии':'Короткие штрихи у знаков'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`:'')+(S.ext&&extN.length?' Связи компаний вокруг центра между собой видны при наведении.':'')}));}
+    out.push(h('h3',{text:'Со сколькими компаниями центра есть связь'}),h('p',{class:'muted',text:'С учётом фильтров.'+(S.ext?' После «+» — компании вокруг центра.':'')}),rankRows(own,'own'));
+    if(S.ext&&extN.length)out.push(h('h3',{class:'ty'},hexSvg(),'Вокруг центра'),h('p',{class:'muted',text:M.selection}),rankRows(extN,'ext'));
+  }else if(sel.k==='node'){
+    const n=byId.get(sel.id),x=isExt(n),all=inc(n.id),v=all.filter(vis).sort(pairSort),nb=[...neigh(n.id)],no=nb.filter(id=>!isExt(byId.get(id))).length,nx=nb.length-no;
+    out.push(head(`${n.short} (${n.id})`,close));
+    out.push(who(n,h('div',{text:n.name})));
+    if(x)out.push(h('p',{class:'outside'},hexSvg(),h('span',{},h('b',{text:cap(extLabel)}),' — связь с '+withComp(degOwn(n.id))+' центра')));
+    // сверху — то, что нужно для чтения связей; остальное о компании раскрывается
+    out.push(h('dl',{class:'kv'},kv('Роль',cap(n.role)),kv('Связь с ИИ',barsSvg(rank(n)),' ',h('b',{text:cap(n.ai_strength)}))));
+    out.push(h('details',{class:'about',id:'about',open:!!S.about,on:{toggle:ev=>{S.about=ev.target.open;}}},h('summary',{},'О компании ',h('small',{text:'чем связана с ИИ, сводка'})),h('div',{},
+      h('dl',{class:'kv'},kv('Чем связана с ИИ',n.ai_note+'.')),
+      n.summary&&n.summary.length?[h('h3',{text:'Сводка'}),h('ul',{class:'sum'},n.summary.map(t=>h('li',{text:t}))),links(n.sources)]:null)));
+    if(all.length)out.push(pathPicker(n));
+    const wh=[no?`с ${withComp(no)} центра`:'',nx?`${no?nx:'с '+withComp(nx)} вокруг`:''];
+    out.push(h('h3',{text:`Связи: ${all.length}${all.length?' — '+wh.filter(Boolean).join(' и '):''}`}));
+    if(!all.length)out.push(h('p',{class:'muted',text:'В данных нет связей этой компании с другими компаниями карты.'}));
+    if(v.length<all.length)out.push(h('p',{class:'muted'},`Фильтром скрыто: ${all.length-v.length}. `,h('button',{class:'lk',type:'button',id:'show-hidden',text:'Показать все',on:{click:()=>{S.types=new Set(types);S.ext=S.ext||extN.length>0;filtered();}}})));
+    const gs=linkGroups(n,v);
+    if(gs.length)out.push(ledger(n,true));
+    gs.forEach(g=>out.push(h('h3',{class:'gt',id:'lg-'+g.key,tabindex:-1},iconSvg(g.l[0],rotFor(g.l[0],n.id)),g.name,h('span',{class:'n',text:g.l.length})),h('ul',{class:'links'},g.l.map(e=>edgeItem(e,n.id)))));
+  }else{
+    const e=sel.k==='edge'?edgeById.get(sel.id):null,key=e?pairKey(e):sel.id,ids=e?[e.from,e.to]:key.split('|'),rest=direct(key).filter(x=>x!==e);
+    out.push(head(e?edgeTitle(e):ids.map(short).join(' и '),close));
+    if(e)out.push(h('p',{class:'muted ty'},iconSvg(e),`${typeName(e.type)}${e.directed?', направление: '+e.from+' → '+e.to:', без направления'}`));
+    if(e||rest.length)out.push(route2(ids[0],ids[1],e?[e,...rest].sort(pairSort):rest,e));
+    out.push(h('div',{class:'ends'},ids.map(btnNode)));
+    if(e){out.push(h('div',{class:'links'},...edgeBody(e).filter(Boolean)));
+      out.push(h('button',{class:'btn',type:'button',id:'show-pair',style:'margin-top:12px',on:{click:()=>pickPair(...ids)}},'Все связи этой пары и общие компании'));}
+    if(rest.length)out.push(h('h3',{text:e?'Другие связи этой пары':`Напрямую: ${rest.length}`}),h('ul',{class:'links'},rest.map(x=>edgeItem(x))));
+    if(!e){
+      const hid=(allPairs.get(key)||[]).length-rest.length,v=via(...ids);
+      if(!rest.length)out.push(h('h3',{text:'Напрямую'}),h('p',{class:'muted',text:hid?`Прямые связи есть, но скрыты фильтром: ${hid}.`:'Прямой связи в данных нет.'}));
+      out.push(h('h3',{text:`Через одну общую компанию: ${v.length}`}));
+      out.push(h('p',{class:'muted',text:v.length?'Общая компания — это две отдельные записи, а не доказательство влияния одной стороны на другую.':'Общей компании нет'+(S.ext&&S.types.size===types.length?'.':' при текущих фильтрах.')}));
+      if(v.length)out.push(h('ul',{class:'links'},v.map(x=>h('li',{},btnNode(x.c),x.ea.concat(x.eb).map(y=>h('div',{class:'step'},edgeBtn(y)))))));
+    }
+  }
+  p.replaceChildren(...out.filter(Boolean));
+}
+
+/* ---------- матрица ---------- */
+let mxCell='';
+function matrix(){
+  const v=new Map(),mine=ordered.filter(n=>!isExt(n)),xs=S.ext?XG.flatMap(g=>g.nodes):[],many=S.cols==='all'&&xs.length>0,cols=mine.concat(many?xs:[]);E.filter(vis).sort(pairSort).forEach(e=>plus(v,pairKey(e),e));
+  const has=(a,b)=>a!==b&&v.has([a.id,b.id].sort().join('|')),edge=n=>{const p=cols[cols.indexOf(n)-1];return !p?'':isExt(n)!==isExt(p)?'xc ':(isExt(n)?xg(p)!==xg(n):p.zone!==n.zone)?'gc ':'';};
+  const selKey=S.sel&&S.sel.k!=='node'?(S.sel.k==='edge'?pairKey(edgeById.get(S.sel.id)):S.sel.id):null,selN=S.sel&&S.sel.k==='node'?S.sel.id:null;
+  const head=h('tr',{},h('th',{scope:'col',text:'Строка → столбец'}),h('th',{scope:'col',class:'ct',text:'в центре'}),cols.map(n=>h('th',{scope:'col',class:edge(n)+(selN===n.id?'hl':'')},h('button',{type:'button',tabindex:-1,'aria-label':n.short+(isExt(n)?', '+extLabel:''),on:{click:()=>pick('node',n.id)}},isExt(n)&&!many?hexSvg():null,n.id))));
+  let tab=false;
+  const row=(a,cls)=>h('tr',{class:'r '+cls},h('th',{scope:'row',class:selN===a.id?'hl':''},h('button',{type:'button',id:'mx-'+a.id,'aria-label':a.short+(isExt(a)?', '+extLabel:''),on:{click:()=>pick('node',a.id)}},isExt(a)?hexSvg():barsSvg(rank(a)),' ',a.id,' ',a.short===a.id?null:h('small',{text:a.short}))),
+    h('td',{class:'ct',text:mine.filter(b=>has(a,b)).length}),
+    cols.map(b=>{
+      const key=[a.id,b.id].sort().join('|'),es=a===b?null:v.get(key),td=h('td',{class:edge(b)+(a===b?'dg':'')+(es&&key===selKey?' sel':'')});
+      if(es){const id=a.id+'-'+b.id,t=!tab&&(!mxCell||mxCell===id);if(t)tab=true;
+        const label=es.map(edgeTitle).join('; ');
+        td.append(h('button',{type:'button',id:'cell-'+id,'data-c':id,tabindex:t?0:-1,'aria-label':label,on:{click:()=>{mxCell=id;es.length===1?pick('edge',es[0].id):pick('pair',key);},
+          pointerenter:ev=>{const r=ev.currentTarget.getBoundingClientRect();tip('pair'+key,()=>pairTip(key),0,0,{left:r.left,right:r.right,top:r.top,bottom:r.bottom});},pointerleave:()=>tip(null)}},
+          es.map(e=>{const w=iconSvg(e,rotFor(e,a.id));return e.directed&&e.type!=='supplier'?h('span',{style:'display:inline-flex;align-items:center'},w,e.from===a.id?'→':'←'):w;})));}
+      return td;}));
+  const gh=(...t)=>h('tr',{},h('th',{class:'gh',colspan:cols.length+2,scope:'colgroup'},h('span',{},...t))),body=[];
+  if(xs.length)body.push(gh('Центр'));mine.forEach((n,i)=>body.push(row(n,i&&mine[i-1].zone!==n.zone?'gs':'')));
+  if(xs.length)XG.forEach(g=>{body.push(gh(cap(g.key),h('small',{text:' · вокруг'})),...g.nodes.map(n=>row(n,'')));});
+  const foot=xs.length?h('tr',{},h('th',{scope:'row',text:'Связано вокруг'}),h('td',{class:'ct'}),cols.map(b=>h('td',{class:edge(b),text:xs.filter(a=>has(a,b)).length}))):null;
+  $('matrix').replaceChildren(h('table',{class:'mx'+(many?' many':'')},h('caption',{class:'sr',text:'Матрица связей: стрелка вправо — от компании в строке к компании в столбце, влево — наоборот'}),h('thead',{},head),h('tbody',{},body),foot?h('tfoot',{},foot):null));
+  if(!tab){const b=$('matrix').querySelector('td button');if(b)b.tabIndex=0;}
+}
+const mxShown=le=>S.cols==='all'?le:le.filter(e=>!isExt(byId.get(e.from))||!isExt(byId.get(e.to)));
+$('matrix').addEventListener('keydown',ev=>{
+  const b=ev.target.closest('td button'),d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[ev.key];if(!b||!d)return;ev.preventDefault();
+  const rows=[...$('matrix').querySelectorAll('tbody tr')];let r=rows.indexOf(b.closest('tr')),c=[...rows[r].cells].indexOf(b.closest('td')),t=null;
+  while(!t){r+=d[1];c+=d[0];if(!rows[r]||c<2)return;if(!rows[r].classList.contains('r'))continue;const cell=rows[r].cells[c];if(!cell)return;t=cell.querySelector('button');}
+  b.tabIndex=-1;t.tabIndex=0;mxCell=t.dataset.c;t.focus();
+});
+
+/* ---------- таблица ---------- */
+const COLS=[['from','Компания',e=>short(e.from)],['type','Тип связи',e=>typeName(e.type)],['to','С кем',e=>short(e.to)],['statement','Что известно',e=>e.statement],['src','Документы',e=>(e.sources||[]).length]];
+const outMark=id=>isExt(byId.get(id))?h('span',{title:extLabel},hexSvg(),h('span',{class:'sr',text:' '+extLabel})):null;
+function table(){
+  const q=S.q.trim().toLowerCase(),[k,dir]=S.sort,get=COLS.find(c=>c[0]===k)[2];
+  const hay=e=>[e.from,e.to,byId.get(e.from).name,byId.get(e.to).name,short(e.from),short(e.to),typeName(e.type),e.label,e.statement,...(e.sources||[]).map(x=>x.title)].join(' ').toLowerCase();
+  const rows=E.filter(e=>vis(e)&&(!q||hay(e).includes(q))).sort((a,b)=>{const x=get(a),y=get(b);return(typeof x==='number'?x-y:String(x).localeCompare(String(y),'ru'))*dir||E.indexOf(a)-E.indexOf(b);});
+  $('table-count').textContent=`Строк: ${rows.length}`;
+  const act=document.activeElement&&document.activeElement.id;
+  $('table').replaceChildren(h('table',{class:'lt'},h('caption',{class:'sr',text:'Таблица связей между компаниями'}),
+    h('thead',{},h('tr',{},COLS.map(([id,t])=>h('th',{scope:'col','aria-sort':id===k?(dir>0?'ascending':'descending'):'none'},h('button',{type:'button',id:'sort-'+id,on:{click:()=>{S.sort=[id,id===k?-dir:1];table();}}},t,' ',h('span',{'aria-hidden':'true',text:id===k?(dir>0?'▲':'▼'):''})))))),
+    h('tbody',{},rows.map(e=>{
+      const sel=S.sel&&(S.sel.k==='edge'?S.sel.id===e.id:S.sel.k==='node'?e.from===S.sel.id||e.to===S.sel.id:S.sel.id===pairKey(e));
+      return h('tr',{class:'row'+(sel?' sel':''),on:{click:ev=>{if(!ev.target.closest('a'))pick('edge',e.id);}}},
+        h('td',{},h('button',{type:'button',class:'lnk',id:'row-'+e.id,'aria-label':'Раскрыть: '+edgeTitle(e),text:short(e.from)}),outMark(e.from)),
+        h('td',{},h('span',{class:'ty'},iconSvg(e),typeName(e.type)+(e.directed?' →':''))),h('td',{},h('b',{text:short(e.to)}),outMark(e.to)),h('td',{class:'st',text:e.statement}),
+        h('td',{},links(e.sources)||h('span',{class:'why',text:'нет'})));}),
+      rows.length?null:h('tr',{},h('td',{colspan:COLS.length,text:'Под фильтр не попала ни одна связь.'})))));
+  if(act&&/^(sort|row)-/.test(act)&&$(act))$(act).focus();
+}
+
+/* ---------- поиск компании ---------- */
+const CB={open:false,list:[],i:-1};
+const cbText=()=>S.sel&&S.sel.k==='node'?`${S.sel.id} — ${short(S.sel.id)}`:'';
+function cbShow(q){
+  q=q.trim().toLowerCase();const at=n=>[n.id,n.short,n.name].map(t=>t.toLowerCase()).reduce((a,t)=>Math.min(a,t.startsWith(q)?0:t.split(/\s+/).some(w=>w.startsWith(q))?1:t.includes(q)?2:9),9);
+  CB.list=q?ordered.map(n=>[n,at(n)]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]).map(x=>x[0]):ordered;CB.i=q&&CB.list.length?0:-1;CB.open=true;cbDraw();
+}
+function cbDraw(){
+  const inp=$('company-search'),l=$('company-list');l.hidden=!CB.open;inp.setAttribute('aria-expanded',CB.open);
+  if(!CB.open){inp.removeAttribute('aria-activedescendant');l.replaceChildren();return;}
+  l.replaceChildren(...(CB.list.length?CB.list.map((n,i)=>h('li',{role:'option',id:'opt-'+n.id,'aria-selected':i===CB.i?'true':'false',on:{click:()=>cbPick(n)}},isExt(n)?hexSvg():barsSvg(rank(n)),h('b',{text:n.id}),h('span',{text:n.short}),h('small',{text:isExt(n)?extLabel+(S.ext?'':', скрыта'):''}))):[h('li',{class:'none',role:'presentation',text:'Такой компании на карте нет'})]));
+  if(CB.i>=0){inp.setAttribute('aria-activedescendant','opt-'+CB.list[CB.i].id);l.children[CB.i].scrollIntoView({block:'nearest'});}else inp.removeAttribute('aria-activedescendant');
+}
+function cbClose(){CB.open=false;cbDraw();}
+function cbPick(n){cbClose();select({k:'node',id:n.id});$('company-search').value=cbText();if(window.matchMedia('(max-width:900px)').matches)$('company-search').blur();}
+{const inp=$('company-search');
+  inp.addEventListener('input',()=>cbShow(inp.value));
+  inp.addEventListener('focus',()=>inp.select());
+  inp.addEventListener('click',()=>{if(!CB.open)cbShow('');});
+  inp.addEventListener('blur',()=>{cbClose();inp.value=cbText();});
+  inp.addEventListener('keydown',ev=>{
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();if(!CB.open)return cbShow('');const n=CB.list.length;if(n){CB.i=(CB.i+(ev.key==='ArrowDown'?1:-1)+n+(CB.i<0&&ev.key==='ArrowUp'?1:0))%n;cbDraw();}}
+    else if(ev.key==='Enter'){if(CB.open&&CB.i>=0){ev.preventDefault();cbPick(CB.list[CB.i]);}else if(!inp.value.trim()&&S.sel)select(null);}
+    else if(ev.key==='Escape'&&CB.open){ev.stopPropagation();cbClose();inp.value=cbText();inp.select();}
+  });
+  $('company-list').addEventListener('mousedown',ev=>ev.preventDefault());}
+
+/* ---------- неизменная часть страницы ---------- */
+function statics(){
+  document.title=M.title;$('title').textContent=M.title;
+  $('dates').textContent=`Данные на ${date(M.written)} · у каждой связи есть ссылка на документ или публикацию`;
+  const top=own.map(n=>[n,degAll.get(n.id)]).sort((a,b)=>b[1]-a[1]),[t1,...rest]=top,inv=[...allPairs.values()].filter(es=>es.some(e=>e.type==='investor'));
+  const loop=inv.filter(es=>es.some(e=>e.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===e.from))),dx=extN.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]);
+  put($('facts'),{},[
+    h('div',{class:'fact'},h('div',{class:'big',text:`${linksN(E.length)}, ${comp(N.length)}`}),h('b',{text:own.length}),' в центре, между ними ',h('b',{text:linksN(ownE.length)}),
+      h('div',{class:'out',id:'fact-ext'},hexSvg(),h('span',{},'Вокруг: ',h('b',{text:comp(extN.length)}),`, ещё ${linksN(extE.length)}`))),
+    h('div',{class:'fact'},h('div',{class:'big',text:`${t1[0].short}: связь с ${t1[1]} из ${N.length-1}`}),'Далее ',h('b',{text:rest.filter(x=>x[1]>=rest[1][1]).map(x=>`${x[0].short} (${x[1]})`).join(', ')}),
+      h('div',{class:'out',id:'fact-top'},hexSvg(),h('span',{},'Вокруг: ',h('b',{text:dx.filter(x=>x[1]===dx[0][1]).map(x=>x[0].short).join(', ')}),`, связь с ${dx[0][1]} из ${own.length}`))),
+    h('div',{class:'fact'},h('div',{class:'big',text:`Вложения: ${inv.length} ${pl(inv.length,'пара','пары','пар')}`}),'В ',h('b',{text:loop.length}),' из них инвестор сам поставляет тому, в кого вложился'),
+    h('div',{class:'fact'},h('div',{class:'big',text:'Как читать'}),'Стрелка — от поставщика к покупателю или от инвестора к компании. Круг больше — связей больше')
+  ]);
+  const flip=(set,t)=>()=>{set().has(t)?set().delete(t):set().add(t);filtered();};
+  put($('f-type'),{},[...types.map(t=>h('button',{class:'btn chip '+tcls(t),type:'button',id:'type-'+t,on:{click:flip(()=>S.types,t)}},typeIcon(t),typeName(t),h('span',{class:'n'})))]);
+  if(extN.length)put($('ext-toggle'),{on:{click:()=>{S.ext=!S.ext;filtered();}}},[hexSvg(),'Компании вокруг',h('span',{class:'n',text:extN.length})]).hidden=false;
+  put($('tabs'),{},[['net','Сеть'],['matrix','Матрица'],['table','Таблица']].map(([v,t])=>h('button',{class:'btn',role:'tab',type:'button',id:'tab-'+v,'aria-controls':'view-'+v,text:t,on:{click:()=>{S.view=v;S.hover=null;tip(null);render();}}})));
+  put($('cols-group'),{},[h('span',{class:'cap',text:'Столбцы'}),h('span',{class:'seg'},[['own','центр'],['all','все компании']].map(([v,t])=>h('button',{class:'btn',type:'button',id:'cols-'+v,text:t,on:{click:()=>{S.cols=v;render();}}})))]);
+  put($('legend'),{},[
+    ...types.map(t=>h('span',{class:'tkey'},typeIcon(t),typeName(t))),
+    h('span',{class:'o'},s('svg',{width:14,height:14,'aria-hidden':'true'},s('circle',{class:'lg',cx:7,cy:7,r:6})),'центр'),
+    extN.length?h('span',{id:'legend-ext'},hexSvg(),'вокруг центра'):null,
+    h('span',{class:'o'},s('svg',{width:16,height:16,viewBox:'-8 -8 16 16','aria-hidden':'true'},types.map((t,i)=>s('circle',{class:tcls(t),r:6,fill:'none',stroke:'var(--c)','stroke-width':3,pathLength:100,'stroke-dasharray':'21 100','stroke-dashoffset':-25*i-2}))),'кольцо — доли видов связей'),
+    h('span',{class:'o'},lineSvg(2.4),h('span',{id:'legend-main'})),h('span',{class:'o',id:'legend-thin'},s('svg',{width:26,height:8,'aria-hidden':'true'},s('path',{stroke:'currentColor','stroke-width':1.3,fill:'none'})),h('span',{})),
+    h('span',{},barsSvg(0),'прямая связь с ИИ'),h('span',{},barsSvg(1),'косвенная')]);
+  const zb=(id,t,label,fn)=>h('button',{class:'btn',type:'button',id,'aria-label':label,title:label,text:t,on:{click:fn}});
+  put($('float'),{},[h('button',{class:'btn',type:'button',id:'unmove',hidden:true,text:'Вернуть узлы',title:'Вернуть перемещённые узлы на место',on:{click:unmove}}),
+    h('span',{id:'pan',role:'group','aria-label':'Сдвиг карты',hidden:true},zb('pan-left','←','Сдвинуть карту влево',()=>panBy(120,0)),zb('pan-up','↑','Сдвинуть карту вверх',()=>panBy(0,120)),zb('pan-down','↓','Сдвинуть карту вниз',()=>panBy(0,-120)),zb('pan-right','→','Сдвинуть карту вправо',()=>panBy(-120,0)))]);
+  put($('zoom'),{},[h('output',{id:'zoom-value',class:'num','aria-label':'Масштаб',text:'100%'}),
+    zb('zoom-out','−','Уменьшить',()=>zoomTo(V.k/1.4,null,null,true)),zb('zoom-in','+','Увеличить',()=>zoomTo(V.k*1.4,null,null,true)),zb('zoom-fit','Вписать','Вписать карту целиком',()=>zoomTo(1,null,null,true))]);
+  put($('notes'),{},M.notes.map(t=>h('li',{text:t})));
+  $('empty').append('Под фильтр не попала ни одна связь.',h('br'),h('button',{class:'btn',type:'button',id:'empty-reset',text:'Сбросить фильтры',on:{click:reset}}));
+}
+function reset(){
+  const view=S.view,layout=S.layout;Object.assign(S,fresh(),{view});$('table-search').value='';
+  if(MOVED[layout].size)unmove();if(NET)zoomTo(1);select(null);
+}
+function filtered(){
+  const x=S.sel;
+  if(x&&(!S.ext&&selIds(x).some(id=>isExt(byId.get(id)))||x.k==='edge'&&!vis(edgeById.get(x.id))))S.sel=S.at&&(S.ext||!selIds(S.at).some(id=>isExt(byId.get(id))))?S.at:null;if(!S.sel)S.at=null;
+  S.hover=null;S.was=null;tip(null);render();
+}
+function paintStage(){ // перерисовка (в том числе при смене размера) не должна терять фокус клавиатуры
+  const act=document.activeElement,id=$('net').contains(act)?act.id:null;
+  if(S.at)drawFocus();else{if(NET&&NET.focus)NET=null;drawNet();paintNet();}
+  tabStop();if(id&&$(id)&&document.activeElement!==$(id))refocus($(id));
+}
+let still=false;const refocus=el=>{still=true;el.focus({preventScroll:true});still=false;}; // вернуть фокус без подсказки
+// Сеть — одна остановка Tab: внутри стрелки ведут к ближайшему узлу по направлению
+let rove=null;
+function tabStop(id){
+  if(!NET||!NET.at)return;if(id)rove=id;const a=[...NET.at.values()],first=S.at&&NET.focus?selIds(S.at)[0]:rove&&NET.at.has(rove)?rove:(a.sort((p,q)=>p.x+p.y-q.x-q.y)[0]||{n:{}}).n.id;
+  const to=id||first;$('net').querySelectorAll('.node').forEach(g=>g.setAttribute('tabindex',g.dataset.n===to?0:-1));
+}
+function roam(id,d){
+  const p=NET.at.get(id);let best=null;NET.at.forEach((q,k)=>{if(k===id)return;const along=(q.x-p.x)*d[0]+(q.y-p.y)*d[1],side=Math.abs((q.x-p.x)*d[1]-(q.y-p.y)*d[0]);if(along<4)return;const c=along+side*2;if(!best||c<best.c)best={c,k};});
+  if(best){tabStop(best.k);$('node-'+best.k).focus({preventScroll:true});$('node-'+best.k).scrollIntoView({block:'nearest'});}
+}
+function resetState(){const d=fresh();$('reset').classList.toggle('idle',!(S.types.size<types.length||S.ext!==d.ext||S.fold!==d.fold||S.thin!==d.thin||S.cols!==d.cols||S.q||MOVED[S.layout].size));} // кнопка видна, когда есть что сбрасывать
+function render(){
+  const act=document.activeElement,inP=$('panel').contains(act);leftTop=$('panel').scrollTop;
+  foldState();
+  const le=liveE(),set=(id,v)=>{$(id).textContent=v;},press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+  types.forEach(t=>{press('type-'+t,S.types.has(t));$('type-'+t).querySelector('.n').textContent=le.filter(e=>e.type===t).length;});
+  const changed=types.length-S.types.size;resetState();
+  $('filters-toggle').textContent='Фильтры'+(changed?` · ${changed}`:'');
+  if(extN.length){press('ext-toggle',S.ext);$('fact-ext').hidden=!S.ext;}
+  const net=S.view==='net';
+  VIEWS.forEach(v=>{$('tab-'+v).setAttribute('aria-selected',S.view===v);$('tab-'+v).tabIndex=S.view===v?0:-1;$('view-'+v).hidden=S.view!==v;});
+  const over=net&&!S.at;$('back').hidden=$('details').hidden=!net||over;$('zoom').hidden=!net;$('cols-group').hidden=S.view!=='matrix'||!(S.ext&&extN.length);['own','all'].forEach(k=>press('cols-'+k,S.cols===k));
+  $('legend').querySelectorAll('.o').forEach(x=>{x.hidden=!over;});if($('legend-ext'))$('legend-ext').hidden=!S.ext;if($('fact-top'))$('fact-top').hidden=!S.ext;
+  if(document.activeElement!==$('company-search'))$('company-search').value=cbText();
+  if($('table-search').value!==S.q)$('table-search').value=S.q;
+  const {onE}=focusSets(S.sel),V1=le.filter(vis),sums=over?thinCount():0,shown=over?V1.filter(e=>drawn(e,onE)).length+sums:net?focusShown().length:S.view==='matrix'?mxShown(V1).length:V1.length;
+  markHint();$('status').replaceChildren(`Показано связей: ${shown} из ${le.length}`,'',S.sel?h('span',{class:'sr',text:'. Выбрано: '+selIds(S.sel).map(short).join(' и ')}):'');
+  {const rest=S.ext&&extN.length>0;$('fold').hidden=!over||!foldable;$('fold').textContent='Все линии центра';$('fold').title='Показать жирными линиями все пары центра, а не только пары с двумя и более связями';press('fold',!foldOn);
+    $('all').hidden=!rest||S.view==='table'||S.view==='matrix'&&V1.length===shown;$('all').textContent=S.view==='matrix'?`Ещё ${V1.length-shown}: вокруг, между собой`:'Все в матрице';}
+  const thin=over&&(foldOn||S.ext&&extN.length>0),full=S.thin==='full';$('thin').hidden=!thin;$('thin').textContent='Тонкие линии';press('thin',full);$('hint').hidden=!over;
+  $('legend-main').textContent=foldOn?'две связи и больше':'связи центра';if(!thin)$('legend-thin').hidden=true;$('legend-thin').querySelector('path').setAttribute('d',full?'M1,4H25':'M1,4H8M18,4H25');$('legend-thin').lastChild.textContent=(full?'тонкие — ':'штрихи — ')+(foldOn?'остальные пары':'связи с компаниями вокруг');
+  $('empty').hidden=le.some(vis);
+  if(net){paintStage();$('unmove').hidden=!over||!MOVED[S.layout].size;}else if(S.view==='matrix')matrix();else table();
+  panel();writeHash();
+  if(act&&act!==document.body&&(!document.contains(act)||!act.getClientRects().length||getComputedStyle(act).visibility==='hidden')){ // нажатая кнопка исчезла: фокус — на осмысленное место, а не в начало страницы
+    const vis1=id=>{const el=id&&$(id);return el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'?el:null;},to=vis1(act.id)||(S.was?vis1('node-'+S.was):null)||{reset:phone()?$('tab-'+S.view):$('company-search'),all:$('tab-'+S.view)}[act.id]||(inP?$('panel'):$('tab-'+S.view));refocus(to);}
+}
+
+/* ---------- события ---------- */
+statics();readHash();render();
+if(S.view==='table'){const el=document.querySelector('.lt tr.sel');if(el)$('table').scrollTop=el.offsetTop-60;}else bring();
+const net=$('net');
+const hit=t=>{const n=t.closest&&t.closest('.node');if(n)return{k:'node',id:n.dataset.n};const e=t.closest&&t.closest('.edge');if(e)return{k:'edge',id:e.dataset.e};const p=t.closest&&t.closest('.trunk,.th');return p?{k:'pair',id:p.dataset.p,near:true}:null;};
+const same=(a,b)=>a===b||(a&&b&&a.k===b.k&&a.id===b.id);
+let drag=null,mute=false;
+net.addEventListener('pointerdown',ev=>{mute=false;if(ev.pointerType==='touch'||ev.button!==0||!NET)return;const f=hit(ev.target);drag={x:ev.clientX,y:ev.clientY,p:f&&f.k==='node'&&!NET.at.get(f.id).fixed?NET.at.get(f.id):null,on:false,vx:V.x,vy:V.y};if(drag.p){drag.px=drag.p.x;drag.py=drag.p.y;}});
+net.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch')return;
+  if(drag){const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!(ev.buttons&1)){endDrag();}
+    else{if(!drag.on&&hyp(dx,dy)>4&&(drag.p||V.k>1)){drag.on=true;S.hover=null;tip(null);net.classList.add('drag');try{net.setPointerCapture(ev.pointerId);}catch(e){}if(!drag.p)world.classList.remove('glide');paintNet();}
+      if(drag.on){if(drag.p)moveNode(drag.p,drag.px+dx/V.k,drag.py+dy/V.k);else{V.x=drag.vx+dx;V.y=drag.vy+dy;applyV();}return;}}
+  }
+  const f=hit(ev.target);if(!same(f,S.hover)){S.hover=f;paintNet();}
+  f?tip(f.k+f.id,()=>tipFor(f),ev.clientX,ev.clientY,f.k==='node'?bodyBox(ev.target.closest('.node')):null):tip(null);});
+function endDrag(){if(drag&&drag.on){mute=true;net.classList.remove('drag');}drag=null;}
+net.addEventListener('pointerup',endDrag);net.addEventListener('pointercancel',endDrag);
+net.addEventListener('pointerleave',()=>{if(drag&&drag.on)return;S.hover=null;tip(null);paintNet();});
+const mark=id=>{const a=S.mark||(S.sel&&S.sel.k==='node'?S.sel.id:null);if(a&&a!==id)return pickPair(a,id);S.mark=a?null:id;markHint();paintNet();}; // Shift: сначала первая компания, потом вторая
+net.addEventListener('click',ev=>{if(mute){mute=false;return;}const f=hit(ev.target);
+  if(f&&f.k==='node'&&ev.shiftKey)return mark(f.id);
+  if(!f)return !S.at&&S.sel&&select(null);
+  f.k==='edge'&&S.at&&S.sel.k==='edge'&&S.sel.id===f.id?select(S.at):pick(f.k,f.id);});
+net.addEventListener('wheel',ev=>{if(!(ev.ctrlKey||ev.metaKey)||!NET)return;ev.preventDefault();const b=net.getBoundingClientRect(),d=ev.deltaY*(ev.deltaMode===1?16:1);zoomTo(V.k*Math.exp(-clamp(d,-60,60)*.006),ev.clientX-b.left,ev.clientY-b.top);},{passive:false});
+let pinch=null;const two=ev=>{const b=net.getBoundingClientRect(),[a,c]=ev.touches;return{d:hyp(a.clientX-c.clientX,a.clientY-c.clientY)||1,x:(a.clientX+c.clientX)/2-b.left,y:(a.clientY+c.clientY)/2-b.top};};
+net.addEventListener('touchstart',ev=>{pinch=ev.touches.length===2?two(ev):null;},{passive:true});
+net.addEventListener('touchmove',ev=>{if(!pinch||ev.touches.length!==2)return;ev.preventDefault();const n=two(ev),b=net.getBoundingClientRect();V.x+=n.x-pinch.x;V.y+=n.y-pinch.y;zoomTo(V.k*n.d/pinch.d,n.x,n.y);pinch=n;mute=true;},{passive:false});
+net.addEventListener('touchend',ev=>{if(ev.touches.length<2)pinch=null;});
+const ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+net.addEventListener('keydown',ev=>{const f=hit(ev.target),d=ARROWS[ev.key];if(!f||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.shiftKey?mark(f.id):pick(f.k,f.id);}
+  else if(d&&ev.shiftKey){ev.preventDefault();tip(null);const p=NET.at.get(f.id);if(!p.fixed)moveNode(p,p.x+d[0]*12,p.y+d[1]*12);}
+  else if(d&&f.k==='node'){ev.preventDefault();tip(null);roam(f.id,d);}
+  else if(ev.key==='+'||ev.key==='='){zoomTo(V.k*1.4,null,null,true);reveal([f.id]);}else if(ev.key==='-')zoomTo(V.k/1.4,null,null,true);else if(ev.key==='0')zoomTo(1,null,null,true);});
+net.addEventListener('focusin',ev=>{const f=hit(ev.target);if(f&&f.k==='node')tabStop(f.id);if(f&&!still&&ev.target.matches(':focus-visible')){net.scrollTop=net.scrollLeft=0;reveal([f.id]);const b=bodyBox(ev.target);b.now=true;tip(f.k+f.id,()=>tipFor(f),0,0,b);}});
+net.addEventListener('focusout',()=>tip(null));
+$('tabs').addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;const t=[...$('tabs').children],n=t[(t.indexOf(ev.target)+d+t.length)%t.length];n.click();n.focus();});
+document.addEventListener('keydown',ev=>{
+  const typing=ev.target.closest&&ev.target.closest('input,select,textarea');
+  if(!typing&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&(ev.key==='/'||ev.code==='Slash'&&!ev.shiftKey)){ev.preventDefault();$('company-search').focus();cbShow('');return;}
+  if(ev.key!=='Escape')return;tip(null);if(typing&&ev.target.id!=='company-search')return;if(S.mark){S.mark=null;markHint();paintNet();}if(S.sel)stepBack();});
+$('reset').addEventListener('click',reset);
+$('fold').addEventListener('click',()=>{S.fold=!S.fold;render();});
+$('thin').addEventListener('click',()=>{S.thin=S.thin==='full'?'stub':'full';S.hover=null;render();});
+$('all').addEventListener('click',()=>{S.view='matrix';S.cols='all';S.hover=null;tip(null);render();});
+$('back').addEventListener('click',()=>select(null));
+$('details').addEventListener('click',()=>$('panel').scrollIntoView());
+$('filters-toggle').addEventListener('click',()=>{const o=$('toolbar').classList.toggle('open');$('filters-toggle').setAttribute('aria-expanded',o);});
+$('skip').addEventListener('click',ev=>{ev.preventDefault();$('stage').scrollIntoView();$('stage').focus();});
+$('table-search').addEventListener('input',ev=>{S.q=ev.target.value;table();resetState();writeHash();});
+// «Назад» и «Вперёд» браузера, ручная правка адреса: popstate и hashchange приходят оба, второй раз не рисуем
+function follow(ev){
+  if(location.hash===seen)return;const top=ev.state&&ev.state.top||0,from=S.at&&S.view==='net'?selIds(S.at)[0]:null;if(!readHash())return;
+  V.k=1;V.x=V.y=0;S.hover=S.mark=null;S.was=S.at?null:from;tip(null);navAt=navKey();render();$('panel').scrollTop=top;bring();
+}
+window.addEventListener('popstate',follow);window.addEventListener('hashchange',follow);
+let timer=0;new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{if(S.view==='net')paintStage();},80);}).observe(net);
+})();
+</script>
+</body>
+</html>
