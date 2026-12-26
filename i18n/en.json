@@ -689,10 +689,6 @@
    "{credit:'finances',acquisition:'acquires'}"
   ],
   [
-   "{supplier:'Поставка',investor:'Вложение',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'}",
-   "{supplier:'Supply',investor:'Investment',credit:'Credit or guarantee',acquisition:'Acquisition',partner:'Partnership',competitor:'Competition'}"
-  ],
-  [
    "['credit','Финансирует',",
    "['credit','Finances',"
   ],
@@ -751,6 +747,34 @@
   [
    "'Показать всех'",
    "'Show all companies'"
+  ],
+  [
+   "{supplier:'Поставка',compute:'Аренда мощностей',investor:'Вложение',vendor:'Вложение поставщика',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'}",
+   "{supplier:'Supply',compute:'Compute rental',investor:'Investment',vendor:'Supplier investment',credit:'Credit or guarantee',acquisition:'Acquisition',partner:'Partnership',competitor:'Competition'}"
+  ],
+  [
+   "['compute','Сдаёт мощности',",
+   "['compute','Provides compute',"
+  ],
+  [
+   "['compute','Арендует у',",
+   "['compute','Rents compute',"
+  ],
+  [
+   "['vendor','Вложилась, поставляет',",
+   "['vendor','Invests, supplies',"
+  ],
+  [
+   "['vendor','Её инвесторы и поставщики',",
+   "['vendor','Investor-suppliers',"
+  ],
+  [
+   "compute:['Сдаёт мощности','Арендует мощности у']",
+   "compute:['Provides compute to','Rents compute from']"
+  ],
+  [
+   "vendor:['Вложилась и поставляет','Инвесторы, которые ей поставляют']",
+   "vendor:['Invested in and supplies','Investors that also supply it']"
   ]
  ],
  "text": {
@@ -1088,14 +1112,11 @@
   "Cognizant называет Microsoft партнёром, 18.12.2025 объявила с ней о многолетнем стратегическом партнёрстве и купила поставщика услуг Azure 3Cloud": "Cognizant calls Microsoft a partner, announced a multi-year strategic partnership with it on 18 December 2025, and bought the Azure services provider 3Cloud",
   "Cognizant 10-K за 2025 год": "Cognizant 10-K for 2025",
   "Релиз Cognizant и Microsoft, 18.12.2025": "Cognizant and Microsoft release, 18 December 2025",
-  "Amazon поставляет NVIDIA": "Amazon supplies NVIDIA",
   "NVIDIA заключила с AWS новое соглашение об облачных услугах": "NVIDIA signed a new cloud services agreement with AWS",
   "Amazon вложилась в Marvell": "Amazon invested in Marvell",
   "В отчёте Amazon о позициях на 30.09.2026 есть 396 352 акции Marvell; структура Amazon также получила варрант на акции Marvell, права по которому появляются по мере закупок AWS": "Amazon's report of holdings as of 30 September 2026 lists 396,352 Marvell shares; an Amazon entity also received a warrant for Marvell shares that vests as AWS makes purchases",
   "Amazon 13F-HR, позиции на 30.09.2026": "Amazon 13F-HR, holdings as of 30 September 2026",
-  "Amazon поставляет Marvell": "Amazon supplies Marvell",
   "По тому же соглашению Marvell использует облако AWS для проектирования чипов": "Under the same agreement, Marvell uses the AWS cloud for chip design",
-  "Amazon поставляет Autodesk": "Amazon supplies Autodesk",
   "Для части облачных продуктов Autodesk использует арендованные площадки и всё больше AWS; 03.06.2026 компании подписали соглашение о стратегическом сотрудничестве": "For some of its cloud products Autodesk uses leased facilities and, increasingly, AWS; on 3 June 2026 the companies signed a strategic collaboration agreement",
   "Релиз Autodesk от 03.06.2026 (копия PR Newswire на Finviz) (вторичный источник)": "Autodesk release of 3 June 2026 (PR Newswire copy on Finviz) (secondary source)",
   "Cognizant называет Amazon Web Services в числе партнёров": "Cognizant names Amazon Web Services among its partners",
@@ -1137,11 +1158,9 @@
   "Релиз Micron от 22.06.2026, копия на Finviz (вторичный источник)": "Micron release of 22 June 2026, copy on Finviz (secondary source)",
   "Micron вложилась в Anthropic": "Micron invested in Anthropic",
   "Micron купила акции Anthropic примерно на USD 1,0 млрд в частном размещении, закрытом 20.11.2026; раньше она объявила об участии в раунде Series H": "Micron bought about USD 1.0 billion of Anthropic shares in a private placement that closed on 20 November 2026; it had earlier announced its participation in the Series H round",
-  "Microsoft поставляет Anthropic": "Microsoft supplies Anthropic",
   "Anthropic обязалась потратить на мощности Microsoft от USD 47,2 до 49,2 млрд с ноября 2026 по июнь 2033 года": "Anthropic committed to spend USD 47.2 to 49.2 billion on Microsoft capacity from November 2026 to June 2033",
   "Microsoft вложилась в Anthropic": "Microsoft invested in Anthropic",
   "Microsoft купила акции Anthropic примерно на USD 1,0 млрд в размещении, закрытом 20.11.2026; в ноябре 2025 года она обязалась вложить до USD 5 млрд, часть этих денег вошла в раунд Series G": "Microsoft bought about USD 1.0 billion of Anthropic shares in the placement that closed on 20 November 2026; in November 2025 it had committed to invest up to USD 5 billion, and part of that money went into the Series G round",
-  "Amazon поставляет Anthropic": "Amazon supplies Anthropic",
   "Anthropic обязалась потратить у Amazon не менее USD 110,0 млрд с мая 2026 по апрель 2036 года; в релизе Amazon назван доступ до 5 ГВт на чипах Trainium": "Anthropic committed to spend at least USD 110.0 billion with Amazon from May 2026 to April 2036; Amazon's release mentions access to up to 5 GW on Trainium chips",
   "Amazon вложилась в Anthropic": "Amazon invested in Anthropic",
   "Во втором квартале 2026 года Amazon вложила по USD 5,0 млрд в акции Anthropic серий G и H, а в 2023–2025 годах — USD 8,0 млрд в её конвертируемые ноты. Остаток линии финансирования — до USD 15,0 млрд, деньги открываются по мере ввода мощностей": "In the second quarter of 2026 Amazon invested USD 5.0 billion each in Anthropic's Series G and Series H shares, and in 2023–2025 it invested USD 8.0 billion in its convertible notes. Up to USD 15.0 billion remains in the funding line, with money released as capacity comes online",
@@ -1182,12 +1201,10 @@
   "Broadcom поставляет OpenAI": "Broadcom supplies OpenAI",
   "Broadcom вместе с OpenAI разработала ускоритель Jalapeño, первое развёртывание намечено до конца 2026 года; общий план от октября 2025 года — 10 ГВт до конца 2029 года": "Broadcom and OpenAI jointly developed the Jalapeño accelerator, with the first deployment planned by the end of 2026; the overall plan from October 2025 is 10 GW by the end of 2029",
   "Релиз OpenAI и Broadcom от 13.10.2025": "OpenAI and Broadcom release of 13 October 2025",
-  "Microsoft поставляет OpenAI": "Microsoft supplies OpenAI",
   "За квартал до 30.09.2026 Microsoft получила от OpenAI USD 10,0 млрд выручки, включая отчисления с выручки OpenAI; с 27.04.2026 OpenAI может обслуживать клиентов через любое облако": "In the quarter to 30 September 2026 Microsoft received USD 10.0 billion of revenue from OpenAI, including OpenAI's revenue-share payments; since 27 April 2026 OpenAI can serve customers through any cloud",
   "Microsoft о новой фазе партнёрства с OpenAI, 27.04.2026": "Microsoft on the next phase of its partnership with OpenAI, 27 April 2026",
   "Microsoft вложилась в OpenAI": "Microsoft invested in OpenAI",
   "Microsoft учитывает по методу долевого участия вложение в OpenAI, равное примерно 24% капитала с учётом конвертации": "Microsoft uses the equity method to account for its investment in OpenAI, equal to about 24% of the capital on an as-converted basis",
-  "Amazon поставляет OpenAI": "Amazon supplies OpenAI",
   "Соглашение OpenAI с AWS на USD 38,0 млрд в начале 2026 года расширено на USD 100,0 млрд на восемь лет; Amazon сообщает об обязательстве OpenAI потреблять около 2 ГВт на чипах Trainium": "OpenAI's USD 38.0 billion agreement with AWS was expanded in early 2026 by USD 100.0 billion over eight years; Amazon reports a commitment by OpenAI to consume about 2 GW on Trainium chips",
   "Amazon вложилась в OpenAI": "Amazon invested in OpenAI",
   "Вложение Amazon в привилегированные акции OpenAI на 30.09.2026 составляет USD 50,0 млрд": "Amazon's investment in OpenAI preferred stock was USD 50.0 billion as of 30 September 2026",
@@ -1214,18 +1231,15 @@
   "Блог Google о чипе Tensor G5": "Google blog on the Tensor G5 chip",
   "TSMC вложилась в Anthropic": "TSMC invested in Anthropic",
   "TSMC Partners купила акции Anthropic примерно на USD 500 млн в частном размещении, закрытом 20.11.2026": "TSMC Partners bought about USD 500 million of Anthropic shares in a private placement that closed on 20 November 2026",
-  "Google поставляет Anthropic": "Google supplies Anthropic",
   "Anthropic обязалась потратить на облако Google не менее примерно USD 121,3 млрд с апреля 2026 по июль 2033 года; ещё она обязалась получить TPU в 2028–2031 годах, по её оценке на USD 125–150 млрд": "Anthropic committed to spend at least about USD 121.3 billion on Google's cloud from April 2026 to July 2033; it also committed to take TPUs in 2028–2031, worth USD 125–150 billion by its own estimate",
   "Google вложилась в Anthropic": "Google invested in Anthropic",
   "В 2026 году Google вложила в акции Anthropic около USD 30 млрд: по USD 10,0 млрд в марте, мае и ноябре. По соглашению от марта 2026 года остаётся до USD 10,0 млрд финансирования": "In 2026 Google invested about USD 30 billion in Anthropic shares: USD 10.0 billion each in March, May and November. Up to USD 10.0 billion of funding remains under the March 2026 agreement",
   "Anthropic называет Alphabet одним из двух главных конкурентов среди разработчиков передовых моделей": "Anthropic names Alphabet as one of its two main competitors among frontier model developers",
   "Anthropic называет OpenAI одним из двух главных конкурентов среди разработчиков передовых моделей": "Anthropic names OpenAI as one of its two main competitors among frontier model developers",
-  "Oracle поставляет Google": "Oracle supplies Google",
   "В квартале до 30.11.2026 Oracle подписала с Google, Meta и другими клиентами контракты на облачную инфраструктуру на USD 42 млрд; часть Google не раскрыта": "In the quarter to 30 November 2026 Oracle signed USD 42 billion of cloud infrastructure contracts with Google, Meta and other customers; Google's share is not disclosed",
   "30.07.2026 Oracle и Google Cloud расширили партнёрство: модели Gemini появятся в корпоративных приложениях Oracle": "On 30 July 2026 Oracle and Google Cloud expanded their partnership: Gemini models will appear in Oracle's enterprise applications",
   "Релиз Oracle и Google Cloud от 30.07.2026": "Oracle and Google Cloud release of 30 July 2026",
   "Oracle называет Alphabet среди прямых конкурентов": "Oracle names Alphabet among its direct competitors",
-  "Oracle поставляет OpenAI": "Oracle supplies OpenAI",
   "OpenAI о соглашении с Oracle, 22.07.2025": "OpenAI on its agreement with Oracle, 22 July 2025",
   "OpenAI о доступе через Oracle, обновление 07.08.2026": "OpenAI on access through Oracle, updated 7 August 2026",
   "OpenAI о пяти новых площадках Stargate, 23.09.2025": "OpenAI on five new Stargate sites, 23 September 2025",
@@ -1263,11 +1277,8 @@
   "Broadcom поставляет Meta": "Broadcom supplies Meta",
   "14.04.2026 Meta объявила о расширении партнёрства с Broadcom: они вместе разрабатывают несколько поколений ИИ-чипов MTIA, первое обязательство — более 1 ГВт": "On 14 April 2026 Meta announced an expanded partnership with Broadcom: they are jointly developing several generations of MTIA AI chips, and the first commitment is more than 1 GW",
   "Meta о партнёрстве с Broadcom, 14.04.2026": "Meta on its partnership with Broadcom, 14 April 2026",
-  "Amazon поставляет Meta": "Amazon supplies Meta",
   "Meta подписала соглашение с AWS о десятках миллионов ядер Graviton для задач ИИ-агентов; сумма не раскрыта": "Meta signed an agreement with AWS for tens of millions of Graviton cores for AI agent workloads; the value is not disclosed",
-  "Oracle поставляет Meta": "Oracle supplies Meta",
   "В квартале до 30.11.2026 Oracle подписала с Meta, Google и другими клиентами контракты на облачную инфраструктуру на USD 42 млрд; часть Meta не раскрыта": "In the quarter to 30 November 2026 Oracle signed USD 42 billion of cloud infrastructure contracts with Meta, Google and other customers; Meta's share is not disclosed",
-  "Google поставляет Meta": "Google supplies Meta",
   "По сообщениям прессы, Meta договорилась об облаке Google более чем на USD 10 млрд за шесть лет (август 2025) и об аренде TPU на несколько миллиардов долларов (февраль 2026); в декабре 2026 года шли переговоры ещё о двух сделках. Стороны этого в проверенных документах не подтвердили": "According to press reports, Meta agreed to use Google's cloud for more than USD 10 billion over six years (August 2025) and to rent TPUs for several billion dollars (February 2026); in December 2026 two more deals were under negotiation. The parties have not confirmed this in the documents checked",
   "SiliconANGLE, 26.02.2026 (вторичный источник)": "SiliconANGLE, 26 February 2026 (secondary source)",
   "SiliconANGLE, 22.08.2025 (вторичный источник)": "SiliconANGLE, 22 August 2025 (secondary source)",
@@ -1282,19 +1293,15 @@
   "NVIDIA вложилась в CoreWeave": "NVIDIA invested in CoreWeave",
   "В январе 2026 года NVIDIA купила акции CoreWeave на USD 2 млрд в частном размещении": "In January 2026 NVIDIA bought USD 2 billion of CoreWeave shares in a private placement",
   "CoreWeave 10-K за 2025 год": "CoreWeave 10-K for 2025",
-  "CoreWeave поставляет Microsoft": "CoreWeave supplies Microsoft",
   "Microsoft дала около 67% выручки CoreWeave за 2025 год и остаётся значимым клиентом; в III квартале 2026 года два крупнейших клиента дали 30% и 24%, отчёт их здесь не называет": "Microsoft gave about 67% of CoreWeave's 2025 revenue and remains a significant customer; in Q3 2026 the two largest customers gave 30% and 24%, and the report does not name them here",
   "CoreWeave 10-Q за III квартал 2026 года": "CoreWeave 10-Q for Q3 2026",
   "CoreWeave называет Amazon среди главных конкурентов в облачных вычислениях": "CoreWeave names Amazon among its main competitors in cloud computing",
-  "CoreWeave поставляет OpenAI": "CoreWeave supplies OpenAI",
   "Договоры OpenAI с CoreWeave на 25.09.2025 — до USD 22,4 млрд, в том числе заказ сентября 2025 года до USD 6,5 млрд по май 2031 года": "OpenAI's contracts with CoreWeave as of 25 September 2025 total up to USD 22.4 billion, including a September 2025 order of up to USD 6.5 billion running to May 2031",
   "CoreWeave о расширении соглашения с OpenAI, 25.09.2025": "CoreWeave on its expanded agreement with OpenAI, 25 September 2025",
-  "CoreWeave поставляет Anthropic": "CoreWeave supplies Anthropic",
   "10.04.2026 CoreWeave объявила о многолетнем соглашении: Anthropic будет запускать на её облаке рабочие нагрузки Claude, мощности вводятся с 2026 года; сумма не раскрыта": "On 10 April 2026 CoreWeave announced a multi-year agreement: Anthropic will run Claude workloads on its cloud, with capacity coming online from 2026; the value is not disclosed",
   "Релиз CoreWeave о соглашении с Anthropic, 10.04.2026": "CoreWeave release on its agreement with Anthropic, 10 April 2026",
   "CoreWeave называет Oracle среди главных конкурентов в облачных вычислениях": "CoreWeave names Oracle among its main competitors in cloud computing",
   "CoreWeave называет Google среди главных конкурентов в облачных вычислениях": "CoreWeave names Google among its main competitors in cloud computing",
-  "CoreWeave поставляет Meta": "CoreWeave supplies Meta",
   "Meta обязалась заплатить CoreWeave до USD 14,2 млрд по декабрь 2031 года (заказ сентября 2025) и до USD 21,0 млрд по декабрь 2032 года (заказ марта 2026)": "Meta committed to pay CoreWeave up to USD 14.2 billion through December 2031 (September 2025 order) and up to USD 21.0 billion through December 2032 (March 2026 order)",
   "Релиз CoreWeave о соглашении с Meta, 09.04.2026": "CoreWeave release on its agreement with Meta, 9 April 2026",
   "AMD поставляет CoreWeave": "AMD supplies CoreWeave",
@@ -1399,15 +1406,12 @@
   "Cisco о Claude Mythos в AI Defense, 10.11.2026": "Cisco on Claude Mythos in AI Defense, 10 November 2026",
   "По сообщению OpenAI от 27.05.2026, Cisco широко развернула Codex в разработке и помогала доводить его до корпоративного уровня": "According to OpenAI on 27 May 2026, Cisco has deployed Codex widely in development and helped bring it up to enterprise level",
   "OpenAI о работе с Cisco, 27.05.2026": "OpenAI on its work with Cisco, 27 May 2026",
-  "Alphabet поставляет OpenAI": "Alphabet supplies OpenAI",
   "OpenAI 31.03.2026 назвала Google Cloud среди своих поставщиков облака; сумма и объём не раскрыты": "On 31 March 2026 OpenAI named Google Cloud among its cloud providers; the value and volume are not disclosed",
   "29.07.2026 AWS объявила об общей доступности прямого соединения AWS Interconnect с Oracle Cloud Infrastructure (сначала в регионе N. Virginia)": "On 29 July 2026 AWS announced general availability of a direct AWS Interconnect link to Oracle Cloud Infrastructure (first in the N. Virginia region)",
   "AWS, объявление об общей доступности соединения с OCI, 29.07.2026": "AWS, general availability of the link to OCI, 29 July 2026",
   "По блогу Microsoft Azure (обновлён 17.11.2026), соединение Azure Multicloud Interconnect с Google Cloud доступно в предварительной версии": "According to the Microsoft Azure blog (updated 17 November 2026), the Azure Multicloud Interconnect link to Google Cloud is available in preview",
-  "CoreWeave поставляет NVIDIA": "CoreWeave supplies NVIDIA",
   "По заказу от 09.09.2025 на USD 6,3 млрд NVIDIA обязана выкупать непроданные мощности CoreWeave по 13.04.2032 при соблюдении условий поставки": "Under a USD 6.3 billion order of 9 September 2025, NVIDIA must buy CoreWeave's unsold capacity through 13 April 2032, provided delivery conditions are met",
   "CoreWeave 8-K от 15.09.2025": "CoreWeave 8-K of 15 September 2025",
-  "Oracle поставляет NVIDIA": "Oracle supplies NVIDIA",
   "10.12.2025 Oracle сообщила, что остаток обязательств клиентов вырос за квартал на USD 68 млрд за счёт новых обязательств Meta, NVIDIA и других; доля NVIDIA не раскрыта": "On 10 December 2025 Oracle reported that its remaining customer commitments grew by USD 68 billion in the quarter on new commitments from Meta, NVIDIA and others; NVIDIA's share is not disclosed",
   "Oracle, релиз за II квартал финансового 2026 года, 10.12.2025": "Oracle, release for Q2 of fiscal 2026, 10 December 2025",
   "Samsung, релиз о расширении сотрудничества с Broadcom, 25.07.2026": "Samsung, release on expanded cooperation with Broadcom, 25 July 2026",
@@ -1445,8 +1449,6 @@
   "NVIDIA поставляет Nebius": "NVIDIA supplies Nebius",
   "Nebius в 20-F за 2025 год пишет, что полагается на NVIDIA в поставке графических процессоров; партнёрство от 11.03.2026 предусматривает более 5 ГВт систем NVIDIA к концу 2030 года (цель, не твёрдый заказ)": "In its 20-F for 2025 Nebius writes that it relies on NVIDIA for graphics processors; the partnership of 11 March 2026 envisages more than 5 GW of NVIDIA systems by the end of 2030 (a goal, not a firm order)",
   "Nebius и NVIDIA, релиз 11.03.2026 (6-K, Ex. 99.1)": "Nebius and NVIDIA, release of 11 March 2026 (6-K, Ex. 99.1)",
-  "Nebius поставляет Microsoft": "Nebius supplies Microsoft",
-  "Nebius поставляет Meta": "Nebius supplies Meta",
   "Соглашение с Meta от 13.03.2026 с общей стоимостью до примерно USD 27 млрд, заказы на пять лет; поставка части мощностей — с первой половины 2027 года": "An agreement with Meta of 13 March 2026 has a total value of up to about USD 27 billion, with five-year orders; part of the capacity is to be delivered from the first half of 2027",
   "Nebius, релиз о соглашении с Meta, 16.03.2026 (6-K, Ex. 99.1)": "Nebius, release on its agreement with Meta, 16 March 2026 (6-K, Ex. 99.1)",
   "SoftBank вложилась в OpenAI": "SoftBank invested in OpenAI",
@@ -1687,6 +1689,30 @@
   "25.02.2025 Broadcom сообщила, что вместе с Micron успешно проверила совместимость своих коммутатора и ретаймера PCIe Gen 6 с накопителем Micron; о поставках или договоре не сообщалось": "On 25 February 2025 Broadcom said that, together with Micron, it had successfully tested its PCIe Gen 6 switch and retimer for compatibility with a Micron storage drive; no supply or contract was reported",
   "Broadcom, релиз о PCIe Gen 6 от 25.02.2025": "Broadcom release on PCIe Gen 6, 25 February 2025",
   "21.03.2023 NVIDIA сообщила, что ASML работает с ней над GPU и библиотекой cuLitho и планирует добавить поддержку GPU во все свои программы вычислительной литографии; выполнение этого плана документами не подтверждено": "On 21 March 2023 NVIDIA said that ASML was working with it on GPUs and the cuLitho library and planned to add GPU support to all of its computational lithography software; no document confirms that this plan was carried out",
-  "Релиз NVIDIA о cuLitho от 21.03.2023": "NVIDIA release on cuLitho, 21 March 2023"
+  "Релиз NVIDIA о cuLitho от 21.03.2023": "NVIDIA release on cuLitho, 21 March 2023",
+  "сдаёт мощности": "provides compute",
+  "вложилась и поставляет": "invested & supplies",
+  "Amazon сдаёт мощности NVIDIA": "Amazon provides compute to NVIDIA",
+  "Amazon сдаёт мощности Marvell": "Amazon provides compute to Marvell",
+  "Amazon сдаёт мощности Autodesk": "Amazon provides compute to Autodesk",
+  "Microsoft сдаёт мощности Anthropic": "Microsoft provides compute to Anthropic",
+  "Amazon сдаёт мощности Anthropic": "Amazon provides compute to Anthropic",
+  "Microsoft сдаёт мощности OpenAI": "Microsoft provides compute to OpenAI",
+  "Amazon сдаёт мощности OpenAI": "Amazon provides compute to OpenAI",
+  "Google сдаёт мощности Anthropic": "Google provides compute to Anthropic",
+  "Oracle сдаёт мощности Google": "Oracle provides compute to Google",
+  "Oracle сдаёт мощности OpenAI": "Oracle provides compute to OpenAI",
+  "Amazon сдаёт мощности Meta": "Amazon provides compute to Meta",
+  "Oracle сдаёт мощности Meta": "Oracle provides compute to Meta",
+  "Google сдаёт мощности Meta": "Google provides compute to Meta",
+  "CoreWeave сдаёт мощности Microsoft": "CoreWeave provides compute to Microsoft",
+  "CoreWeave сдаёт мощности OpenAI": "CoreWeave provides compute to OpenAI",
+  "CoreWeave сдаёт мощности Anthropic": "CoreWeave provides compute to Anthropic",
+  "CoreWeave сдаёт мощности Meta": "CoreWeave provides compute to Meta",
+  "Alphabet сдаёт мощности OpenAI": "Alphabet provides compute to OpenAI",
+  "CoreWeave сдаёт мощности NVIDIA": "CoreWeave provides compute to NVIDIA",
+  "Oracle сдаёт мощности NVIDIA": "Oracle provides compute to NVIDIA",
+  "Nebius сдаёт мощности Microsoft": "Nebius provides compute to Microsoft",
+  "Nebius сдаёт мощности Meta": "Nebius provides compute to Meta"
  }
 }

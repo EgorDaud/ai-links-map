@@ -11,7 +11,7 @@
   --page:#f4f6f8; --surface:#ffffff; --sunken:#eef1f5; --zone:#f7f9fb; --line:#dde3ea; --line-2:#c3ccd7;
   --ink:#17202b; --ink-2:#4c5a6b; --ink-3:#5f6c7c;
   --accent:#1e40af; --accent-soft:#e6ecfa; --on-accent:#ffffff;
-  --supplier:#c56c06; --competitor:#9e0148; --partner:#009090; --investor:#5e45cd; --credit:#3783f0; --acquisition:#706500; --neutral:#7d8998;
+  --supplier:#c56c06; --competitor:#9e0148; --partner:#009090; --investor:#5e45cd; --compute:#185383; --vendor:#eb4db6; --credit:#3783f0; --acquisition:#706500; --neutral:#7d8998;
   --rank1:#1e3f9e; --rank1-ink:#ffffff; --rank2:#3f66bd; --rank2-ink:#ffffff; --rank3:#7090d6; --rank3-ink:#0b1833;
   --shadow:0 6px 20px rgba(23,32,43,.16);
 }
@@ -21,7 +21,7 @@
     --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
     --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
     --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
-    --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
+    --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --compute:#37a1f9; --vendor:#cb49cb; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
     --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
     --shadow:0 8px 24px rgba(0,0,0,.55);
   }
@@ -32,7 +32,7 @@
   --page:#0d1116; --surface:#151a21; --sunken:#1e252e; --zone:#191f27; --line:#2b343f; --line-2:#465262;
   --ink:#e8edf3; --ink-2:#b3bdc9; --ink-3:#98a4b2;
   --accent:#8fb0ff; --accent-soft:#22304d; --on-accent:#0d1420;
-  --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
+  --supplier:#dd8123; --competitor:#d42a70; --partner:#02b49e; --investor:#7e6cf7; --compute:#37a1f9; --vendor:#cb49cb; --credit:#2b79a8; --acquisition:#826000; --neutral:#75818f;
   --rank1:#a9c4ff; --rank1-ink:#0d1a38; --rank2:#6c92e6; --rank2-ink:#0a1430; --rank3:#4a6db8; --rank3-ink:#ffffff;
   --shadow:0 8px 24px rgba(0,0,0,.55);
 }
@@ -140,7 +140,7 @@ main{flex:1 0 max(590px,var(--main-h,0px));min-height:0;display:grid;grid-templa
 .zone text{fill:var(--ink);font-size:12.5px;font-weight:650}
 .zt text{paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round} .zt{pointer-events:none}
 .zone text.sub{fill:var(--ink-2);font-weight:400;font-size:12px}
-.t-supplier{--c:var(--supplier)} .t-competitor{--c:var(--competitor)} .t-partner{--c:var(--partner)} .t-investor{--c:var(--investor)} .t-credit{--c:var(--credit)} .t-acquisition{--c:var(--acquisition)} .t-common_driver,.t-other{--c:var(--neutral)}
+.t-supplier{--c:var(--supplier)} .t-competitor{--c:var(--competitor)} .t-partner{--c:var(--partner)} .t-investor{--c:var(--investor)} .t-compute{--c:var(--compute)} .t-vendor{--c:var(--vendor)} .t-credit{--c:var(--credit)} .t-acquisition{--c:var(--acquisition)} .t-common_driver,.t-other{--c:var(--neutral)}
 .edge{transition:opacity .16s}
 .edge .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round}
 .edge.judgement .ln{stroke-width:1.5;stroke-dasharray:5 5}
@@ -412,7 +412,7 @@ const coreZ=M.rows[0], rcls=n=>isExt(n)?'ext':'r'+(coreZ.indexOf(n.zone)+1);
 const types=Object.keys(M.types);
 E.forEach(e=>{if(!types.includes(e.type))types.push(e.type);});
 const typeName=t=>M.types[t]||t;
-const KNOWN=['supplier','investor','credit','acquisition','competitor','partner'];
+const KNOWN=['supplier','compute','investor','vendor','credit','acquisition','competitor','partner'];
 const tcls=t=>'t-'+(KNOWN.includes(t)?t:'other');
 const pairKey=e=>[e.from,e.to].sort().join('|');
 const allPairs=new Map();E.forEach(e=>plus(allPairs,pairKey(e),e));
@@ -507,7 +507,7 @@ const barsSvg=i=>s('svg',{class:'bars',width:strengths.length*5,height:4+strengt
 const hexD=(x,y,c)=>`M${-x},0L${-x+c},${-y}H${x-c}L${x},0L${x-c},${y}H${-x+c}Z`;
 const hexSvg=()=>s('svg',{class:'hx',width:18,height:12,viewBox:'-9 -6 18 12','aria-hidden':'true'},s('path',{class:'hex',d:hexD(8,4.8,3.6)}));
 const SY={supplier:['M-4,0H3M.2,-3.2L3.6,0L.2,3.2',0],competitor:['M-2.8,-2.8L2.8,2.8M2.8,-2.8L-2.8,2.8',0],
-  partner:['M-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0',0],investor:['M0,-4.4L4.4,0L0,4.4L-4.4,0Z',1],credit:['M-3.4,-1.8H3.4M-3.4,1.8H3.4',0],acquisition:['M-4.2,-2.8L-1.2,0L-4.2,2.8M4.2,-2.8L1.2,0L4.2,2.8',0]};
+  partner:['M-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0',0],investor:['M0,-4.4L4.4,0L0,4.4L-4.4,0Z',1],compute:['M-3.2,-3.4H3.2V3.4H-3.2ZM-3.2,0H3.2',0],vendor:['M0,-4.8L4.8,0L0,4.8L-4.8,0ZM-1.7,0H1.7M0,-1.7V1.7',0],credit:['M-3.4,-1.8H3.4M-3.4,1.8H3.4',0],acquisition:['M-4.2,-2.8L-1.2,0L-4.2,2.8M4.2,-2.8L1.2,0L4.2,2.8',0]};
 function icon(e,x,y,rot){
   const sy=SY[e.type]||['M-3,0H3',0];
   return s('g',{class:'ic '+tcls(e.type)+' '+e.basis,transform:`translate(${x},${y})`},s('circle',{class:'bg',r:7.6}),
@@ -990,7 +990,7 @@ function tip(key,make,x,y,box){
     t.style.left=best.L+'px';t.style.top=best.T+'px';};
   if(wait)tipT=setTimeout(show,wait);else show();
 }
-const NOUN={supplier:'Поставка',investor:'Вложение',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'},noun=t=>NOUN[t]||cap(typeName(t));
+const NOUN={supplier:'Поставка',compute:'Аренда мощностей',investor:'Вложение',vendor:'Вложение поставщика',credit:'Кредит, гарантия',acquisition:'Поглощение',partner:'Партнёрство',competitor:'Конкуренция'},noun=t=>NOUN[t]||cap(typeName(t));
 const AMOUNT=/((?:(?:не менее|не более|более|около|примерно|почти|до|ещё) )*(?:(?:USD|EUR|KRW)\s\d[\d\s,.]*(?:\s?(?:млн|млрд|трлн))?|\d[\d\s,.]*\s?(?:ГВт|МВт)|\d[\d,.]*%))/;
 const rich=t=>t.split(AMOUNT).map((x,i)=>{if(!(i%2))return x;const v=x.trimEnd();return[h('b',{text:v}),x.slice(v.length)];}); // суммы и мощности — жирным вместе с оговорками «до», «около»
 const PRESS=/\s*\(вторичный источник\)/,isPress=e=>e.sources.every(x=>/вторичн/.test(x.title));
@@ -1002,7 +1002,7 @@ function badge(n,r=27){const x=isExt(n),p=x?{hx:HX+6,hy:19,fs:13,ring:true}:{r,r
 const who=(n,title)=>h('div',{class:'who'},badge(n),h('div',{},title||h('b',{text:n.short}),h('span',{class:'grp'},zoneIcon(n.zone),n.ai_channel),h('span',{class:'grp',text:cap(n.listing)})));
 // Связи компании по видам: знак и цвет те же, что на карте и в кольце
 function ledger(n,go){ // go — в панели: название вида ведёт к его группе ниже
-  const l=inc(n.id).filter(vis),rows=[['supplier','Поставляет',e=>e.from===n.id,0],['supplier','Закупает у',e=>e.to===n.id,180],['investor','Вложилась в',e=>e.from===n.id,0],['investor','Инвесторы',e=>e.to===n.id,0],['credit','Финансирует',e=>e.from===n.id,0],['credit','Её финансируют',e=>e.to===n.id,0],['acquisition','Покупает',e=>e.from===n.id,0],['acquisition','Её покупает',e=>e.to===n.id,0],['partner','Партнёры',()=>true,0],['competitor','Конкуренты',()=>true,0]]
+  const l=inc(n.id).filter(vis),rows=[['supplier','Поставляет',e=>e.from===n.id,0],['supplier','Закупает у',e=>e.to===n.id,180],['compute','Сдаёт мощности',e=>e.from===n.id,0],['compute','Арендует у',e=>e.to===n.id,0],['investor','Вложилась в',e=>e.from===n.id,0],['investor','Инвесторы',e=>e.to===n.id,0],['vendor','Вложилась, поставляет',e=>e.from===n.id,0],['vendor','Её инвесторы и поставщики',e=>e.to===n.id,0],['credit','Финансирует',e=>e.from===n.id,0],['credit','Её финансируют',e=>e.to===n.id,0],['acquisition','Покупает',e=>e.from===n.id,0],['acquisition','Её покупает',e=>e.to===n.id,0],['partner','Партнёры',()=>true,0],['competitor','Конкуренты',()=>true,0]]
     .map(([t,k,f,rot])=>[t,k,l.filter(e=>e.type===t&&f(e)),rot]).filter(r=>r[2].length);
   return rows.length?h('div',{class:'ledger'},rows.map(([t,k,es,rot])=>{const ids=[...new Set(es.map(e=>other(e,n.id)))].sort((a,b)=>degAll.get(b)-degAll.get(a));
     const lg='lg-'+t+(es[0].directed&&es[0].to===n.id?1:0);return[iconSvg({type:t,basis:'document'},rot),go?h('button',{class:'lk',type:'button',text:k,on:{click:()=>jump($(lg))}}):h('span',{text:k}),h('span',{class:'tks',text:ids.slice(0,3).join(', ')+(ids.length>3?` +${ids.length-3}`:'')}),h('b',{text:ids.length})];})):h('div',{class:'role',text:'При этих фильтрах связей нет'});
@@ -1017,7 +1017,7 @@ function route2(a,b,es,main){
   return s('svg',{class:'route',viewBox:`0 ${-H/2} ${W} ${H}`,'aria-hidden':'true'},g,node(A,A.e+1),node(B,W-B.e-1));
 }
 const ends2=(a,b)=>h('div',{class:'names'},h('span',{text:short(a)}),h('span',{text:short(b)}));
-const loopNote=es=>es.some(i=>i.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===i.from))?h('div',{class:'loop',text:'Инвестор сам поставляет тому, в кого вложился'}):null;
+const loopNote=es=>es.some(e=>e.type==='vendor')?h('div',{class:'loop',text:'Инвестор сам поставляет тому, в кого вложился'}):null;
 const relRow=(e,one)=>h('div',{class:'rel'+(one?' one':'')},iconSvg(e,0),h('b',{text:e.directed?cap(e.label):noun(e.type)}),h('p',{},rich(e.statement)),!one&&isPress(e)?h('span',{class:'press',text:'только вторичный источник'}):null); // у одной связи ту же пометку ставит fromRow
 const nodeTip=n=>[who(n),h('div',{class:'role',text:cap(n.role)}),h('div',{class:'grp',style:'color:var(--ink-2)'},barsSvg(rank(n)),` Связь с ИИ: ${n.ai_strength}`),ledger(n),hint('Щёлкните — появятся все связи и документы')];
 const edgeTip=e=>{const all=direct(pairKey(e)),rest=all.filter(x=>x!==e);return[route2(e.from,e.to,all,e),ends2(e.from,e.to),relRow(e,true),fromRow(e),
@@ -1060,7 +1060,7 @@ const edgeBtn=(e,id)=>h('button',{class:'hd',type:'button',on:{click:()=>select(
 const edgeItem=(e,id)=>{const o=id&&other(e,id),extra=e.label&&!e.label.includes(typeName(e.type))?e.label:'';
   return h('li',{},id?h('button',{class:'hd',type:'button','aria-label':edgeTitle(e),on:{click:()=>select({k:'edge',id:e.id})}},iconSvg(e,rotFor(e,id)),h('span',{},short(o),extra?h('small',{text:' · '+extra}):null),isExt(byId.get(o))?hexSvg():null):edgeBtn(e),edgeBody(e));};
 // Связи компании по направлению и типу: кому поставляет, от кого получает, вложения, остальное
-const GN={supplier:['Поставляет','Закупает у'],investor:['Вложилась в','Инвесторы'],credit:['Кредитует, даёт гарантии','Кредиты и гарантии от'],acquisition:['Покупает','Её покупает']};
+const GN={supplier:['Поставляет','Закупает у'],compute:['Сдаёт мощности','Арендует мощности у'],investor:['Вложилась в','Инвесторы'],vendor:['Вложилась и поставляет','Инвесторы, которые ей поставляют'],credit:['Кредитует, даёт гарантии','Кредиты и гарантии от'],acquisition:['Покупает','Её покупает']};
 function linkGroups(n,list){
   const m=new Map();types.forEach(t=>[0,1].forEach(k=>{const l=list.filter(e=>e.type===t&&(e.directed&&e.to===n.id?1:0)===k);if(l.length)m.set(t+k,{l,t,k});}));
   return[...m].map(([key,{l,t,k}])=>({key,l:l.sort((a,b)=>isExt(byId.get(other(a,n.id)))-isExt(byId.get(other(b,n.id)))||pairSort(a,b)),name:l[0].directed?(GN[t]||[cap(typeName(t))+' →',cap(typeName(t))+' ←'])[k]:cap(typeName(t))}));
@@ -1222,8 +1222,8 @@ function statics(){
   document.title=M.title;$('title').textContent=M.title;
   $('lang').addEventListener('click',ev=>{const a=ev.currentTarget;a.href=a.getAttribute('href').split(/[?#]/)[0]+location.search+location.hash;}); // другой язык открывается на том же экране
   $('dates').textContent=`Данные на ${date(M.written)} · не инвестиционная рекомендация`;
-  const top=own.map(n=>[n,degAll.get(n.id)]).sort((a,b)=>b[1]-a[1]),[t1,...rest]=top,inv=[...allPairs.values()].filter(es=>es.some(e=>e.type==='investor'));
-  const loop=inv.filter(es=>es.some(e=>e.type==='investor'&&es.some(x=>x.type==='supplier'&&x.from===e.from))),dx=extN.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]);
+  const top=own.map(n=>[n,degAll.get(n.id)]).sort((a,b)=>b[1]-a[1]),[t1,...rest]=top,inv=[...allPairs.values()].filter(es=>es.some(e=>e.type==='investor'||e.type==='vendor'));
+  const loop=inv.filter(es=>es.some(e=>e.type==='vendor')),dx=extN.map(n=>[n,degOwn(n.id)]).sort((a,b)=>b[1]-a[1]);
   put($('facts'),{},[
     h('div',{class:'fact'},h('div',{class:'big',text:`${linksN(E.length)}, ${comp(N.length)}`}),h('b',{text:own.length}),' в центре, между ними ',h('b',{text:linksN(ownE.length)}),
       h('div',{class:'out',id:'fact-ext'},hexSvg(),h('span',{},'Вокруг: ',h('b',{text:comp(extN.length)}),`, ещё ${linksN(extE.length)}`))),

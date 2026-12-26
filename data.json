@@ -5,7 +5,9 @@
   "selection": "Показаны компании с прямой или косвенной связью с ИИ, у которых есть подтверждённые связи хотя бы с двумя компаниями центра.",
   "types": {
    "supplier": "поставляет",
+   "compute": "сдаёт мощности",
    "investor": "вложилась",
+   "vendor": "вложилась и поставляет",
    "credit": "кредит и финансирование",
    "partner": "партнёры",
    "competitor": "конкуренты"
@@ -1347,9 +1349,9 @@
    "id": "L36",
    "from": "AMZN",
    "to": "NVDA",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет NVIDIA",
+   "label": "Amazon сдаёт мощности NVIDIA",
    "statement": "NVIDIA заключила с AWS новое соглашение об облачных услугах",
    "sources": [
     {
@@ -1362,7 +1364,7 @@
    "id": "L37",
    "from": "AMZN",
    "to": "MRVL",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Amazon вложилась в Marvell",
    "statement": "В отчёте Amazon о позициях на 30.09.2026 есть 396 352 акции Marvell; структура Amazon также получила варрант на акции Marvell, права по которому появляются по мере закупок AWS",
@@ -1381,9 +1383,9 @@
    "id": "L38",
    "from": "AMZN",
    "to": "MRVL",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет Marvell",
+   "label": "Amazon сдаёт мощности Marvell",
    "statement": "По тому же соглашению Marvell использует облако AWS для проектирования чипов",
    "sources": [
     {
@@ -1396,9 +1398,9 @@
    "id": "L40",
    "from": "AMZN",
    "to": "ADSK",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет Autodesk",
+   "label": "Amazon сдаёт мощности Autodesk",
    "statement": "Для части облачных продуктов Autodesk использует арендованные площадки и всё больше AWS; 03.06.2026 компании подписали соглашение о стратегическом сотрудничестве",
    "sources": [
     {
@@ -1653,7 +1655,7 @@
    "id": "X04",
    "from": "AVGO",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Broadcom вложилась в Anthropic",
    "statement": "Broadcom купила акции Anthropic примерно на USD 1,0 млрд в частном размещении, закрытом 20.11.2026",
@@ -1695,7 +1697,7 @@
    "id": "X06",
    "from": "MU",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Micron вложилась в Anthropic",
    "statement": "Micron купила акции Anthropic примерно на USD 1,0 млрд в частном размещении, закрытом 20.11.2026; раньше она объявила об участии в раунде Series H",
@@ -1718,9 +1720,9 @@
    "id": "X07",
    "from": "MSFT",
    "to": "ANT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Microsoft поставляет Anthropic",
+   "label": "Microsoft сдаёт мощности Anthropic",
    "statement": "Anthropic обязалась потратить на мощности Microsoft от USD 47,2 до 49,2 млрд с ноября 2026 по июнь 2033 года",
    "sources": [
     {
@@ -1733,7 +1735,7 @@
    "id": "X08",
    "from": "MSFT",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Microsoft вложилась в Anthropic",
    "statement": "Microsoft купила акции Anthropic примерно на USD 1,0 млрд в размещении, закрытом 20.11.2026; в ноябре 2025 года она обязалась вложить до USD 5 млрд, часть этих денег вошла в раунд Series G",
@@ -1760,9 +1762,9 @@
    "id": "X09",
    "from": "AMZN",
    "to": "ANT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет Anthropic",
+   "label": "Amazon сдаёт мощности Anthropic",
    "statement": "Anthropic обязалась потратить у Amazon не менее USD 110,0 млрд с мая 2026 по апрель 2036 года; в релизе Amazon назван доступ до 5 ГВт на чипах Trainium",
    "sources": [
     {
@@ -1779,7 +1781,7 @@
    "id": "X10",
    "from": "AMZN",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Amazon вложилась в Anthropic",
    "statement": "Во втором квартале 2026 года Amazon вложила по USD 5,0 млрд в акции Anthropic серий G и H, а в 2023–2025 годах — USD 8,0 млрд в её конвертируемые ноты. Остаток линии финансирования — до USD 15,0 млрд, деньги открываются по мере ввода мощностей",
@@ -2095,7 +2097,7 @@
    "id": "X34",
    "from": "NVDA",
    "to": "OPENAI",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "NVIDIA вложилась в OpenAI",
    "statement": "27.02.2026 OpenAI сообщила о вложении NVIDIA на USD 30 млрд; NVIDIA названа якорным инвестором раунда на USD 122 млрд обязательств, закрытого 31.03.2026",
@@ -2133,9 +2135,9 @@
    "id": "X36",
    "from": "MSFT",
    "to": "OPENAI",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Microsoft поставляет OpenAI",
+   "label": "Microsoft сдаёт мощности OpenAI",
    "statement": "За квартал до 30.09.2026 Microsoft получила от OpenAI USD 10,0 млрд выручки, включая отчисления с выручки OpenAI; с 27.04.2026 OpenAI может обслуживать клиентов через любое облако",
    "sources": [
     {
@@ -2152,7 +2154,7 @@
    "id": "X37",
    "from": "MSFT",
    "to": "OPENAI",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Microsoft вложилась в OpenAI",
    "statement": "Microsoft учитывает по методу долевого участия вложение в OpenAI, равное примерно 24% капитала с учётом конвертации",
@@ -2167,9 +2169,9 @@
    "id": "X38",
    "from": "AMZN",
    "to": "OPENAI",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет OpenAI",
+   "label": "Amazon сдаёт мощности OpenAI",
    "statement": "Соглашение OpenAI с AWS на USD 38,0 млрд в начале 2026 года расширено на USD 100,0 млрд на восемь лет; Amazon сообщает об обязательстве OpenAI потреблять около 2 ГВт на чипах Trainium",
    "sources": [
     {
@@ -2186,7 +2188,7 @@
    "id": "X39",
    "from": "AMZN",
    "to": "OPENAI",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Amazon вложилась в OpenAI",
    "statement": "Вложение Amazon в привилегированные акции OpenAI на 30.09.2026 составляет USD 50,0 млрд",
@@ -2352,9 +2354,9 @@
    "id": "X50",
    "from": "GOOGL",
    "to": "ANT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Google поставляет Anthropic",
+   "label": "Google сдаёт мощности Anthropic",
    "statement": "Anthropic обязалась потратить на облако Google не менее примерно USD 121,3 млрд с апреля 2026 по июль 2033 года; ещё она обязалась получить TPU в 2028–2031 годах, по её оценке на USD 125–150 млрд",
    "sources": [
     {
@@ -2367,7 +2369,7 @@
    "id": "X51",
    "from": "GOOGL",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Google вложилась в Anthropic",
    "statement": "В 2026 году Google вложила в акции Anthropic около USD 30 млрд: по USD 10,0 млрд в марте, мае и ноябре. По соглашению от марта 2026 года остаётся до USD 10,0 млрд финансирования",
@@ -2416,9 +2418,9 @@
    "id": "X54",
    "from": "ORCL",
    "to": "GOOGL",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Oracle поставляет Google",
+   "label": "Oracle сдаёт мощности Google",
    "statement": "В квартале до 30.11.2026 Oracle подписала с Google, Meta и другими клиентами контракты на облачную инфраструктуру на USD 42 млрд; часть Google не раскрыта",
    "sources": [
     {
@@ -2461,9 +2463,9 @@
    "id": "X57",
    "from": "ORCL",
    "to": "OPENAI",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Oracle поставляет OpenAI",
+   "label": "Oracle сдаёт мощности OpenAI",
    "statement": "Oracle строит для OpenAI мощности Stargate: 4,5 ГВт по соглашению от июля 2025 года, OpenAI оценивает партнёрство более чем в USD 300 млрд за пять лет. По сообщению прессы, в марте 2026 года стороны отказались от расширения площадки в Абилине на 600 МВт. Первую площадку, в Абилине, Oracle к декабрю 2026 года сдала полностью: 832 МВт вычислительной нагрузки",
    "sources": [
     {
@@ -2616,7 +2618,7 @@
    "id": "X70",
    "from": "AMD",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "AMD вложилась в Anthropic",
    "statement": "AMD купила акции Anthropic примерно на USD 2,5 млрд в размещении, закрытом 20.11.2026; ещё до USD 2,5 млрд обещано по мере поставок ускорителей",
@@ -2733,9 +2735,9 @@
    "id": "X77",
    "from": "AMZN",
    "to": "META",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Amazon поставляет Meta",
+   "label": "Amazon сдаёт мощности Meta",
    "statement": "Meta подписала соглашение с AWS о десятках миллионов ядер Graviton для задач ИИ-агентов; сумма не раскрыта",
    "sources": [
     {
@@ -2752,9 +2754,9 @@
    "id": "X78",
    "from": "ORCL",
    "to": "META",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Oracle поставляет Meta",
+   "label": "Oracle сдаёт мощности Meta",
    "statement": "В квартале до 30.11.2026 Oracle подписала с Meta, Google и другими клиентами контракты на облачную инфраструктуру на USD 42 млрд; часть Meta не раскрыта",
    "sources": [
     {
@@ -2767,9 +2769,9 @@
    "id": "X79",
    "from": "GOOGL",
    "to": "META",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Google поставляет Meta",
+   "label": "Google сдаёт мощности Meta",
    "statement": "По сообщениям прессы, Meta договорилась об облаке Google более чем на USD 10 млрд за шесть лет (август 2025) и об аренде TPU на несколько миллиардов долларов (февраль 2026); в декабре 2026 года шли переговоры ещё о двух сделках. Стороны этого в проверенных документах не подтвердили",
    "sources": [
     {
@@ -2839,7 +2841,7 @@
    "id": "X83",
    "from": "NVDA",
    "to": "CRWV",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "NVIDIA вложилась в CoreWeave",
    "statement": "В январе 2026 года NVIDIA купила акции CoreWeave на USD 2 млрд в частном размещении",
@@ -2858,9 +2860,9 @@
    "id": "X84",
    "from": "CRWV",
    "to": "MSFT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "CoreWeave поставляет Microsoft",
+   "label": "CoreWeave сдаёт мощности Microsoft",
    "statement": "Microsoft дала около 67% выручки CoreWeave за 2025 год и остаётся значимым клиентом; в III квартале 2026 года два крупнейших клиента дали 30% и 24%, отчёт их здесь не называет",
    "sources": [
     {
@@ -2892,9 +2894,9 @@
    "id": "X87",
    "from": "CRWV",
    "to": "OPENAI",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "CoreWeave поставляет OpenAI",
+   "label": "CoreWeave сдаёт мощности OpenAI",
    "statement": "Договоры OpenAI с CoreWeave на 25.09.2025 — до USD 22,4 млрд, в том числе заказ сентября 2025 года до USD 6,5 млрд по май 2031 года",
    "sources": [
     {
@@ -2911,9 +2913,9 @@
    "id": "X88",
    "from": "CRWV",
    "to": "ANT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "CoreWeave поставляет Anthropic",
+   "label": "CoreWeave сдаёт мощности Anthropic",
    "statement": "10.04.2026 CoreWeave объявила о многолетнем соглашении: Anthropic будет запускать на её облаке рабочие нагрузки Claude, мощности вводятся с 2026 года; сумма не раскрыта",
    "sources": [
     {
@@ -2956,9 +2958,9 @@
    "id": "X91",
    "from": "CRWV",
    "to": "META",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "CoreWeave поставляет Meta",
+   "label": "CoreWeave сдаёт мощности Meta",
    "statement": "Meta обязалась заплатить CoreWeave до USD 14,2 млрд по декабрь 2031 года (заказ сентября 2025) и до USD 21,0 млрд по декабрь 2032 года (заказ марта 2026)",
    "sources": [
     {
@@ -3408,7 +3410,7 @@
    "id": "Y01",
    "from": "SPCX",
    "to": "ANT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
    "label": "xAI даёт Anthropic мощности",
    "statement": "Anthropic арендует мощности дата-центров COLOSSUS: до USD 120,5 млрд на срок до 2029 года; после периодов, которые кончаются в январе и марте 2027 года, любая сторона может выйти за 90 дней",
@@ -3427,7 +3429,7 @@
    "id": "Y02",
    "from": "SPCX",
    "to": "GOOGL",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
    "label": "xAI даёт Google мощности",
    "statement": "Google обязалась платить SpaceX USD 920 млн в месяц с октября 2026 по июнь 2029 года за доступ примерно к 110 тысячам ускорителей NVIDIA; после 31.12.2026 любая сторона может выйти за 90 дней",
@@ -3457,7 +3459,7 @@
    "id": "Y04",
    "from": "NVDA",
    "to": "SPCX",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "NVIDIA владеет долей в SpaceX",
    "statement": "NVIDIA держит 130,5 млн акций SpaceX на USD 19,7 млрд на 30.09.2026",
@@ -3713,7 +3715,7 @@
    "id": "Z01",
    "from": "SKHY",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "SK hynix вложилась в Anthropic",
    "statement": "SK hynix участвовала в раунде Anthropic Series H, объявленном 28.05.2026 (весь раунд USD 65 млрд); сумма участия не раскрыта",
@@ -3751,7 +3753,7 @@
    "id": "Z03",
    "from": "SMSN",
    "to": "ANT",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Samsung вложилась в Anthropic",
    "statement": "Samsung Electronics участвовала в раунде Anthropic Series H, объявленном 28.05.2026 (весь раунд USD 65 млрд); сумма участия не раскрыта",
@@ -3842,9 +3844,9 @@
    "id": "Z09",
    "from": "GOOGL",
    "to": "OPENAI",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Alphabet поставляет OpenAI",
+   "label": "Alphabet сдаёт мощности OpenAI",
    "statement": "OpenAI 31.03.2026 назвала Google Cloud среди своих поставщиков облака; сумма и объём не раскрыты",
    "sources": [
     {
@@ -3906,9 +3908,9 @@
    "id": "Z14",
    "from": "CRWV",
    "to": "NVDA",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "CoreWeave поставляет NVIDIA",
+   "label": "CoreWeave сдаёт мощности NVIDIA",
    "statement": "По заказу от 09.09.2025 на USD 6,3 млрд NVIDIA обязана выкупать непроданные мощности CoreWeave по 13.04.2032 при соблюдении условий поставки",
    "sources": [
     {
@@ -3921,9 +3923,9 @@
    "id": "Z15",
    "from": "ORCL",
    "to": "NVDA",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Oracle поставляет NVIDIA",
+   "label": "Oracle сдаёт мощности NVIDIA",
    "statement": "10.12.2025 Oracle сообщила, что остаток обязательств клиентов вырос за квартал на USD 68 млрд за счёт новых обязательств Meta, NVIDIA и других; доля NVIDIA не раскрыта",
    "sources": [
     {
@@ -4230,7 +4232,7 @@
    "id": "Z73",
    "from": "NVDA",
    "to": "NBIS",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "NVIDIA вложилась в Nebius",
    "statement": "11.03.2026 Nebius продала NVIDIA в частном размещении варрант на 21 065 936 акций класса A примерно за USD 2 млрд",
@@ -4264,9 +4266,9 @@
    "id": "Z75",
    "from": "NBIS",
    "to": "MSFT",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Nebius поставляет Microsoft",
+   "label": "Nebius сдаёт мощности Microsoft",
    "statement": "По соглашению от сентября 2025 года Nebius предоставляет Microsoft выделенные мощности GPU в Вайнленде (Нью-Джерси) на пять лет, до примерно USD 17,4 млрд по 2031 год; на 12.11.2026 Nebius ждала поставить более половины мощности к концу 2026 года, остаток перенесён на II квартал 2027 года",
    "sources": [
     {
@@ -4283,9 +4285,9 @@
    "id": "Z76",
    "from": "NBIS",
    "to": "META",
-   "type": "supplier",
+   "type": "compute",
    "directed": true,
-   "label": "Nebius поставляет Meta",
+   "label": "Nebius сдаёт мощности Meta",
    "statement": "Соглашение с Meta от 13.03.2026 с общей стоимостью до примерно USD 27 млрд, заказы на пять лет; поставка части мощностей — с первой половины 2027 года",
    "sources": [
     {
@@ -5226,7 +5228,7 @@
    "id": "Z144",
    "from": "TSLA",
    "to": "SPCX",
-   "type": "investor",
+   "type": "vendor",
    "directed": true,
    "label": "Tesla вложилась в SpaceX · xAI",
    "statement": "В марте 2026 года Tesla вложила USD 2 млрд в акции SpaceX (ранее привилегированные акции xAI), доля меньше 1%",
