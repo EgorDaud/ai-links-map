@@ -65,10 +65,6 @@
    "\"Matrix columns\""
   ],
   [
-   "\"Показать тонкие линии целиком, а не штрихами у знаков\">Тонкие линии</button>",
-   "\"Show thin lines in full instead of short dashes at the symbols\">Thin lines</button>"
-  ],
-  [
    "Нажмите на компанию — карта покажет её связи.",
    "Select a company to see its links."
   ],
@@ -133,14 +129,6 @@
    "` and ${rel.length-k} more`"
   ],
   [
-   "`Центр · ${no}`",
-   "`Core · ${no}`"
-  ],
-  [
-   "`Вокруг · ${nx}`",
-   "`Outer · ${nx}`"
-  ],
-  [
    "'Все связи скрыты фильтром'",
    "'All links are hidden by the filter'"
   ],
@@ -199,14 +187,6 @@
   [
    "'Закупает у'",
    "'Buys from'"
-  ],
-  [
-   "'Вложилась в'",
-   "'Invested in'"
-  ],
-  [
-   "'Инвесторы'",
-   "'Investors'"
   ],
   [
    "'Партнёры'",
@@ -297,20 +277,8 @@
    "'Select a company: the map will show only its links, and their details and documents will appear here.'"
   ],
   [
-   "'Shift + щелчок по двум компаниям покажет, как они связаны. Узел можно перетащить; Ctrl + колесо меняет масштаб.'",
-   "'Shift + click two companies to see how they are linked. Drag a node to move it; Ctrl + wheel zooms.'"
-  ],
-  [
    "'Двумя пальцами карту можно увеличить и сдвинуть.'",
    "'Use two fingers to zoom and pan the map.'"
-  ],
-  [
-   "`Жирные линии — ${foldOn?'пары центра с двумя и более связями':'все связи центра'}. `",
-   "`Bold lines: ${foldOn?'core pairs with two or more links':'all core links'}. `"
-  ],
-  [
-   "' Связи компаний вокруг центра между собой видны при наведении.'",
-   "' Links between outer companies appear on hover.'"
   ],
   [
    "'Со сколькими компаниями центра есть связь'",
@@ -641,10 +609,6 @@
    "'. Selected: '"
   ],
   [
-   "'Все линии центра'",
-   "'All core lines'"
-  ],
-  [
    "'Показать жирными линиями все пары центра, а не только пары с двумя и более связями'",
    "'Show every core pair as a bold line, not only pairs with two or more links'"
   ],
@@ -655,14 +619,6 @@
   [
    "'Все в матрице'",
    "'All in the matrix'"
-  ],
-  [
-   "'Тонкие линии'",
-   "'Thin lines'"
-  ],
-  [
-   "'две связи и больше'",
-   "'two or more links'"
   ],
   [
    "'связи центра'",
@@ -711,14 +667,6 @@
   [
    "[n.length?'связи '+n.join(' и '):'',rest?'отдельные пары':'']",
    "[n.length?'links of '+n.join(' and '):'',rest?'selected pairs':'']"
-  ],
-  [
-   "`Тонкие со знаками — ${wholeText()}; серая линия значит, что между компаниями несколько видов связей. `",
-   "`Thin lines with symbols: ${wholeText()}; a gray line means the two companies have several types of links. `"
-  ],
-  [
-   "`${S.thin==='full'?'Тонкие без знаков':'Короткие штрихи'} — ${foldOn?'остальные пары':'связи с компаниями вокруг'}, по одной линии на пару${S.thin==='full'?'':'; целиком линия видна при наведении или выборе'}.`",
-   "`${S.thin==='full'?'Thin lines without symbols':'Short dashes'}: ${foldOn?'all other pairs':'links to outer companies'}, one line per pair${S.thin==='full'?'':'; hover or select to see the full line'}.`"
   ],
   [
    "'Убрать компанию и её связи с карты. Вернуть можно в строке «Скрыто» над картой'",
@@ -775,6 +723,102 @@
   [
    "vendor:['Вложилась и поставляет','Инвесторы, которые ей поставляют']",
    "vendor:['Invested in and supplies','Investors that also supply it']"
+  ],
+  [
+   "title=\"Скопировать адрес: вид, фильтры, поиск и выбор сохранятся\">Ссылка на вид</button>",
+   "title=\"Copy the address: view, filters, search and selection are kept\">Copy link</button>"
+  ],
+  [
+   "hidden>Только этот вид</button>",
+   "hidden>Only this type</button>"
+  ],
+  [
+   "title=\"Показать тонкие линии целиком, а не штрихами у знаков\">Штрихи целиком</button>",
+   "title=\"Show thin lines in full instead of short dashes at the symbols\">Full thin lines</button>"
+  ],
+  [
+   "'Вокруг']",
+   "'Outer']"
+  ],
+  [
+   "+', ещё '+rest.length",
+   "+', '+rest.length+' more'"
+  ],
+  [
+   "'Вложилась, не поставляет'",
+   "'Invests, no supply'"
+  ],
+  [
+   "'Инвесторы без поставок'",
+   "'Investors, no supply'"
+  ],
+  [
+   "['Вложилась без прямых поставок','Инвесторы без прямых поставок']",
+   "['Invested in, no direct supply','Investors with no direct supply']"
+  ],
+  [
+   "'Обозначения'",
+   "'Legend'"
+  ],
+  [
+   "'Связи компаний вокруг центра между собой видны при наведении.'",
+   "'Links between outer companies appear on hover.'"
+  ],
+  [
+   "`Искать «${$('company-search').value.trim()}» в формулировках связей`",
+   "`Search link descriptions for “${$('company-search').value.trim()}”`"
+  ],
+  [
+   "'центр; круг больше — связей больше'",
+   "'core; a bigger circle means more links'"
+  ],
+  [
+   "'жирная — '",
+   "'bold: '"
+  ],
+  [
+   "'серая — у пары несколько видов связей'",
+   "'gray: the pair has several types of links'"
+  ],
+  [
+   "'Только вложения':`Только «${typeName(S.last)}»`",
+   "'Investments only':`Only “${typeName(S.last)}”`"
+  ],
+  [
+   "'Весь центр жирным'",
+   "'All core links bold'"
+  ],
+  [
+   "'тонкая со знаками — '",
+   "'thin with symbols: '"
+  ],
+  [
+   "'две связи и больше в центре'",
+   "'two or more links in the core'"
+  ],
+  [
+   "'; целиком при наведении'",
+   "'; full line on hover'"
+  ],
+  [
+   "'Щелчок по компании — её связи и документы. Shift + щелчок по двум — как они связаны. Узел можно перетащить, Ctrl + колесо меняет масштаб.'",
+   "'Click a company for its links and documents. Shift + click two to see how they are linked. Drag a node to move it, Ctrl + wheel zooms.'"
+  ],
+  [
+   "'Строим схему…'",
+   "'Drawing the map…'"
+  ],
+  [
+   "'Ссылка на этот вид'",
+   "'Link to this view'"
+  ],
+  [
+   "'Ссылка скопирована'",
+   "'Link copied'"
+  ],
+  [
+   "'Ссылка на вид'",
+   "'Copy link'"
   ]
  ],
  "text": {
