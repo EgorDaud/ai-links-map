@@ -521,7 +521,6 @@ const hyp=(a,b)=>Math.sqrt(a*a+b*b);
 const segDist=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/L;t=t<0?0:t>1?1:t;return hyp(px-ax-t*dx,py-ay-t*dy);};
 const orient=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
 const cross=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0;
-const maxDeg=Math.max(...own.map(n=>degAll.get(n.id)))||1;
 
 function wrap(text,width){
   const out=[];let cur='';
@@ -540,12 +539,15 @@ function measure(n,mode,W){
   if(isExt(n)){const names=c?[]:nameLines(n.short),sub=c?'':'linked to '+own.length,p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true,r:16,rr:24,hx:c?Math.max(20,n.id.length*7.9/2+9):HX,hy:16};
     p.lw=Math.max(c?20:44,sub.length*6.3,...names.map(t=>t.length*7.1));p.lh=c?6:7+names.length*14+14;p.hw=Math.max(p.hx,p.lw/2);return p;}
     const names=c?[]:nameLines(n.short),sub=c?'':'linked to '+degAll.get(n.id),p={n,names,sub:'',cnt:!c,flag:false,note:false,ring:true};
-  p.r=Math.max(20,(c?25:W<760?26:29)*Math.sqrt(degAll.get(n.id)/maxDeg));p.rr=p.hx=p.hy=p.r;
+  p.r=sizeR(n,W);p.rr=p.hx=p.hy=p.r;
   p.lw=Math.max(...names.map(t=>t.length*7.1),sub.length*6.3,c?20:44);
   p.lh=c?6:7+names.length*14+14;
   p.hw=Math.max(p.hx,p.lw/2);
   return p;
 }
+
+const STEPS=[[0,16,16,16,16],[4,19,18,18,18],[8,22,20,20,20],[12,27,22,21,20],[16,33,26,22,21],[20,40,30,26,23],[24,46,35,30,26],[28,52,40,33,29]];
+const sizeR=(n,W)=>STEPS.findLast(x=>degAll.get(n.id)>=x[0])[W<330?4:W<560?3:W<900?2:1];
 const HX=Math.max(0,...extN.map(n=>n.id.length))*7.9/2+9;
 function zonesFor(mode,W,H,compact,size){
   const nodes=liveOrd(),all30=S.ext&&extN.length>0,strong=false,map=new Map();
@@ -814,7 +816,7 @@ function ring(n,p,mix){
 }
 function glyph(n,p){
   const x=isExt(n),i=rank(n),shape=(cls,d)=>x?s('path',{class:cls,d:hexD(p.hx+d,p.hy+d,8+d*.4)}):s('circle',{class:cls,r:f1(p.r+d)});
-  const fs=x?p.fs||12:clamp(1.75*p.r/(n.id.length*.7),n.id.length>4?10:p.r<22?11:12,13),noBars=p.bars===false;
+  const fs=x?p.fs||12:clamp(1.75*p.r/(n.id.length*.7),n.id.length>4?10:p.r<22?11:12,clamp(p.r*.4,13,20)),noBars=p.bars===false;
   return[shape('halo',p.ring?8.5:4),p.ring?ring(n,p,mixOf(n.id)):null,shape('body',0),s('text',{class:'tk',y:f1(noBars?4.3:1),'font-size':f1(fs),text:n.id}),noBars?null:bars(i,-(strengths.length*5-1.4)/2,x?3:4)].filter(Boolean);
 }
 const ink=document.createElement('canvas').getContext('2d'),F_NAME='600 13px ',F_SUB='400 12px ',F_ROW='400 12.5px ';
