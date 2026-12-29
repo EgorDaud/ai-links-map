@@ -93,10 +93,6 @@
    "extLabel='outer company'"
   ],
   [
-   "['прямая','косвенная']",
-   "['direct','indirect']"
-  ],
-  [
    "+' и '+short(e.to)",
    "+' and '+short(e.to)"
   ],
@@ -109,12 +105,12 @@
    "' in the core':''"
   ],
   [
-   "`${n.short}, ${extLabel}, связь с ИИ ${n.ai_strength}, связана с ${withComp(degOwn(n.id))} центра`",
-   "`${n.short}, ${extLabel}, ${n.ai_strength} AI exposure, linked to ${coreN(degOwn(n.id))}`"
+   "`${n.short}, ${extLabel}, связана с ${withComp(degOwn(n.id))} центра`",
+   "`${n.short}, ${extLabel}, linked to ${coreN(degOwn(n.id))}`"
   ],
   [
-   "`${n.short}, центр, связь с ИИ ${n.ai_strength}, связана с ${withComp(degAll.get(n.id))}`",
-   "`${n.short}, core company, ${n.ai_strength} AI exposure, linked to ${comp(degAll.get(n.id))}`"
+   "`${n.short}, центр, связана с ${withComp(degAll.get(n.id))}`",
+   "`${n.short}, core company, linked to ${comp(degAll.get(n.id))}`"
   ],
   [
    "Сеть связей компаний. Те же данные есть на вкладке «Таблица». Стрелки — к соседнему узлу, Enter — выбрать, Shift и Enter — отметить пару, Shift и стрелки — сдвинуть узел, плюс и минус — масштаб, ноль — вписать.",
@@ -203,10 +199,6 @@
   [
    "'Инвестор сам поставляет тому, в кого вложился'",
    "'The investor also supplies the company it invested in'"
-  ],
-  [
-   "` Связь с ИИ: ${n.ai_strength}`",
-   "` AI exposure: ${n.ai_strength}`"
   ],
   [
    "'Щёлкните — появятся все связи и документы'",
@@ -303,10 +295,6 @@
   [
    "'Роль'",
    "'Role'"
-  ],
-  [
-   "'Связь с ИИ'",
-   "'AI exposure'"
   ],
   [
    "'О компании '",
@@ -535,14 +523,6 @@
   [
    "'кольцо — доли видов связей'",
    "'ring: mix of link types'"
-  ],
-  [
-   "'прямая связь с ИИ'",
-   "'direct AI exposure'"
-  ],
-  [
-   "'косвенная'",
-   "'indirect'"
   ],
   [
    "'Вернуть узлы'",
@@ -819,11 +799,99 @@
   [
    "'Ссылка на вид'",
    "'Copy link'"
+  ],
+  [
+   "'Одна компания поставляет другой товары или услуги: чипы, оборудование, энергию. Аренда мощностей — отдельный вид.'",
+   "'One company supplies another with goods or services, such as chips, equipment or energy. Compute rental is a separate type.'"
+  ],
+  [
+   "'поставщик'",
+   "'supplier'"
+  ],
+  [
+   "'покупатель'",
+   "'buyer'"
+  ],
+  [
+   "'Одна компания сдаёт другой вычислительные мощности: облако или дата-центры.'",
+   "'One company rents computing capacity to another: cloud or data centers.'"
+  ],
+  [
+   "'сдаёт мощности','арендует'",
+   "'provides compute','rents it'"
+  ],
+  [
+   "'Одна компания вложилась в другую или владеет её акциями. Прямых поставок от инвестора на карте нет.'",
+   "'One company invested in another or holds its shares. The map has no direct supply from the investor.'"
+  ],
+  [
+   "'инвестор'",
+   "'investor'"
+  ],
+  [
+   "'получает вложение'",
+   "'receives the investment'"
+  ],
+  [
+   "'Инвестор сам поставляет компании, в которую вложился. Поставка — отдельная линия, здесь она бледнее. Что её оплатили деньгами инвестора, карта не утверждает.'",
+   "'The investor also supplies the company it invested in. The supply is a separate line, shown paler here. The map does not claim that the investment paid for it.'"
+  ],
+  [
+   "'инвестор и поставщик'",
+   "'investor and supplier'"
+  ],
+  [
+   "'Кредит или гарантия, а не доля в компании. Стрелка идёт от того, кто даёт деньги или гарантию.'",
+   "'A loan or guarantee, not a stake in the company. The arrow starts at the side that gives the money or guarantee.'"
+  ],
+  [
+   "'кредитор или гарант'",
+   "'lender or guarantor'"
+  ],
+  [
+   "'получатель'",
+   "'recipient'"
+  ],
+  [
+   "'Одна компания покупает другую целиком.','кто покупает','кого покупают'",
+   "'One company buys all of another.','acquirer','acquired'"
+  ],
+  [
+   "'Компании вместе работают над продуктом или проектом. Направления нет, поэтому линия без стрелки.'",
+   "'The companies work together on a product or project. There is no direction, so the line has no arrow.'"
+  ],
+  [
+   "'Компании соперничают хотя бы в одном продукте. Направления нет, поэтому линия без стрелки.'",
+   "'The companies compete in at least one product. There is no direction, so the line has no arrow.'"
+  ],
+  [
+   "'Шестиугольники — компании вокруг центра. У каждой есть связи хотя бы с двумя компаниями центра.'",
+   "'Hexagons are companies outside the core. Each has links to at least two core companies.'"
+  ],
+  [
+   "'Пример с карты'",
+   "'Example from the map'"
+  ],
+  [
+   "'Щёлкните — эти связи скроются'",
+   "'Click to hide these links'"
+  ],
+  [
+   "'Щёлкните — эти связи вернутся'",
+   "'Click to show these links'"
+  ],
+  [
+   "'Щёлкните — эти компании скроются'",
+   "'Click to hide these companies'"
+  ],
+  [
+   "'Щёлкните — эти компании вернутся'",
+   "'Click to show these companies'"
   ]
  ],
  "text": {
   "Карта связей ИИ-индустрии": "AI Industry Links Map",
-  "Показаны компании с прямой или косвенной связью с ИИ, у которых есть подтверждённые связи хотя бы с двумя компаниями центра.": "Shown here: companies with direct or indirect AI exposure that have confirmed links to at least two core companies.",
+  "Показаны связанные с ИИ компании, у которых есть подтверждённые связи хотя бы с двумя компаниями центра.": "Shown here: AI-related companies that have confirmed links to at least two core companies.",
   "поставляет": "supplies",
   "вложилась": "invested in",
   "партнёры": "partners",
@@ -836,7 +904,6 @@
   "Энергия, стройка, капитал": "Energy, construction, capital",
   "Сети, серверы, малые облака": "Networks, servers, smaller clouds",
   "разработчик моделей Claude, клиент облаков": "developer of the Claude models, cloud customer",
-  "прямая": "direct",
   "Вся выручка получена от моделей ИИ, а крупнейшие обязательства — это закупка вычислительных мощностей": "All revenue comes from AI models, and the largest commitments are purchases of computing capacity",
   "Anthropic разрабатывает модели Claude и продаёт доступ к ним: оплата за использование дала 79% выручки за девять месяцев 2026 года, подписки 21%.": "Anthropic develops the Claude models and sells access to them: usage-based payments brought in 79% of revenue in the first nine months of 2026, subscriptions 21%.",
   "Выручка за девять месяцев до 30.09.2026 составила USD 33,2 млрд против USD 2,5 млрд годом ранее, операционный убыток — USD 1,3 млрд.": "Revenue for the nine months to 30 September 2026 was USD 33.2 billion, up from USD 2.5 billion a year earlier; the operating loss was USD 1.3 billion.",
@@ -962,7 +1029,6 @@
   "Micron 8-K 17.12.2026, релиз (Ex. 99.1)": "Micron 8-K of 17 December 2026, release (Ex. 99.1)",
   "Micron, 10-Q за квартал до 03.12.2026": "Micron, 10-Q for the quarter to 3 December 2026",
   "ИТ-услуги и внедрение ИИ у клиентов": "IT services and AI rollout for clients",
-  "косвенная": "indirect",
   "ИИ меняет и спрос на услуги, и способ их оказания, но выручка от ИИ отдельно не показана": "AI changes both the demand for services and how they are delivered, but AI revenue is not reported separately",
   "Компания оказывает ИТ-услуги, консалтинг и услуги по бизнес-процессам; выручка 2025 года — USD 21,1 млрд: здравоохранение и науки о жизни USD 6,35 млрд (30%), финансовые услуги USD 6,17 млрд (29%), товары и ресурсы USD 5,29 млрд (25%), связь, медиа и технологии USD 3,30 млрд (16%).": "The company provides IT services, consulting and business process services; revenue for 2025 was USD 21.1 billion: health care and life sciences USD 6.35 billion (30%), financial services USD 6.17 billion (29%), products and resources USD 5.29 billion (25%), communications, media and technology USD 3.30 billion (16%).",
   "Операционная прибыль 2025 года — USD 3,39 млрд. Свободный денежный поток — USD 2,67 млрд.": "Operating profit for 2025 was USD 3.39 billion. Free cash flow was USD 2.67 billion.",
